@@ -1,0 +1,9 @@
+{
+  "sample_id": "I9_G5_xuanyi_04_01",
+  "series_id": "G5_xuanyi_04",
+  "split": "train",
+  "intervention_type": "I9",
+  "modified_episodes": [
+    3
+  ]
+}

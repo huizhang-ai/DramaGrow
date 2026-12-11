@@ -1,0 +1,9 @@
+{
+  "sample_id": "I9_G1_nixi_05_01",
+  "series_id": "G1_nixi_05",
+  "split": "train",
+  "intervention_type": "I9",
+  "modified_episodes": [
+    2
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "金丝雀的獠牙",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G3_fuchou_02",
+  "genre_id": "G3",
+  "logline": "被豪门当做'替身'圈养三年的哑女突然开口，用完美的社交礼仪在继母的寿宴上，一步步诱导仇人亲手毁掉自己的商业帝国。",
+  "audience_promise": [
+    "布局收网：主角利用反派的傲慢与偏见，将对方引入精心设计的法律与舆论陷阱",
+    "现世报：反派引以为傲的'体面'成为刺向自己的利刃",
+    "身份反转：从无声的玩物到掌控全局的猎手"
+  ],
+  "characters": [
+    {
+      "id": "shen_wan",
+      "name": "沈晚",
+      "role_type": "protagonist",
+      "persona": "24 岁，沈家养女/顾家前未婚妻。表面温顺怯懦、失语三年，实则精通唇语与微表情，冷静缜密。复仇动机是查出母亲'自杀'真相。",
+      "voice": "前期仅用手语和写字板（动作描写为主）；后期开口时语速极慢、字正腔圆，带有播音腔的疏离感，常用反问句结尾（'您确定吗？'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈晚从未失语，装哑是为了在顾家监听核心机密并保留声带证据",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        },
+        {
+          "content": "母亲留下的遗物不是日记，而是一枚藏在项链里的微型录音笔，已录下继母承认谋杀的关键片段但缺最后一块拼图",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "gu_yilan",
+      "name": "顾怡兰",
+      "role_type": "antagonist",
+      "persona": "45 岁，顾氏集团现任董事长夫人，沈晚的继母。极度控制欲，优雅刻薄，视沈晚为争夺家产的障碍和展示权力的宠物。",
+      "voice": "高音区，语速快且密集，喜欢用排比句施压；习惯用亲昵称呼包裹威胁（'我的好女儿'），笑声尖锐短促。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "顾氏资金链已断裂，急需沈晚生父留下的海外信托基金签字授权",
+          "known_by": [
+            "gu_yilan",
+            "chen_mo"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "ally",
+      "persona": "30 岁，顾家法律顾问，沈晚的生父旧部。表面是顾怡兰的鹰犬，实则在暗中协助沈晚收集证据。性格隐忍，行事谨慎。",
+      "voice": "低沉平稳，极少使用情绪化词汇，常用法学术语或逻辑连接词（'根据条款''从程序上讲'）；沉默时长于说话。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "gu_zihao",
+      "name": "顾子豪",
+      "role_type": "supporting",
+      "persona": "26 岁，顾怡兰之子，纨绔子弟。愚蠢且暴躁，容易被激怒，是沈晚用来撬动顾怡兰理智防线的工具人。",
+      "voice": "粗俗直白，短句多，常带脏话或感叹词；情绪激动时会破音，逻辑混乱。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_wan",
+      "b": "gu_yilan",
+      "type": "继母女/仇敌",
+      "initial_state": "顾怡兰视沈晚为可控的傀儡，沈晚伪装顺从实则寻找致命弱点"
+    },
+    {
+      "a": "shen_wan",
+      "b": "chen_mo",
+      "type": "盟友/上下级",
+      "initial_state": "表面疏离，通过眼神和微小动作传递信息，彼此试探信任度"
+    },
+    {
+      "a": "gu_yilan",
+      "b": "gu_zihao",
+      "type": "母子",
+      "initial_state": "顾怡兰溺爱并利用儿子挡枪，顾子豪依赖母亲但常惹祸"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立困境与伪装：顾怡兰逼迫沈晚签署放弃继承权声明，沈晚利用顾子豪的冲动制造'意外'拖延时间，并埋下信任危机的种子。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "顾怡兰在书房拿出文件，要求沈晚签字，言语羞辱其哑疾，暗示若不签就停止对沈晚母亲的祭祀供奉",
+          "assigned_to": "gu_yilan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "沈晚假装手抖打翻墨水瓶，弄脏文件，顾子豪闯入指责沈晚故意，沈晚用手语'道歉'并指向顾子豪口袋",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "顾子豪惊慌捂住口袋（内有违禁品照片伏笔），顾怡兰为了安抚儿子暂时搁置签字，沈晚获得喘息",
+          "assigned_to": "gu_zihao"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：特写一支钢笔悬在'放弃继承权声明'上方，沈晚的手指因用力过度而发白，顾怡兰的高跟鞋声逼近。",
+      "ending_cliffhanger_requirement": "沈晚回到房间，对着镜子练习微笑，突然开口清晰地说出第一句话：'游戏开始了。'随后迅速捂住嘴，确认隔音良好。",
+      "emotional_beat": "压抑中的暗流涌动"
+    },
+    {
+      "episode_no": 2,
+      "goal": "引入变量与铺垫：顾氏危机爆发，顾怡兰急于获取信托基金，沈晚故意泄露假消息诱导顾子豪犯错，建立伪造证据链。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "陈默告知顾怡兰银行催贷，顾怡兰决定提前举办寿宴逼沈晚公开表态，暴露其对资金的极度渴求",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "沈晚'无意'让顾子豪看到伪造的信托基金转移记录，暗示钱被顾怡兰私吞而非用于家族",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "顾子豪暴怒，偷拿顾怡兰印章准备伪造转账文件以'截胡'资金，全程被沈晚暗中拍摄记录",
+          "assigned_to": "gu_zihao"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：顾怡兰撕碎一张催款单，碎片落在沈晚脚边，她弯腰捡起，嘴角微不可察地勾起。",
+      "ending_cliffhanger_requirement": "顾子豪拿着盖好章的文件冲出书房，撞见站在阴影里的沈晚，沈晚举起手机，屏幕亮着'录像中'的红点。",
+      "emotional_beat": "焦虑与诱导"
+    },
+    {
+      "episode_no": 3,
+      "goal": "高潮前奏与身份揭露：寿宴现场，沈晚当众揭穿顾子豪的伪造行为，并在混乱中首次开口，震惊全场，打破'哑女'标签。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "寿宴高潮，顾子豪拿出伪造文件要求沈晚交权，被陈默当场指出法律漏洞及印章盗用事实",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "顾怡兰试图镇压场面并污蔑沈晚教唆，沈晚走上台，夺过麦克风，清晰说出'母亲不是自杀'",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "全场哗然，顾怡兰惊恐失态，沈晚播放顾子豪伪造文件的视频证据，坐实顾家内部欺诈丑闻",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：奢华的宴会厅，水晶灯折射冷光，沈晚穿着素黑礼服站在角落，目光锁定主桌上的顾怡兰。",
+      "ending_cliffhanger_requirement": "顾怡兰尖叫让人关掉投影，沈晚却从项链中取出微型录音笔，按下播放键，传出顾怡兰十年前的声音：'那女人该死。'",
+      "emotional_beat": "震撼与反击"
+    },
+    {
+      "episode_no": 4,
+      "goal": "绝境反击与证据补全：录音内容虽劲爆但缺乏上下文，顾怡兰反咬沈晚伪造录音，沈晚抛出最后一块拼图完成定罪闭环。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "顾怡兰冷静下来，指控录音是AI合成或剪辑，煽动宾客质疑沈晚的动机，警方因证据不足暂缓行动",
+          "assigned_to": "gu_yilan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "沈晚出示项链内部的物理序列号与当年购买记录，并播放录音末尾顾怡兰提及的具体藏尸地点细节",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "陈默同步提交警方刚出具的地点勘验报告，证实该地点确实挖出骸骨，顾怡兰心理防线彻底崩溃",
+          "assigned_to": "chen_mo"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：录音笔里的声音在死寂的大厅回荡，顾怡兰的脸色从红润瞬间变为惨白，手中的酒杯跌落粉碎。",
+      "ending_cliffhanger_requirement": "警察入场给顾怡兰戴上手铐，她死死盯着沈晚问：'你什么时候学会说话的？'沈晚微笑不语，转身走向门口。",
+      "emotional_beat": "窒息后的释放"
+    },
+    {
+      "episode_no": 5,
+      "goal": "兑现承诺与新秩序：顾氏帝国崩塌，沈晚拿回属于自己的一切，并以新任掌控者的姿态面对新的挑战。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "新闻播报顾氏集团股价跌停，董事会紧急罢免顾怡兰职务，顾子豪因涉嫌诈骗被捕",
+          "assigned_to": "gu_zihao"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "沈晚在父亲墓前放下白花，轻声讲述真相已大白，完成情感上的告别与和解",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "沈晚回到顾氏大楼顶层办公室，陈默递交新任董事长任命书，远处一辆黑色轿车驶来，暗示新的商业对手登场",
+          "assigned_to": "chen_mo"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：监狱探视间，顾怡兰隔着玻璃歇斯底里地拍打，沈晚面无表情地整理袖口，转身离开。",
+      "ending_cliffhanger_requirement": "沈晚坐在宽大的办公桌后，看着窗外城市天际线，陈默低声说：'沈董，那位先生到了。'沈晚眼神一凛：'请进。'",
+      "emotional_beat": "释然与新的启程"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_voice",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第 1 集结尾沈晚私下开口练习 → 第 3 集寿宴上当众发声，形成强烈反差爽点"
+    },
+    {
+      "thread_id": "t2_recorder",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第 1 集沈晚秘密检查项链（观众不知用途） → 第 4 集揭示项链藏有录音笔及物理证据，补全定罪关键闭环"
+    },
+    {
+      "thread_id": "t3_forgery",
+      "setup_episode": 2,
+      "payoff_episode": 3,
+      "description": "第 2 集沈晚诱导顾子豪偷章伪造文件 → 第 3 集该文件成为指控顾子豪诈骗及牵连顾怡兰教唆的直接证据"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角复仇手段违法（如直接杀人、投毒），必须通过法律或社会性死亡方式复仇",
+      "反派在无必要情况下主动透露犯罪细节（所有证据获取必须有逻辑铺垫）",
+      "主角光环过大导致反派集体降智（反派应具有基本的警惕性和反击能力，只是被主角更高明的布局压制）"
+    ]
+  }
+}

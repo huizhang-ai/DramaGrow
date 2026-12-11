@@ -1,0 +1,50 @@
+# Protocol settings for the published benchmark.
+# Model names and endpoint can be overridden when running a new judge.
+base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+api_key_env: DASHSCOPE_API_KEY
+timeout_seconds: 900
+thresholds: [0.0, 0.1, 0.25, 0.5]
+default_threshold: 0.25
+
+models:
+  absolute_glm:
+    model: glm-5.2
+    max_tokens: 24000
+    reasoning_effort: high
+    enable_thinking: true
+    clear_thinking: true
+  matched_glm:
+    model: glm-5.2
+    max_tokens: 24000
+    reasoning_effort: high
+    enable_thinking: true
+  direct_qwen:
+    model: qwen3-30b-a3b-instruct-2507
+    max_tokens: 6000
+    enable_thinking: false
+    temperature: 1.0
+    top_p: 0.95
+  matched_qwen:
+    model: qwen3.5-35b-a3b
+    max_tokens: 24000
+    enable_thinking: false
+    temperature: 1.0
+    top_p: 0.95
+
+protocols:
+  zs: {model: absolute_glm, repeats: 3, attempts: 3}
+  flat: {model: absolute_glm, repeats: 3, attempts: 3}
+  struct: {model: absolute_glm, repeats: 3, attempts: 3}
+  direct-glm: {model: absolute_glm, repeats: 3, attempts: 3}
+  direct-qwen: {model: direct_qwen, repeats: 1, attempts: 3}
+  geval: {model: absolute_glm, repeats: 1, attempts: 3}
+  independent_score: {model: matched_glm, repeats: 3, attempts: 2}
+  joint_score: {model: matched_glm, repeats: 3, attempts: 2}
+  joint_choice: {model: matched_glm, repeats: 3, attempts: 2}
+
+analysis:
+  repeated_call_bootstrap: {draws: 10000, seed: 20260716}
+  matched_cluster_bootstrap: {draws: 20000, seed: 42}
+  panel_members: [R1, R2, R3, R4, R5]
+  fixed_subpanel: [R4, R5]
+

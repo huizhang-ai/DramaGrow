@@ -1,0 +1,542 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "金丝雀的断头台",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G3_fuchou_04",
+  "genre_id": "G3",
+  "logline": "被豪门丈夫做局害死并伪造成自杀的千金，重生回到签离婚协议的前一小时，她不再求饶，而是微笑着在协议里埋下了送他入狱的致命条款。",
+  "audience_promise": [
+    "布局收网：主角步步为营，恶人一步步走进圈套",
+    "现世报：作恶者以其人之道被反制（用假账逼死原主，现用假账送反派入狱）",
+    "真相大白：当年冤屈公之于众"
+  ],
+  "characters": [
+    {
+      "id": "shen_wan",
+      "name": "沈晚",
+      "role_type": "protagonist",
+      "persona": "26 岁，沈家独女，外表是温顺柔弱的'花瓶'，实则是精通财务审计的复仇者。前世因心软被丈夫顾延洲吞并家产并灭口。重生后冷静冷酷，善于利用对方的轻蔑心理。",
+      "voice": "语速极慢，常用敬语和谦词包装杀机（'您说得对''是我糊涂了'）；情绪激动时反而沉默微笑，从不提高音量。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈晚已重生，且掌握顾延洲转移资产的完整时间线和证据链",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 5
+        },
+        {
+          "content": "沈晚并未真正签署那份放弃财产的补充协议，而是调包了一份带有追踪器和录音功能的电子签约终端",
+          "known_by": [
+            "shen_wan",
+            "lu_chen"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "gu_yanzhou",
+      "name": "顾延洲",
+      "role_type": "antagonist",
+      "persona": "30 岁，凤凰男上位，沈氏集团CEO。表面深情儒雅，实则极度自负、控制欲强。认为沈晚只是无脑的花瓶，享受操控她的快感。",
+      "voice": "爹味说教，喜欢用反问句压制对方（'你懂什么？''我是为你好'）；被质疑时会冷笑并重复对方的名字以示警告。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "顾延洲早已做空沈氏，并策划了一场'意外'车祸准备在离婚后处理掉沈晚",
+          "known_by": [
+            "gu_yanzhou",
+            "lin_na"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "lin_na",
+      "name": "林娜",
+      "role_type": "ally",
+      "persona": "25 岁，顾延洲的秘书兼地下情人。出身贫寒，嫉妒沈晚。看似是顾的帮凶，实则被顾当作弃子利用，内心充满不安全感，渴望抓住把柄自保。",
+      "voice": "语速快，夹杂职场黑话和阴阳怪气的恭维（'顾总英明''姐姐真是好福气'）；紧张时会下意识摸项链或整理衣角。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林娜偷偷备份了顾延洲指示她伪造沈晚抑郁症病历的聊天记录",
+          "known_by": [
+            "lin_na"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "lu_chen",
+      "name": "陆沉",
+      "role_type": "supporting",
+      "persona": "28 岁，刑侦支队副队长，沈晚的高中同学。正直敏锐，一直怀疑沈晚之死的真相。重生后成为沈晚在法律边缘游走的唯一知情者和保护伞。",
+      "voice": "简短有力，直击要害，不爱废话（'说重点''证据呢'）；对沈晚说话时会不自觉放缓语气，带有一丝克制的关切。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_wan",
+      "b": "gu_yanzhou",
+      "type": "夫妻/仇敌",
+      "initial_state": "表面是即将和平分手的怨偶，实则是猎人与伪装成猎物的复仇者"
+    },
+    {
+      "a": "shen_wan",
+      "b": "lin_na",
+      "type": "正室与第三者/潜在盟友",
+      "initial_state": "沈晚示弱麻痹林娜，林娜轻视沈晚，双方互相利用"
+    },
+    {
+      "a": "gu_yanzhou",
+      "b": "lin_na",
+      "type": "上下级/情人",
+      "initial_state": "顾延洲掌控林娜，视其为工具；林娜恐惧顾延洲但贪恋权势"
+    },
+    {
+      "a": "shen_wan",
+      "b": "lu_chen",
+      "type": "旧友/合作者",
+      "initial_state": "陆沉怀疑顾延洲，沈晚主动接触提供线索，建立信任"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "重生开局：在签字前一刻觉醒，将原本的'净身出户'协议替换为'资产托管'陷阱，并故意让顾延洲以为自己仍被蒙在鼓里。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "闪回前世沈晚在精神病院被注射过量药物惨死，睁眼回到签字现场，手抖是因为兴奋而非恐惧",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "沈晚假装犹豫，诱导顾延洲说出'签了这个你就自由了'的虚伪承诺，同时暗中开启录音笔",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "沈晚签下名字，但递过去的是一份经过篡改、看似放弃财产实则锁定顾延洲个人担保责任的'补充协议'",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：特写针头刺入皮肤的剧痛，画面切到钢笔尖悬在离婚协议上方颤抖，顾延洲温柔的声音响起：'签吧，晚晚，别闹了。'",
+      "ending_cliffhanger_requirement": "顾延洲拿着协议满意离开，沈晚关上房门，对着镜子擦掉眼泪，露出一个冰冷的笑容，拨通了一个陌生号码：'鱼咬钩了。'",
+      "emotional_beat": "压抑后的爆发与伪装"
+    },
+    {
+      "episode_no": 2,
+      "goal": "危机升级：顾延洲加速推进'意外'计划，沈晚主动接触陆沉抛出线索，引发警方初步关注，但未直接抓捕。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "顾延洲安排林娜制造沈晚'精神失常'驾车冲撞的假象，企图剥夺其民事行为能力",
+          "assigned_to": "gu_yanzhou"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "沈晚将计就计，在车内安装隐藏摄像头，记录下林娜破坏刹车片的瞬间，但未立即报警",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "沈晚约见陆沉，只提供了一份沈氏海外空壳公司的名单，暗示顾延洲洗钱，却不提自己的安危",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：沈晚坐在驾驶座，看着后视镜里林娜鬼鬼祟祟地靠近车轮底底盘，手里握着一把扳手。",
+      "ending_cliffhanger_requirement": "陆沉看完名单抬头，眼神锐利：'这东西你从哪弄来的？这是刑事案件。'沈晚低头喝茶：'我只是个想离婚的女人，陆队想多了。'此时，窗外一辆黑色轿车无声滑过。",
+      "emotional_beat": "危险的试探"
+    },
+    {
+      "episode_no": 3,
+      "goal": "离间与取证：利用林娜的不安全感策反她，获取伪造病历的关键电子证据，确立警方的立案基础。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "沈晚故意在林娜面前展示顾延洲为她购买的巨额人身保险受益人变更申请（其实是伪造的草稿）",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "林娜恐慌找顾延洲对质被粗暴推开，心生怨恨；沈晚匿名联系林娜，以送出国为条件换取原始记录",
+          "assigned_to": "lin_na"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "林娜将存有聊天记录的U盘塞给沈晚，顾延洲突然带保安出现，沈晚利用提前准备好的'调包终端'录音功能录下顾延洲的威胁言论",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：林娜在洗手间补妆，镜子里映出沈晚站在门口，手里拿着一份文件，轻声说：'林秘书，顾总给你买保险了吗？'",
+      "ending_cliffhanger_requirement": "顾延洲带着保安出现在走廊尽头，冷笑：'我就知道你们有一腿。'沈晚举起手中的电子签约板，屏幕红光闪烁：'顾总，刚才的话，云端已经同步给陆队长了。'",
+      "emotional_beat": "背叛与反转的张力"
+    },
+    {
+      "episode_no": 4,
+      "goal": "绝境反击：顾延洲狗急跳墙启动最终灭口计划，沈晚陷入物理隔离危机，陆沉带队突破封锁。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "顾延洲发现证据泄露，强行将沈晚带回私人别墅软禁，切断通讯，准备制造'家暴致死'假象",
+          "assigned_to": "gu_yanzhou"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "沈晚利用别墅内的智能家居系统（前世记忆中的漏洞）向外界发送定位信号，并与顾延洲周旋拖延时间",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "陆沉根据定位和之前的线索，申请搜查令并带队突袭别墅，在顾延洲动手前一刻制服他",
+          "assigned_to": "lu_chen"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：沈晚被推倒在别墅地毯上，顾延洲慢条斯理地戴上手套，眼神阴鸷：'晚晚，既然你不听话，我们就换个方式结束。'",
+      "ending_cliffhanger_requirement": "大门被撞开，陆沉持枪冲入：'警察！不许动！'顾延洲愣住，沈晚从地上爬起来，整理头发，冷冷地看着他：'游戏结束了，顾先生。'",
+      "emotional_beat": "生死一线的压迫感"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极收网：在股东大会/法庭公开所有证据链，顾延洲因多重罪名被捕，沈晚夺回公司并完成复仇。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "沈晚在沈氏临时股东大会上播放完整证据链（刹车视频、伪造病历聊天、个人担保协议、谋杀未遂录音）",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "顾延洲试图辩解但被陆沉出示的逮捕令和铁证击溃，当场被带走，林娜作为证人指证顾延洲",
+          "assigned_to": "lu_chen"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "沈晚重新掌控沈氏，站在落地窗前俯瞰城市。陆沉前来告知案件进展，沈晚透露自己重生的秘密只对他一人可见（隐喻性保留）",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：大屏幕亮起，不是财报，而是顾延洲在办公室狞笑说'那个疯婆子死了最好'的视频片段，全场哗然。",
+      "ending_cliffhanger_requirement": "尘埃落定，沈晚走出警局，阳光刺眼。陆沉递给她一杯咖啡：'结束了？'沈晚看向远方：'不，这才刚开始。'镜头拉远，一辆印有'顾氏竞争对手'Logo的车停在路边，车窗摇下，露出一双审视的眼睛。",
+      "emotional_beat": "爽感释放与新的悬念"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_agreement",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第 1 集沈晚签下的'补充协议' → 第 5 集揭示该协议中包含了顾延洲个人无限连带责任条款，使其无法通过公司破产逃避刑事赔偿，彻底断其后路"
+    },
+    {
+      "thread_id": "t2_brakes",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第 2 集林娜破坏刹车片并被拍下 → 第 5 集作为顾延洲故意杀人未遂的直接物证，与口头录音形成证据链闭环"
+    },
+    {
+      "thread_id": "t3_insurance",
+      "setup_episode": 3,
+      "payoff_episode": 5,
+      "description": "第 3 集沈晚伪造的保险受益人变更单及林娜的背叛 → 第 5 集林娜出庭作证，顾延洲在法庭上对此暴怒失态，侧面印证其谋财害命的动机，摧毁其心理防线"
+    },
+    {
+      "thread_id": "t4_smart_home",
+      "setup_episode": 3,
+      "payoff_episode": 4,
+      "description": "第 3 集沈晚展示的电子签约终端具备云端同步功能 → 第 4 集沈晚利用别墅智能家居系统（同技术逻辑）发送求救信号，实现绝境翻盘"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角复仇手段跨越法律红线却被正面美化（必须强调证据合法性和警方程序正义）",
+      "反派掌握优势时无动机地放过主角（顾延洲每一次手下留情必须有'猫捉老鼠'的心理傲慢或利益考量作为支撑）",
+      "关键证据来路无铺垫凭空出现（所有证据如U盘、视频、协议必须在前期有明确的获取或埋设过程）"
+    ]
+  }
+}

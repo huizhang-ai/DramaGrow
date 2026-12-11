@@ -1,0 +1,9 @@
+{
+  "sample_id": "I7_G8_zainan_02_01",
+  "series_id": "G8_zainan_02",
+  "split": "dev",
+  "intervention_type": "I7",
+  "modified_episodes": [
+    2
+  ]
+}

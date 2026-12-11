@@ -1,0 +1,516 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "穿成反派后，我靠剧透保命",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "initial_state": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string"
+          },
+          "emotional_beat": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer"
+        },
+        "episode_lines_max": {
+          "type": "integer"
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "series_id": "G4_chuanyue_05",
+  "genre_id": "G4",
+  "logline": "社畜穿成古言虐文里活不过三章的恶毒女配，为避开被男主凌迟的结局，她决定抢在剧情发生前，把男主的“造反计划书”卖给当朝太子。",
+  "audience_promise": [
+    "信息差利用：利用对原著剧情的预知，在权谋博弈中降维打击",
+    "命运改写：从必死炮灰到掌控全局，扭转既定悲剧",
+    "规则博弈：世界剧情惯性试图修正偏差，主角需不断破局"
+  ],
+  "characters": [
+    {
+      "id": "shen_wan",
+      "name": "沈晚",
+      "role_type": "protagonist",
+      "persona": "23岁，原身是侯府嫡女、书中恶毒女配。穿越后表面娇弱千金，内心冷静理智的社畜。动机纯粹：活下去并搞钱离开京城。",
+      "voice": "内心独白现代且吐槽风（'这KPI谁爱背谁背'），对外说话温婉得体但暗藏机锋，句尾常带敬语以掩饰疏离感。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈晚知道顾寒舟会在三日后于城郊破庙发动兵变，且手中握有先帝遗诏",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 2
+        },
+        {
+          "content": "沈晚并非原装货，而是来自未来的穿越者，对古代礼仪仅有书本知识",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "gu_hanzhou",
+      "name": "顾寒舟",
+      "role_type": "antagonist",
+      "persona": "26岁，落魄世子，原著中的疯批反派/男主。多疑狠戾，认为所有人都是棋子。因沈晚突然的“背叛”行为而产生强烈探究欲。",
+      "voice": "语速慢，声音低沉，习惯用反问句施压（'你觉得呢？'）；极少使用第一人称，常用'本王'或省略主语，营造压迫感。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "顾寒舟早已察觉沈晚近期行为异常，怀疑她被敌国收买或中邪",
+          "known_by": [
+            "gu_hanzhou"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "xiao_jing",
+      "name": "萧景",
+      "role_type": "supporting",
+      "persona": "28岁，当朝太子，原著中的天命主角。表面温润如玉，实则控制欲极强，善于利用人心。他是沈晚眼中的'救命稻草'也是'新牢笼'。",
+      "voice": "总是含笑说话，礼貌周全但毫无温度；喜欢引用典故来隐喻当前局势，句式工整，带有明显的上位者审视感。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    },
+    {
+      "id": "cui_cui",
+      "name": "翠翠",
+      "role_type": "ally",
+      "persona": "16岁，沈晚的贴身丫鬟，原著中替主顶罪被杖毙的炮灰。胆小怕事但忠诚，是沈晚在这个世界唯一的温情连接点。",
+      "voice": "语速快，紧张时结巴，常用短句和感叹词（'小姐！''哎呀！'）；称呼沈晚为'姑娘'而非'小姐'，体现亲昵与卑微并存。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "翠翠偷偷攒了私房钱想帮沈晚还债，被沈晚意外发现",
+          "known_by": [
+            "cui_cui",
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 1
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_wan",
+      "b": "gu_hanzhou",
+      "type": "未婚夫妻（名义）/猎手与猎物",
+      "initial_state": "原定婚约关系，沈晚急于退婚自保，顾寒舟视沈晚为可利用的政治联姻工具"
+    },
+    {
+      "a": "shen_wan",
+      "b": "xiao_jing",
+      "type": "交易伙伴",
+      "initial_state": "陌生人，沈晚带着情报主动接近，萧景持怀疑态度观察"
+    },
+    {
+      "a": "gu_hanzhou",
+      "b": "xiao_jing",
+      "type": "政敌",
+      "initial_state": "表面和平共处，实则暗中积蓄力量准备夺权"
+    },
+    {
+      "a": "shen_wan",
+      "b": "cui_cui",
+      "type": "主仆/姐妹",
+      "initial_state": "传统主仆，沈晚穿越后开始平等对待翠翠，翠翠从恐惧转为依赖"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立危机与行动：沈晚醒来意识到身份，决定不再按剧情走，而是窃取顾寒舟的密信作为投名状。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "沈晚在梳妆台前醒来，通过铜镜和丫鬟对话确认自己穿成了三天后将被凌迟的恶毒女配",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "回忆原著剧情：顾寒舟将在城郊破庙与人接头，手中有一份先帝遗诏",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "沈晚借口送汤进入顾寒舟书房，利用现代开锁技巧（发卡）打开暗格，偷走密信封皮",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚猛地睁眼，眼前不是出租屋天花板，而是雕花繁复的古床帐幔，耳边传来丫鬟翠翠的哭诉：'姑娘，顾世子说若再不退婚，就要您的命！'",
+      "ending_cliffhanger_requirement": "沈晚刚将密信封皮藏入袖中，身后传来顾寒舟冰冷的声音：'夫人这手，抖得厉害啊。'",
+      "emotional_beat": "惊悚与决断"
+    },
+    {
+      "episode_no": 2,
+      "goal": "建立新联盟：沈晚冒着生命危险面见太子，抛出部分情报以换取庇护，同时应对顾寒舟的试探。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "沈晚并未直接交出密信，而是凭记忆画出破庙地图和接头人特征，求见太子",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "太子萧景半信半疑，提出若情报属实，可护沈家周全，但若虚假，则同罪论处",
+          "assigned_to": "xiao_jing"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "顾寒舟派人监视沈晚，发现她并未逃跑而是去了茶楼（太子地盘），心生疑窦",
+          "assigned_to": "gu_hanzhou"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚跪在太子府偏厅的青石板上，膝盖生疼，但她紧紧攥着袖中的地图，眼神坚定地盯着走来的玄色靴尖。",
+      "ending_cliffhanger_requirement": "太子看完地图冷笑一声撕碎：'这破庙十年前就塌了，你给本宫看什么鬼？'此时窗外闪过一道黑影，正是顾寒舟的亲卫。",
+      "emotional_beat": "高压博弈"
+    },
+    {
+      "episode_no": 3,
+      "goal": "剧情偏移与反转：沈晚意识到原著剧情因自己的介入发生变形，顾寒舟将计就计设局，沈晚陷入绝境。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "沈晚惊觉自己记错了年份，破庙虽塌，但地下密室仍在，顾寒舟故意泄露假消息引太子埋伏",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "太子伏击失败，认定沈晚是顾寒舟的双面间谍，下令抓捕沈晚",
+          "assigned_to": "xiao_jing"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "顾寒舟现身劫囚，将沈晚带回府中，并没有杀她，而是把她关进柴房，似笑非笑地看着她",
+          "assigned_to": "gu_hanzhou"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚看着废墟般的破庙，冷汗浸透后背，脑海中原著的文字开始模糊重组：'不对，时间线变了！'",
+      "ending_cliffhanger_requirement": "柴房内，顾寒舟捏住沈晚的下巴：'你究竟是谁派来的？为何连我自己都未察觉的计划，你会知道得一清二楚？'",
+      "emotional_beat": "绝望与困惑"
+    },
+    {
+      "episode_no": 4,
+      "goal": "绝地反击：沈晚利用密信封皮内的血书揭露顾寒舟身世秘密，争取谈判筹码，并策动翠翠传递关键证据。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "沈晚在柴房拆解偷来的密信封皮，发现内侧藏着顾寒舟母亲的血书，证明其非先帝亲子而是废太子之子",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "翠翠趁乱探望，沈晚将血书真相口述给翠翠，让她去联络太子府旧部传递消息，完成小人物高光",
+          "assigned_to": "cui_cui"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "顾寒舟再次审问，沈晚抛出'废太子之子'的身份炸弹，顾寒舟震惊失态，剑尖抵喉却不敢落下",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：昏暗柴房，沈晚借着月光撕开那层看似普通的牛皮纸，一行血字赫然入目：'吾儿非皇嗣，乃罪臣之后。'",
+      "ending_cliffhanger_requirement": "顾寒舟脸色惨白，此时门外传来太子萧景的声音：'顾世子，令堂的秘密，本宫很有兴趣听听。'大批禁军包围顾府。",
+      "emotional_beat": "智斗获胜与局势逆转"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终局平衡：沈晚在两大权势间达成微妙平衡，解除婚约并获得自由，但意识到更大的危机降临。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "三方对峙，沈晚拿出顾寒舟母亲的日记原件（翠翠送出），证明顾寒舟无意争位，只想洗白身份",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "萧景权衡利弊，接受顾寒舟的'无害化'，同意解除沈顾婚约，沈晚重获自由身",
+          "assigned_to": "xiao_jing"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "沈晚走出顾府，以为任务完成，心中响起系统警告：'剧情修正度30%，新的天命之子已锁定你。'",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：顾府大门洞开，沈晚一身素衣站在庭院中央，左手是面色阴沉的顾寒舟，右手是笑意不达眼底的太子萧景。",
+      "ending_cliffhanger_requirement": "远处一辆马车帘子掀开，露出一双陌生的眼睛盯着沈晚背影。系统音：'警告：猎杀游戏正式开始。'",
+      "emotional_beat": "暂时胜利与新悬念"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_mixin",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集沈晚偷走的密信封皮（看似无用） → 第4集揭示封皮内侧藏着顾寒舟母亲的血书，是证明其身世的关键"
+    },
+    {
+      "thread_id": "t2_temple",
+      "setup_episode": 2,
+      "payoff_episode": 3,
+      "description": "第2集太子指出破庙已塌（质疑情报） → 第3集沈晚意识到顾寒舟利用了'塌庙'作为掩护，实际使用的是地下密室，体现剧情惯性对主角记忆的干扰"
+    },
+    {
+      "thread_id": "t3_cuisheng",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集翠翠的私房钱被沈晚发现并退还 → 第4集翠翠用这笔钱打点狱卒/传递消息 → 第5集因翠翠传递的日记原件促成最终和解，完成小人物的高光时刻与闭环"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角遗忘自己明确预知过的信息（如第3集不能忘记破庙的基本结构，只能是对细节的误判）",
+      "反派无逻辑降智（顾寒舟必须始终保持多疑和高智商，不能被轻易忽悠）",
+      "金手指无代价包办一切（沈晚每次利用剧情都要付出身体或心理上的代价，如受伤、被误解）"
+    ]
+  }
+}

@@ -1,0 +1,535 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "第25小时的租客",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G5_xuanyi_05",
+  "genre_id": "G5",
+  "logline": "独居插画师林浅在自家衣柜深处发现了一部正在充电的旧手机，手机相册里全是自己熟睡时的偷拍照，而最后一张照片拍摄于今晚凌晨3点。",
+  "audience_promise": [
+    "空间惊悚：最安全的家变成了猎人的狩猎场",
+    "认知崩塌：看似完美的邻居/伴侣实则是监视者",
+    "极限反转：受害者视角本身即是骗局的一部分"
+  ],
+  "characters": [
+    {
+      "id": "lin_qian",
+      "name": "林浅",
+      "role_type": "protagonist",
+      "persona": "26岁，自由插画师，重度社恐与强迫症。对居住环境有洁癖般的掌控欲，近期因失眠服用处方安眠药，记忆出现断片。",
+      "voice": "内心独白多，语速快且破碎，常用短句和反问句（'谁？''不可能。'）。焦虑时会重复确认细节（'锁了吗？锁了。真的锁了？'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林浅患有解离性身份障碍（DID），另一重人格'阿红'会在夜间苏醒并执行危险行为",
+          "known_by": [
+            "dr_zhao"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "ally",
+      "persona": "28岁，楼下便利店夜班店员，也是林浅的暗恋对象。温和沉默，总是恰好在林浅需要时出现，但行踪成谜。",
+      "voice": "语调平缓低沉，极少用感叹号。习惯用陈述句结尾，偶尔带一点冷幽默。说话前常有短暂停顿，仿佛在思考措辞。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "陈默是私家侦探，受林浅父母委托暗中保护她，并调查前任房客的失踪案",
+          "known_by": [
+            "chen_mo"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "su_man",
+      "name": "苏曼",
+      "role_type": "antagonist",
+      "persona": "30岁，林浅的闺蜜兼合租室友（已搬走一周）。控制欲强，嫉妒林浅的才华，声称去国外进修，实则可能潜伏在附近。",
+      "voice": "语速中等偏快，喜欢用亲昵的称呼包裹讽刺（'亲爱的，你最近脸色好差哦'）。擅长用疑问句施加压力（'你不会忘了吧？'）。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "苏曼并未出国，而是躲在公寓楼对面的废弃写字楼里，通过望远镜和窃听器监视林浅",
+          "known_by": [
+            "su_man"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "dr_zhao",
+      "name": "赵医生",
+      "role_type": "supporting",
+      "persona": "45岁，心理医生，林浅的主治医师。冷静理智，看似关怀备至，实则对林浅的病情有着近乎病态的研究兴趣。",
+      "voice": "专业、疏离，多用医学术语和引导性提问（'这种感觉持续多久了？'）。从不直接给出建议，而是让患者自己得出结论。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "赵医生故意调整药物剂量以诱发林浅的人格分裂，以此完成他的学术论文",
+          "known_by": [
+            "dr_zhao"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_qian",
+      "b": "chen_mo",
+      "type": "暧昧/守护",
+      "initial_state": "林浅依赖陈默的安全感，陈默警惕地观察林浅的异常"
+    },
+    {
+      "a": "lin_qian",
+      "b": "su_man",
+      "type": "塑料姐妹/潜在加害",
+      "initial_state": "表面亲密，实则苏曼单方面嫉妒与控制，林浅刚摆脱其控制感到轻松"
+    },
+    {
+      "a": "lin_qian",
+      "b": "dr_zhao",
+      "type": "医患/操控",
+      "initial_state": "林浅视赵医生为救命稻草，赵医生视林浅为实验小白鼠"
+    },
+    {
+      "a": "chen_mo",
+      "b": "su_man",
+      "type": "追查者与嫌疑人",
+      "initial_state": "陈默怀疑苏曼并未离开，苏曼察觉被跟踪但不知对方身份"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "建立日常中的恐怖谷效应：发现偷拍手机，确立“家中有人”的物理威胁。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "林浅在衣柜夹层发现一部正在充电的黑色手机，解锁后看到大量自己熟睡的照片，时间跨度一个月",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "最后一张照片拍摄于昨晚3:00，角度是从衣柜内部向外拍，林浅惊恐检查衣柜内部结构",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林浅拨打苏曼电话质问，苏曼声音慵懒表示自己在巴黎倒时差，背景音却是熟悉的街道噪音",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林浅整理衣柜，手指触碰到温热的充电器插头，拔出一部陌生手机，屏幕亮起显示'充电中'，壁纸是林浅昨晚穿的衣服。",
+      "ending_cliffhanger_requirement": "林浅挂断电话，听到门外传来钥匙插入锁孔的声音，监控显示门外空无一人，但门把手缓缓转动。",
+      "emotional_beat": "疑神疑鬼与侵入感"
+    },
+    {
+      "episode_no": 2,
+      "goal": "引入盟友与干扰项：陈默介入排除物理入侵，线索指向精神控制，林浅开始自我怀疑。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "陈默帮林浅安装针孔摄像头探测器，排除了外部入侵可能，但在床头灯插座发现微型录音笔",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "林浅复诊，赵医生暗示她的幻听可能是人格分裂前兆，并增加药量，林浅产生依赖",
+          "assigned_to": "dr_zhao"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林浅回家发现药瓶被换过，瓶底刻着苏曼名字的缩写'SM'，怀疑是苏曼潜入下药",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：陈默拿着金属探测仪扫过林浅全身，仪器在靠近她口袋时剧烈蜂鸣，掏出的却是那部黑色手机。",
+      "ending_cliffhanger_requirement": "林浅查看赵医生的处方单背面，发现一行潦草的字：'今晚别吃药，看镜子。'",
+      "emotional_beat": "信任危机与自我怀疑"
+    },
+    {
+      "episode_no": 3,
+      "goal": "错误归因与升级：锁定苏曼为真凶，正面对峙却发现苏曼也是受害者/观察者，陈默身份暴露。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "林浅根据声音定位找到对面废弃写字楼，闯入苏曼的'巢穴'，墙上贴满林浅的照片和赵医生的资料",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "苏曼现身，承认偷拍但辩称是为了记录林浅夜间的异常行为以保护她，并指出陈默行踪可疑",
+          "assigned_to": "su_man"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "陈默赶到救下被苏曼挟持的林浅，搏斗中掉落一本笔记，上面记录着林浅每晚的行踪，笔迹与赵医生相同",
+          "assigned_to": "chen_mo"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林浅透过望远镜看到对面窗户里，苏曼正举着相机对准这边，镜头反光中映出一个站在林浅身后的黑影。",
+      "ending_cliffhanger_requirement": "陈默将林浅锁在安全屋，转身面对赶来的赵医生，赵医生微笑着说：'实验体回收完毕。'",
+      "emotional_beat": "绝望与背叛"
+    },
+    {
+      "episode_no": 4,
+      "goal": "真相揭露与内部反转：揭示DID真相，林浅意识到自己是共犯，从被动受害转为主动布局。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "林浅在安全屋镜子里看到自己眼神突变，'阿红'人格苏醒，回忆起是自己潜入衣柜放置手机以留下证据",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "赵医生试图给林浅注射镇静剂，被'阿红'反制，陈默其实早已识破赵医生并配合演戏取证",
+          "assigned_to": "dr_zhao"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林浅主副人格达成短暂和解，利用'阿红'的暴力倾向制服赵医生，获取了其犯罪录音",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林浅从昏迷中醒来，发现自己双手沾血，面前是倒地的赵医生，手中握着注射器。",
+      "ending_cliffhanger_requirement": "警笛声远去，林浅回到家，打开衣柜，里面整整齐齐挂着两套衣服：一套温柔淡雅，一套血红张扬。",
+      "emotional_beat": "细思恐极与主体重构"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终局与新常态：法律制裁反派，林浅接受不完美的自己，但留下人格共存的悬疑尾巴。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "警方根据陈默提供的证据逮捕赵医生，苏曼因非法入侵和骚扰被拘留，但免予重罪起诉",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林浅停止服药，在画室创作一幅双人自画像，陈默前来告别，表示任务完成但会持续关注",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林浅独自在家，对着镜子练习微笑，镜中的倒影延迟了一秒才做出反应，露出诡异的红色口红印",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：审讯室外，林浅隔着玻璃看着颓废的赵医生，赵医生突然抬头，用口型说：'她还在。'",
+      "ending_cliffhanger_requirement": "林浅拿起红色外套穿上，对着镜头眨眼，声音却变成了低沉的男声（或苏曼的声音）：'晚安，亲爱的。'",
+      "emotional_beat": "释然与新的恐惧"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_phone",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集发现的偷拍手机 → 第4集揭示是林浅副人格'阿红'故意放置，用于记录主治医生的违规行为"
+    },
+    {
+      "thread_id": "t2_medicine",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集药瓶被换/赵医生增药 → 第4集揭示药物旨在抑制主人格、强化副人格，以便观察极端状态"
+    },
+    {
+      "thread_id": "t3_mirror",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第2集结尾处方单提示'看镜子' → 第5集结尾镜中倒影延迟，暗示人格融合失败或新的共生关系开始"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "禁止出现超自然元素（如鬼魂、魔法），所有惊悚必须基于心理学或人为犯罪",
+      "禁止角色在未获取信息的情况下做出全知判断（如林浅不能直接知道赵医生的动机，除非通过线索推导）",
+      "禁止结局机械降神（警察必须在前期有铺垫出现，或通过主角合法手段报警）"
+    ]
+  }
+}

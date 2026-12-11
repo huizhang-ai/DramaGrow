@@ -1,0 +1,521 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "离婚冷静期，请克制心动",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G2_tianchong_01",
+  "genre_id": "G2",
+  "logline": "为了拿到奶奶遗产被迫联姻的冷面总裁，在结婚满一年准备离婚时，发现温顺妻子早已拟定好“断舍离”清单并订好单程机票，而他手机里那个设为“特别关注”的匿名账号，竟然就是妻子本人。",
+  "audience_promise": [
+    "情感拉扯：从冷漠忽视到恐慌追妻的心理反转",
+    "高甜时刻：口是心非的丈夫在不知情的情况下疯狂宠妻",
+    "虐点回报：妻子的清醒抽离让傲慢者低头，误会解除后的加倍补偿"
+  ],
+  "characters": [
+    {
+      "id": "gu_yan",
+      "name": "顾言",
+      "role_type": "protagonist",
+      "persona": "29岁，科技新贵，极度理性且控制欲强。认为婚姻是商业契约，对感情迟钝但行动力极强。",
+      "voice": "短句为主，命令式语气，常用词为'效率'、'没必要'、'按流程'；被戳穿时会僵硬地转移话题或沉默。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "顾言一直在匿名社交平台上关注并私信一位名为'树洞小姐'的用户，倾诉对婚姻的困惑，而该用户正是他的妻子沈清。",
+          "known_by": [
+            "gu_yan"
+          ],
+          "must_stay_hidden_until_episode": 5
+        }
+      ]
+    },
+    {
+      "id": "shen_qing",
+      "name": "沈清",
+      "role_type": "protagonist",
+      "persona": "26岁，插画师，外表温顺隐忍，内心清醒独立。在这一年婚姻中攒够了失望，决定在纪念日当天结束一切。",
+      "voice": "温和但有距离感，多用敬语'您'、'顾总'；独白时犀利冷静，常用'算了'、'就这样吧'作为心理终结。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈清就是顾言匿名倾诉对象'树洞小姐'，她早就知道顾言的身份，但选择配合演戏直到离婚。",
+          "known_by": [
+            "shen_qing"
+          ],
+          "must_stay_hidden_until_episode": 5
+        },
+        {
+          "content": "沈清并未真正接受顾言给的副卡，而是将每一笔顾言转来的'家用'都存入了独立的'自由基金'账户。",
+          "known_by": [
+            "shen_qing"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "antagonist",
+      "persona": "28岁，顾言的青梅竹马/公司合伙人，精致利己主义者。自认为是顾言的唯一知己，视沈清为障碍。",
+      "voice": "亲昵中带刺，喜欢用反问句（'你不会不知道吧？'）；在顾言面前示弱撒娇，在沈清面前居高临下。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    },
+    {
+      "id": "assistant_chen",
+      "name": "陈特助",
+      "role_type": "ally",
+      "persona": "30岁，顾言的特助，也是唯一的知情旁观者。经常被迫在老板的傲娇和老板娘的冷漠之间传话。",
+      "voice": "职业化且略带无奈，常叹气；说话喜欢留半句暗示（'顾总，这份文件...您再想想？'）。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "gu_yan",
+      "b": "shen_qing",
+      "type": "契约夫妻",
+      "initial_state": "表面相敬如宾，实则顾言忽视，沈清心死准备离开"
+    },
+    {
+      "a": "gu_yan",
+      "b": "lin_wan",
+      "type": "青梅竹马/合作伙伴",
+      "initial_state": "林婉单方面暧昧，顾言视为工作伙伴但界限模糊"
+    },
+    {
+      "a": "shen_qing",
+      "b": "gu_yan",
+      "type": "网友/夫妻",
+      "initial_state": "线上灵魂伴侣（互相不知情），线下陌生室友"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立离婚倒计时：沈清提出离婚，顾言误以为是欲擒故纵，继续冷漠对待。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "结婚一周年早餐桌上，沈清平静递上离婚协议，顾言看都没看直接扔进垃圾桶，嘲讽她想要更多零花钱。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "沈清没有争辩，转身开始打包行李，只带走自己的画作和几件旧衣，留下顾言送的所有奢侈品。",
+          "assigned_to": "shen_qing"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "当晚顾言失眠，习惯性打开匿名APP向'树洞小姐'抱怨妻子的无理取闹，却收到对方回复：'也许她只是累了。'"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：沈清将签好字的离婚协议书推到顾言手边的咖啡杯旁，顾言正皱眉看着股票大盘，头也不抬地说'别闹'。",
+      "ending_cliffhanger_requirement": "沈清关上书房门，手机亮起，显示匿名APP弹窗：'树洞小姐'上线了。顾言在客厅对着手机屏幕露出从未有过的温柔神情。",
+      "emotional_beat": "冷漠与错位的讽刺"
+    },
+    {
+      "episode_no": 2,
+      "goal": "资源切割与绿茶挑衅：沈清切断经济依赖，林婉介入激化矛盾，顾言产生轻微不适但未觉醒。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "林婉来公司送文件，故意在沈清面前展示顾言送她的限量版胸针，暗示自己更懂顾言喜好。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "沈清淡然回应并归还胸针，顾言目睹全程感到莫名烦躁，但未开口维护。",
+          "assigned_to": "shen_qing"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "沈清查询'自由基金'余额确认充足，并将顾言的黑卡剪断寄回，附言'两清'。顾言收到卡片碎片，第一次感到失控。"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：林婉踩着高跟鞋闯入总裁办，将胸针盒放在沈清面前，笑着说'顾言说你戴这个俗气，让我来处理'。",
+      "ending_cliffhanger_requirement": "顾言捏着被剪碎的黑卡，陈特助走进来低声说：'顾总，沈女士注销了所有关联账户，并申请了护照加急办理。'",
+      "emotional_beat": "焦虑初现与决绝"
+    },
+    {
+      "episode_no": 3,
+      "goal": "真相边缘试探：顾言发现沈清的异常，试图挽回却因傲慢搞砸，意外获得关键线索。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "顾言发疯般寻找沈清，陈特助告知沈清已请假且人不在家。顾言震惊于她的'不贪财'和'真离开'。",
+          "assigned_to": "assistant_chen"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "顾言在沈清画室找到一本速写本，里面全是他在沙发上睡着、工作时皱眉的侧影，背面写着'再见，陌生人'。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "顾言再次联系'树洞小姐'求助，对方发来一张机场候机厅的照片（局部），顾言觉得背景眼熟但无法确定地点。"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：顾言拿着被退回的黑卡站在银行VIP室门口，经理尴尬地解释'沈女士说这是不当得利，坚持退回'。",
+      "ending_cliffhanger_requirement": "顾言盯着那张机场照片，突然想起沈清护照上的签证页——那是飞往苏黎世的单程票。他抓起车钥匙冲出办公室，此时林婉打来电话：'顾言，你在哪？'",
+      "emotional_beat": "恐慌爆发与觉醒"
+    },
+    {
+      "episode_no": 4,
+      "goal": "危机升级与拦截失败：顾言赶往机场受阻，林婉制造最后障碍，沈清即将登机。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "顾言在高速上遭遇林婉故意制造的轻微追尾事故，林婉哭诉受伤要求顾言陪同去医院，试图拖延时间。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "顾言识破林婉伎俩，冷漠报警处理并弃车狂奔至地铁站，展现前所未有的狼狈与急切。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "沈清在安检口接到顾言电话，顾言喘息着说'别走'，沈清看着登机牌，轻声说'顾言，我们结束了'，挂断电话走向安检通道。"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：刺耳的刹车声，顾言的车尾被撞凹，林婉捂着额头下车，眼泪瞬间涌出：'顾言，我头晕...'。",
+      "ending_cliffhanger_requirement": "安检门关闭，沈清的身影消失在通道尽头。顾言站在安检线外，手里紧紧攥着那本速写本，周围人来人往，他却像被世界抛弃。",
+      "emotional_beat": "绝望与极限施压"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极反转与和解：马甲掉落，顾言放下尊严挽留，两人重新定义关系。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "顾言利用特权冲入隔离区（或等待下一班最早航班追上），在登机口前拦住沈清，当众道歉并承认自己的无知。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "争执中沈清手机掉落，屏幕亮着与'树洞先生'（顾言）的聊天界面。顾言看到自己的头像和沈清的备注，瞬间僵住。",
+          "assigned_to": "shen_qing"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "顾言颤抖着拿出自己的手机，展示同样的聊天框。两人对视，所有的误解在这一刻转化为巨大的荒谬感和宿命感。顾言撕毁离婚协议：'这次，换我追你。'沈清取消登机，两人拥抱。"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：广播播报'前往苏黎世的航班即将截止登机'，沈清拉着行李箱回头，看见顾言气喘吁吁地跑来，领带歪斜，眼神慌乱。",
+      "ending_cliffhanger_requirement": "两人坐在机场咖啡厅，顾言小心翼翼地问'树洞小姐，今晚能一起吃个饭吗？'沈清嘴角微扬，回复了一个'嗯'字。镜头拉远，两人的影子交叠在一起。",
+      "emotional_beat": "极致拉扯后的甜蜜释然"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_anonymous_chat",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第 1 集顾言向'树洞小姐'倾诉 → 第 5 集揭示'树洞小姐'即沈清，聊天内容成为打破隔阂的关键证据"
+    },
+    {
+      "thread_id": "t2_divorce_list",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第 1 集沈清打包行李只带旧物 → 第 3 集顾言发现速写本和未动的奢侈品，意识到沈清从未贪图他的钱财，而是渴望被看见"
+    },
+    {
+      "thread_id": "t3_airport_photo",
+      "setup_episode": 3,
+      "payoff_episode": 5,
+      "description": "第 3 集'树洞小姐'发的机场局部照 → 第 5 集顾言认出背景并赶到机场，完成物理空间的追逐闭环"
+    },
+    {
+      "thread_id": "t4_lin_wan_obstacle",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第 2 集林婉展示胸针宣示主权 → 第 4 集林婉制造车祸阻碍顾言追妻，彻底暴露其自私本质，促使顾言彻底切割"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "误会靠双方集体降智维持（顾言的冷漠必须源于性格缺陷而非愚蠢，沈清的沉默必须源于失望而非软弱）",
+      "强势方越界行为无后果美化（顾言前期的忽视必须在后期付出实质性代价和情感劳动来弥补）",
+      "感情升温无触发事件（顾言的转变必须由具体物件如速写本、聊天记录触发，不能凭空变深情）"
+    ]
+  }
+}

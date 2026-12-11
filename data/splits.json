@@ -1,0 +1,2784 @@
+{
+  "seed": 20260711,
+  "rule": "per-genre shuffle -> 2 train / 1 dev / 2 test",
+  "splits": {
+    "G1_nixi_05": "train",
+    "G1_nixi_03": "train",
+    "G1_nixi_02": "dev",
+    "G1_nixi_01": "test",
+    "G1_nixi_04": "test",
+    "G2_tianchong_01": "train",
+    "G2_tianchong_03": "train",
+    "G2_tianchong_04": "dev",
+    "G2_tianchong_02": "test",
+    "G2_tianchong_05": "test",
+    "G3_fuchou_05": "train",
+    "G3_fuchou_04": "train",
+    "G3_fuchou_03": "dev",
+    "G3_fuchou_01": "test",
+    "G3_fuchou_02": "test",
+    "G4_chuanyue_04": "train",
+    "G4_chuanyue_03": "train",
+    "G4_chuanyue_05": "dev",
+    "G4_chuanyue_01": "test",
+    "G4_chuanyue_02": "test",
+    "G5_xuanyi_04": "train",
+    "G5_xuanyi_03": "train",
+    "G5_xuanyi_02": "dev",
+    "G5_xuanyi_05": "test",
+    "G5_xuanyi_01": "test",
+    "G6_jiating_03": "train",
+    "G6_jiating_02": "train",
+    "G6_jiating_04": "dev",
+    "G6_jiating_05": "test",
+    "G6_jiating_01": "test",
+    "G7_gongdou_03": "train",
+    "G7_gongdou_02": "train",
+    "G7_gongdou_04": "dev",
+    "G7_gongdou_05": "test",
+    "G7_gongdou_01": "test",
+    "G8_zainan_04": "train",
+    "G8_zainan_01": "train",
+    "G8_zainan_02": "dev",
+    "G8_zainan_05": "test",
+    "G8_zainan_03": "test"
+  },
+  "initial_annotation_pairs": {
+    "DG-001": {
+      "series_id": "G3_fuchou_02",
+      "split": "test",
+      "unit": "F",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I8_G3_fuchou_02_01/edited.md"
+          ],
+          "start": 0,
+          "end": 5190
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I8_G3_fuchou_02_01/clean.md"
+          ],
+          "start": 0,
+          "end": 5134
+        }
+      }
+    },
+    "DG-002": {
+      "series_id": "G5_xuanyi_01",
+      "split": "test",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G5_xuanyi_01/source_4/ep1.md",
+            "data/scripts/G5_xuanyi_01/source_4/ep2.md",
+            "data/scripts/G5_xuanyi_01/source_4/ep3.md",
+            "data/scripts/G5_xuanyi_01/source_4/ep4.md",
+            "data/scripts/G5_xuanyi_01/source_4/ep5.md"
+          ],
+          "start": 0,
+          "end": 3913
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G5_xuanyi_01/source_2/ep1.md",
+            "data/scripts/G5_xuanyi_01/source_2/ep2.md",
+            "data/scripts/G5_xuanyi_01/source_2/ep3.md",
+            "data/scripts/G5_xuanyi_01/source_2/ep4.md",
+            "data/scripts/G5_xuanyi_01/source_2/ep5.md"
+          ],
+          "start": 0,
+          "end": 6988
+        }
+      }
+    },
+    "DG-003": {
+      "series_id": "G7_gongdou_01",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 2,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G7_gongdou_01/source_4/ep1.md",
+            "data/scripts/G7_gongdou_01/source_4/ep2.md",
+            "data/scripts/G7_gongdou_01/source_4/ep3.md",
+            "data/scripts/G7_gongdou_01/source_4/ep4.md",
+            "data/scripts/G7_gongdou_01/source_4/ep5.md"
+          ],
+          "start": 935,
+          "end": 2190
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G7_gongdou_01/source_3/ep1.md",
+            "data/scripts/G7_gongdou_01/source_3/ep2.md",
+            "data/scripts/G7_gongdou_01/source_3/ep3.md",
+            "data/scripts/G7_gongdou_01/source_3/ep4.md",
+            "data/scripts/G7_gongdou_01/source_3/ep5.md"
+          ],
+          "start": 847,
+          "end": 1871
+        }
+      }
+    },
+    "DG-004": {
+      "series_id": "G4_chuanyue_01",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I4_G4_chuanyue_01_01/clean.md"
+          ],
+          "start": 1901,
+          "end": 3152
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I4_G4_chuanyue_01_01/edited.md"
+          ],
+          "start": 1901,
+          "end": 3291
+        }
+      }
+    },
+    "DG-005": {
+      "series_id": "G4_chuanyue_02",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 1,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I2_G4_chuanyue_02_01/edited.md"
+          ],
+          "start": 0,
+          "end": 713
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I2_G4_chuanyue_02_01/clean.md"
+          ],
+          "start": 0,
+          "end": 687
+        }
+      }
+    },
+    "DG-006": {
+      "series_id": "G2_tianchong_01",
+      "split": "train",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G2_tianchong_01/source_1/ep1.md",
+            "data/scripts/G2_tianchong_01/source_1/ep2.md",
+            "data/scripts/G2_tianchong_01/source_1/ep3.md",
+            "data/scripts/G2_tianchong_01/source_1/ep4.md",
+            "data/scripts/G2_tianchong_01/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 5030
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G2_tianchong_01/source_4/ep1.md",
+            "data/scripts/G2_tianchong_01/source_4/ep2.md",
+            "data/scripts/G2_tianchong_01/source_4/ep3.md",
+            "data/scripts/G2_tianchong_01/source_4/ep4.md",
+            "data/scripts/G2_tianchong_01/source_4/ep5.md"
+          ],
+          "start": 0,
+          "end": 4546
+        }
+      }
+    },
+    "DG-007": {
+      "series_id": "G7_gongdou_01",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I2_G7_gongdou_01_01/clean.md"
+          ],
+          "start": 2988,
+          "end": 4212
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I2_G7_gongdou_01_01/edited.md"
+          ],
+          "start": 2988,
+          "end": 4207
+        }
+      }
+    },
+    "DG-008": {
+      "series_id": "G3_fuchou_03",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 2,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G3_fuchou_03/source_3/ep1.md",
+            "data/scripts/G3_fuchou_03/source_3/ep2.md",
+            "data/scripts/G3_fuchou_03/source_3/ep3.md",
+            "data/scripts/G3_fuchou_03/source_3/ep4.md",
+            "data/scripts/G3_fuchou_03/source_3/ep5.md"
+          ],
+          "start": 1078,
+          "end": 2279
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G3_fuchou_03/source_1/ep1.md",
+            "data/scripts/G3_fuchou_03/source_1/ep2.md",
+            "data/scripts/G3_fuchou_03/source_1/ep3.md",
+            "data/scripts/G3_fuchou_03/source_1/ep4.md",
+            "data/scripts/G3_fuchou_03/source_1/ep5.md"
+          ],
+          "start": 1357,
+          "end": 2274
+        }
+      }
+    },
+    "DG-009": {
+      "series_id": "G5_xuanyi_01",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G5_xuanyi_01/source_1/ep1.md",
+            "data/scripts/G5_xuanyi_01/source_1/ep2.md",
+            "data/scripts/G5_xuanyi_01/source_1/ep3.md",
+            "data/scripts/G5_xuanyi_01/source_1/ep4.md",
+            "data/scripts/G5_xuanyi_01/source_1/ep5.md"
+          ],
+          "start": 4540,
+          "end": 6659
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G5_xuanyi_01/source_2/ep1.md",
+            "data/scripts/G5_xuanyi_01/source_2/ep2.md",
+            "data/scripts/G5_xuanyi_01/source_2/ep3.md",
+            "data/scripts/G5_xuanyi_01/source_2/ep4.md",
+            "data/scripts/G5_xuanyi_01/source_2/ep5.md"
+          ],
+          "start": 3623,
+          "end": 5260
+        }
+      }
+    },
+    "DG-010": {
+      "series_id": "G2_tianchong_04",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 2,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G2_tianchong_04/source_4/ep1.md",
+            "data/scripts/G2_tianchong_04/source_4/ep2.md",
+            "data/scripts/G2_tianchong_04/source_4/ep3.md",
+            "data/scripts/G2_tianchong_04/source_4/ep4.md",
+            "data/scripts/G2_tianchong_04/source_4/ep5.md"
+          ],
+          "start": 722,
+          "end": 1516
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G2_tianchong_04/source_1/ep1.md",
+            "data/scripts/G2_tianchong_04/source_1/ep2.md",
+            "data/scripts/G2_tianchong_04/source_1/ep3.md",
+            "data/scripts/G2_tianchong_04/source_1/ep4.md",
+            "data/scripts/G2_tianchong_04/source_1/ep5.md"
+          ],
+          "start": 1169,
+          "end": 2153
+        }
+      }
+    },
+    "DG-011": {
+      "series_id": "G1_nixi_02",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G1_nixi_02/source_1/ep1.md",
+            "data/scripts/G1_nixi_02/source_1/ep2.md",
+            "data/scripts/G1_nixi_02/source_1/ep3.md",
+            "data/scripts/G1_nixi_02/source_1/ep4.md",
+            "data/scripts/G1_nixi_02/source_1/ep5.md"
+          ],
+          "start": 2244,
+          "end": 3444
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G1_nixi_02/source_2/ep1.md",
+            "data/scripts/G1_nixi_02/source_2/ep2.md",
+            "data/scripts/G1_nixi_02/source_2/ep3.md",
+            "data/scripts/G1_nixi_02/source_2/ep4.md",
+            "data/scripts/G1_nixi_02/source_2/ep5.md"
+          ],
+          "start": 2680,
+          "end": 3859
+        }
+      }
+    },
+    "DG-012": {
+      "series_id": "G3_fuchou_03",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 5,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I1_G3_fuchou_03_01/edited.md"
+          ],
+          "start": 4171,
+          "end": 5283
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I1_G3_fuchou_03_01/clean.md"
+          ],
+          "start": 4171,
+          "end": 5269
+        }
+      }
+    },
+    "DG-013": {
+      "series_id": "G5_xuanyi_05",
+      "split": "test",
+      "unit": "S",
+      "episode_no": 2,
+      "scene_no": 3,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G5_xuanyi_05/source_2/ep1.md",
+            "data/scripts/G5_xuanyi_05/source_2/ep2.md",
+            "data/scripts/G5_xuanyi_05/source_2/ep3.md",
+            "data/scripts/G5_xuanyi_05/source_2/ep4.md",
+            "data/scripts/G5_xuanyi_05/source_2/ep5.md"
+          ],
+          "start": 1252,
+          "end": 1511
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G5_xuanyi_05/source_1/ep1.md",
+            "data/scripts/G5_xuanyi_05/source_1/ep2.md",
+            "data/scripts/G5_xuanyi_05/source_1/ep3.md",
+            "data/scripts/G5_xuanyi_05/source_1/ep4.md",
+            "data/scripts/G5_xuanyi_05/source_1/ep5.md"
+          ],
+          "start": 1767,
+          "end": 1984
+        }
+      }
+    },
+    "DG-014": {
+      "series_id": "G7_gongdou_01",
+      "split": "test",
+      "unit": "S",
+      "episode_no": 4,
+      "scene_no": 2,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I5_G7_gongdou_01_01/edited.md"
+          ],
+          "start": 3481,
+          "end": 3992
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I5_G7_gongdou_01_01/clean.md"
+          ],
+          "start": 3481,
+          "end": 4018
+        }
+      }
+    },
+    "DG-015": {
+      "series_id": "G8_zainan_03",
+      "split": "test",
+      "unit": "F",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I8_G8_zainan_03_01/edited.md"
+          ],
+          "start": 0,
+          "end": 5579
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I8_G8_zainan_03_01/clean.md"
+          ],
+          "start": 0,
+          "end": 5581
+        }
+      }
+    },
+    "DG-016": {
+      "series_id": "G1_nixi_03",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G1_nixi_03/source_4/ep1.md",
+            "data/scripts/G1_nixi_03/source_4/ep2.md",
+            "data/scripts/G1_nixi_03/source_4/ep3.md",
+            "data/scripts/G1_nixi_03/source_4/ep4.md",
+            "data/scripts/G1_nixi_03/source_4/ep5.md"
+          ],
+          "start": 1348,
+          "end": 2253
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G1_nixi_03/source_2/ep1.md",
+            "data/scripts/G1_nixi_03/source_2/ep2.md",
+            "data/scripts/G1_nixi_03/source_2/ep3.md",
+            "data/scripts/G1_nixi_03/source_2/ep4.md",
+            "data/scripts/G1_nixi_03/source_2/ep5.md"
+          ],
+          "start": 2295,
+          "end": 3526
+        }
+      }
+    },
+    "DG-017": {
+      "series_id": "G1_nixi_05",
+      "split": "train",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G1_nixi_05/source_2/ep1.md",
+            "data/scripts/G1_nixi_05/source_2/ep2.md",
+            "data/scripts/G1_nixi_05/source_2/ep3.md",
+            "data/scripts/G1_nixi_05/source_2/ep4.md",
+            "data/scripts/G1_nixi_05/source_2/ep5.md"
+          ],
+          "start": 0,
+          "end": 6211
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G1_nixi_05/source_4/ep1.md",
+            "data/scripts/G1_nixi_05/source_4/ep2.md",
+            "data/scripts/G1_nixi_05/source_4/ep3.md",
+            "data/scripts/G1_nixi_05/source_4/ep4.md",
+            "data/scripts/G1_nixi_05/source_4/ep5.md"
+          ],
+          "start": 0,
+          "end": 4441
+        }
+      }
+    },
+    "DG-018": {
+      "series_id": "G1_nixi_01",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I4_G1_nixi_01_01/edited.md"
+          ],
+          "start": 1613,
+          "end": 2740
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I4_G1_nixi_01_01/clean.md"
+          ],
+          "start": 1613,
+          "end": 2613
+        }
+      }
+    },
+    "DG-019": {
+      "series_id": "G4_chuanyue_04",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 5,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I1_G4_chuanyue_04_01/clean.md"
+          ],
+          "start": 4432,
+          "end": 5566
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I1_G4_chuanyue_04_01/edited.md"
+          ],
+          "start": 4432,
+          "end": 5541
+        }
+      }
+    },
+    "DG-020": {
+      "series_id": "G1_nixi_01",
+      "split": "test",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G1_nixi_01/source_1/ep1.md",
+            "data/scripts/G1_nixi_01/source_1/ep2.md",
+            "data/scripts/G1_nixi_01/source_1/ep3.md",
+            "data/scripts/G1_nixi_01/source_1/ep4.md",
+            "data/scripts/G1_nixi_01/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 4504
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G1_nixi_01/source_3/ep1.md",
+            "data/scripts/G1_nixi_01/source_3/ep2.md",
+            "data/scripts/G1_nixi_01/source_3/ep3.md",
+            "data/scripts/G1_nixi_01/source_3/ep4.md",
+            "data/scripts/G1_nixi_01/source_3/ep5.md"
+          ],
+          "start": 0,
+          "end": 4557
+        }
+      }
+    },
+    "DG-021": {
+      "series_id": "G6_jiating_01",
+      "split": "test",
+      "unit": "S",
+      "episode_no": 3,
+      "scene_no": 1,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I5_G6_jiating_01_01/edited.md"
+          ],
+          "start": 1989,
+          "end": 2584
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I5_G6_jiating_01_01/clean.md"
+          ],
+          "start": 1989,
+          "end": 2584
+        }
+      }
+    },
+    "DG-022": {
+      "series_id": "G1_nixi_04",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 1,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I3_G1_nixi_04_01/edited.md"
+          ],
+          "start": 0,
+          "end": 645
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I3_G1_nixi_04_01/clean.md"
+          ],
+          "start": 0,
+          "end": 643
+        }
+      }
+    },
+    "DG-023": {
+      "series_id": "G5_xuanyi_03",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 1,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G5_xuanyi_03/source_3/ep1.md",
+            "data/scripts/G5_xuanyi_03/source_3/ep2.md",
+            "data/scripts/G5_xuanyi_03/source_3/ep3.md",
+            "data/scripts/G5_xuanyi_03/source_3/ep4.md",
+            "data/scripts/G5_xuanyi_03/source_3/ep5.md"
+          ],
+          "start": 0,
+          "end": 1021
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G5_xuanyi_03/source_1/ep1.md",
+            "data/scripts/G5_xuanyi_03/source_1/ep2.md",
+            "data/scripts/G5_xuanyi_03/source_1/ep3.md",
+            "data/scripts/G5_xuanyi_03/source_1/ep4.md",
+            "data/scripts/G5_xuanyi_03/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 1229
+        }
+      }
+    },
+    "DG-024": {
+      "series_id": "G5_xuanyi_02",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 1,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G5_xuanyi_02/source_2/ep1.md",
+            "data/scripts/G5_xuanyi_02/source_2/ep2.md",
+            "data/scripts/G5_xuanyi_02/source_2/ep3.md",
+            "data/scripts/G5_xuanyi_02/source_2/ep4.md",
+            "data/scripts/G5_xuanyi_02/source_2/ep5.md"
+          ],
+          "start": 0,
+          "end": 1064
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G5_xuanyi_02/source_1/ep1.md",
+            "data/scripts/G5_xuanyi_02/source_1/ep2.md",
+            "data/scripts/G5_xuanyi_02/source_1/ep3.md",
+            "data/scripts/G5_xuanyi_02/source_1/ep4.md",
+            "data/scripts/G5_xuanyi_02/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 1109
+        }
+      }
+    },
+    "DG-025": {
+      "series_id": "G2_tianchong_03",
+      "split": "train",
+      "unit": "S",
+      "episode_no": 1,
+      "scene_no": 1,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G2_tianchong_03/source_2/ep1.md",
+            "data/scripts/G2_tianchong_03/source_2/ep2.md",
+            "data/scripts/G2_tianchong_03/source_2/ep3.md",
+            "data/scripts/G2_tianchong_03/source_2/ep4.md",
+            "data/scripts/G2_tianchong_03/source_2/ep5.md"
+          ],
+          "start": 10,
+          "end": 192
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G2_tianchong_03/source_4/ep1.md",
+            "data/scripts/G2_tianchong_03/source_4/ep2.md",
+            "data/scripts/G2_tianchong_03/source_4/ep3.md",
+            "data/scripts/G2_tianchong_03/source_4/ep4.md",
+            "data/scripts/G2_tianchong_03/source_4/ep5.md"
+          ],
+          "start": 10,
+          "end": 254
+        }
+      }
+    },
+    "DG-026": {
+      "series_id": "G4_chuanyue_02",
+      "split": "test",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G4_chuanyue_02/source_2/ep1.md",
+            "data/scripts/G4_chuanyue_02/source_2/ep2.md",
+            "data/scripts/G4_chuanyue_02/source_2/ep3.md",
+            "data/scripts/G4_chuanyue_02/source_2/ep4.md",
+            "data/scripts/G4_chuanyue_02/source_2/ep5.md"
+          ],
+          "start": 0,
+          "end": 5101
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G4_chuanyue_02/source_1/ep1.md",
+            "data/scripts/G4_chuanyue_02/source_1/ep2.md",
+            "data/scripts/G4_chuanyue_02/source_1/ep3.md",
+            "data/scripts/G4_chuanyue_02/source_1/ep4.md",
+            "data/scripts/G4_chuanyue_02/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 5788
+        }
+      }
+    },
+    "DG-027": {
+      "series_id": "G5_xuanyi_05",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G5_xuanyi_05/source_3/ep1.md",
+            "data/scripts/G5_xuanyi_05/source_3/ep2.md",
+            "data/scripts/G5_xuanyi_05/source_3/ep3.md",
+            "data/scripts/G5_xuanyi_05/source_3/ep4.md",
+            "data/scripts/G5_xuanyi_05/source_3/ep5.md"
+          ],
+          "start": 4094,
+          "end": 4988
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G5_xuanyi_05/source_2/ep1.md",
+            "data/scripts/G5_xuanyi_05/source_2/ep2.md",
+            "data/scripts/G5_xuanyi_05/source_2/ep3.md",
+            "data/scripts/G5_xuanyi_05/source_2/ep4.md",
+            "data/scripts/G5_xuanyi_05/source_2/ep5.md"
+          ],
+          "start": 2978,
+          "end": 4550
+        }
+      }
+    },
+    "DG-028": {
+      "series_id": "G2_tianchong_05",
+      "split": "test",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G2_tianchong_05/source_2/ep1.md",
+            "data/scripts/G2_tianchong_05/source_2/ep2.md",
+            "data/scripts/G2_tianchong_05/source_2/ep3.md",
+            "data/scripts/G2_tianchong_05/source_2/ep4.md",
+            "data/scripts/G2_tianchong_05/source_2/ep5.md"
+          ],
+          "start": 0,
+          "end": 7344
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G2_tianchong_05/source_3/ep1.md",
+            "data/scripts/G2_tianchong_05/source_3/ep2.md",
+            "data/scripts/G2_tianchong_05/source_3/ep3.md",
+            "data/scripts/G2_tianchong_05/source_3/ep4.md",
+            "data/scripts/G2_tianchong_05/source_3/ep5.md"
+          ],
+          "start": 0,
+          "end": 4165
+        }
+      }
+    },
+    "DG-029": {
+      "series_id": "G4_chuanyue_03",
+      "split": "train",
+      "unit": "F",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I8_G4_chuanyue_03_01/edited.md"
+          ],
+          "start": 0,
+          "end": 6330
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I8_G4_chuanyue_03_01/clean.md"
+          ],
+          "start": 0,
+          "end": 6409
+        }
+      }
+    },
+    "DG-030": {
+      "series_id": "G5_xuanyi_02",
+      "split": "dev",
+      "unit": "S",
+      "episode_no": 3,
+      "scene_no": 1,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G5_xuanyi_02/source_2/ep1.md",
+            "data/scripts/G5_xuanyi_02/source_2/ep2.md",
+            "data/scripts/G5_xuanyi_02/source_2/ep3.md",
+            "data/scripts/G5_xuanyi_02/source_2/ep4.md",
+            "data/scripts/G5_xuanyi_02/source_2/ep5.md"
+          ],
+          "start": 2481,
+          "end": 2746
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G5_xuanyi_02/source_1/ep1.md",
+            "data/scripts/G5_xuanyi_02/source_1/ep2.md",
+            "data/scripts/G5_xuanyi_02/source_1/ep3.md",
+            "data/scripts/G5_xuanyi_02/source_1/ep4.md",
+            "data/scripts/G5_xuanyi_02/source_1/ep5.md"
+          ],
+          "start": 2218,
+          "end": 2391
+        }
+      }
+    },
+    "DG-031": {
+      "series_id": "G7_gongdou_05",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 2,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G7_gongdou_05/source_2/ep1.md",
+            "data/scripts/G7_gongdou_05/source_2/ep2.md",
+            "data/scripts/G7_gongdou_05/source_2/ep3.md",
+            "data/scripts/G7_gongdou_05/source_2/ep4.md",
+            "data/scripts/G7_gongdou_05/source_2/ep5.md"
+          ],
+          "start": 1545,
+          "end": 2751
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G7_gongdou_05/source_4/ep1.md",
+            "data/scripts/G7_gongdou_05/source_4/ep2.md",
+            "data/scripts/G7_gongdou_05/source_4/ep3.md",
+            "data/scripts/G7_gongdou_05/source_4/ep4.md",
+            "data/scripts/G7_gongdou_05/source_4/ep5.md"
+          ],
+          "start": 962,
+          "end": 1829
+        }
+      }
+    },
+    "DG-032": {
+      "series_id": "G8_zainan_01",
+      "split": "train",
+      "unit": "S",
+      "episode_no": 2,
+      "scene_no": 2,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G8_zainan_01/source_1/ep1.md",
+            "data/scripts/G8_zainan_01/source_1/ep2.md",
+            "data/scripts/G8_zainan_01/source_1/ep3.md",
+            "data/scripts/G8_zainan_01/source_1/ep4.md",
+            "data/scripts/G8_zainan_01/source_1/ep5.md"
+          ],
+          "start": 1280,
+          "end": 1467
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G8_zainan_01/source_4/ep1.md",
+            "data/scripts/G8_zainan_01/source_4/ep2.md",
+            "data/scripts/G8_zainan_01/source_4/ep3.md",
+            "data/scripts/G8_zainan_01/source_4/ep4.md",
+            "data/scripts/G8_zainan_01/source_4/ep5.md"
+          ],
+          "start": 916,
+          "end": 1092
+        }
+      }
+    },
+    "DG-033": {
+      "series_id": "G4_chuanyue_02",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 5,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G4_chuanyue_02/source_2/ep1.md",
+            "data/scripts/G4_chuanyue_02/source_2/ep2.md",
+            "data/scripts/G4_chuanyue_02/source_2/ep3.md",
+            "data/scripts/G4_chuanyue_02/source_2/ep4.md",
+            "data/scripts/G4_chuanyue_02/source_2/ep5.md"
+          ],
+          "start": 4077,
+          "end": 5101
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G4_chuanyue_02/source_3/ep1.md",
+            "data/scripts/G4_chuanyue_02/source_3/ep2.md",
+            "data/scripts/G4_chuanyue_02/source_3/ep3.md",
+            "data/scripts/G4_chuanyue_02/source_3/ep4.md",
+            "data/scripts/G4_chuanyue_02/source_3/ep5.md"
+          ],
+          "start": 4475,
+          "end": 5360
+        }
+      }
+    },
+    "DG-034": {
+      "series_id": "G4_chuanyue_05",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 2,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G4_chuanyue_05/source_1/ep1.md",
+            "data/scripts/G4_chuanyue_05/source_1/ep2.md",
+            "data/scripts/G4_chuanyue_05/source_1/ep3.md",
+            "data/scripts/G4_chuanyue_05/source_1/ep4.md",
+            "data/scripts/G4_chuanyue_05/source_1/ep5.md"
+          ],
+          "start": 1124,
+          "end": 2303
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G4_chuanyue_05/source_2/ep1.md",
+            "data/scripts/G4_chuanyue_05/source_2/ep2.md",
+            "data/scripts/G4_chuanyue_05/source_2/ep3.md",
+            "data/scripts/G4_chuanyue_05/source_2/ep4.md",
+            "data/scripts/G4_chuanyue_05/source_2/ep5.md"
+          ],
+          "start": 1518,
+          "end": 2694
+        }
+      }
+    },
+    "DG-035": {
+      "series_id": "G7_gongdou_03",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I4_G7_gongdou_03_01/clean.md"
+          ],
+          "start": 2068,
+          "end": 2880
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I4_G7_gongdou_03_01/edited.md"
+          ],
+          "start": 2068,
+          "end": 3071
+        }
+      }
+    },
+    "DG-036": {
+      "series_id": "G8_zainan_02",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G8_zainan_02/source_3/ep1.md",
+            "data/scripts/G8_zainan_02/source_3/ep2.md",
+            "data/scripts/G8_zainan_02/source_3/ep3.md",
+            "data/scripts/G8_zainan_02/source_3/ep4.md",
+            "data/scripts/G8_zainan_02/source_3/ep5.md"
+          ],
+          "start": 2912,
+          "end": 3911
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G8_zainan_02/source_1/ep1.md",
+            "data/scripts/G8_zainan_02/source_1/ep2.md",
+            "data/scripts/G8_zainan_02/source_1/ep3.md",
+            "data/scripts/G8_zainan_02/source_1/ep4.md",
+            "data/scripts/G8_zainan_02/source_1/ep5.md"
+          ],
+          "start": 3089,
+          "end": 4001
+        }
+      }
+    },
+    "DG-037": {
+      "series_id": "G8_zainan_04",
+      "split": "train",
+      "unit": "S",
+      "episode_no": 5,
+      "scene_no": 3,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G8_zainan_04/source_3/ep1.md",
+            "data/scripts/G8_zainan_04/source_3/ep2.md",
+            "data/scripts/G8_zainan_04/source_3/ep3.md",
+            "data/scripts/G8_zainan_04/source_3/ep4.md",
+            "data/scripts/G8_zainan_04/source_3/ep5.md"
+          ],
+          "start": 4550,
+          "end": 4731
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G8_zainan_04/source_2/ep1.md",
+            "data/scripts/G8_zainan_04/source_2/ep2.md",
+            "data/scripts/G8_zainan_04/source_2/ep3.md",
+            "data/scripts/G8_zainan_04/source_2/ep4.md",
+            "data/scripts/G8_zainan_04/source_2/ep5.md"
+          ],
+          "start": 5641,
+          "end": 5821
+        }
+      }
+    },
+    "DG-038": {
+      "series_id": "G6_jiating_03",
+      "split": "train",
+      "unit": "F",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I8_G6_jiating_03_01/clean.md"
+          ],
+          "start": 0,
+          "end": 5937
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I8_G6_jiating_03_01/edited.md"
+          ],
+          "start": 0,
+          "end": 6007
+        }
+      }
+    },
+    "DG-039": {
+      "series_id": "G8_zainan_05",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 1,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G8_zainan_05/source_3/ep1.md",
+            "data/scripts/G8_zainan_05/source_3/ep2.md",
+            "data/scripts/G8_zainan_05/source_3/ep3.md",
+            "data/scripts/G8_zainan_05/source_3/ep4.md",
+            "data/scripts/G8_zainan_05/source_3/ep5.md"
+          ],
+          "start": 0,
+          "end": 774
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G8_zainan_05/source_1/ep1.md",
+            "data/scripts/G8_zainan_05/source_1/ep2.md",
+            "data/scripts/G8_zainan_05/source_1/ep3.md",
+            "data/scripts/G8_zainan_05/source_1/ep4.md",
+            "data/scripts/G8_zainan_05/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 1046
+        }
+      }
+    },
+    "DG-040": {
+      "series_id": "G8_zainan_02",
+      "split": "dev",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G8_zainan_02/source_4/ep1.md",
+            "data/scripts/G8_zainan_02/source_4/ep2.md",
+            "data/scripts/G8_zainan_02/source_4/ep3.md",
+            "data/scripts/G8_zainan_02/source_4/ep4.md",
+            "data/scripts/G8_zainan_02/source_4/ep5.md"
+          ],
+          "start": 0,
+          "end": 4990
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G8_zainan_02/source_1/ep1.md",
+            "data/scripts/G8_zainan_02/source_1/ep2.md",
+            "data/scripts/G8_zainan_02/source_1/ep3.md",
+            "data/scripts/G8_zainan_02/source_1/ep4.md",
+            "data/scripts/G8_zainan_02/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 5032
+        }
+      }
+    },
+    "DG-041": {
+      "series_id": "G1_nixi_02",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I2_G1_nixi_02_01/edited.md"
+          ],
+          "start": 2655,
+          "end": 3608
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I2_G1_nixi_02_01/clean.md"
+          ],
+          "start": 2655,
+          "end": 3607
+        }
+      }
+    },
+    "DG-042": {
+      "series_id": "G4_chuanyue_05",
+      "split": "dev",
+      "unit": "S",
+      "episode_no": 3,
+      "scene_no": 3,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I5_G4_chuanyue_05_01/clean.md"
+          ],
+          "start": 3073,
+          "end": 3535
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I5_G4_chuanyue_05_01/edited.md"
+          ],
+          "start": 3073,
+          "end": 3534
+        }
+      }
+    },
+    "DG-043": {
+      "series_id": "G1_nixi_03",
+      "split": "train",
+      "unit": "S",
+      "episode_no": 5,
+      "scene_no": 2,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G1_nixi_03/source_2/ep1.md",
+            "data/scripts/G1_nixi_03/source_2/ep2.md",
+            "data/scripts/G1_nixi_03/source_2/ep3.md",
+            "data/scripts/G1_nixi_03/source_2/ep4.md",
+            "data/scripts/G1_nixi_03/source_2/ep5.md"
+          ],
+          "start": 5430,
+          "end": 5812
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G1_nixi_03/source_1/ep1.md",
+            "data/scripts/G1_nixi_03/source_1/ep2.md",
+            "data/scripts/G1_nixi_03/source_1/ep3.md",
+            "data/scripts/G1_nixi_03/source_1/ep4.md",
+            "data/scripts/G1_nixi_03/source_1/ep5.md"
+          ],
+          "start": 4386,
+          "end": 4648
+        }
+      }
+    },
+    "DG-044": {
+      "series_id": "G3_fuchou_04",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 2,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G3_fuchou_04/source_4/ep1.md",
+            "data/scripts/G3_fuchou_04/source_4/ep2.md",
+            "data/scripts/G3_fuchou_04/source_4/ep3.md",
+            "data/scripts/G3_fuchou_04/source_4/ep4.md",
+            "data/scripts/G3_fuchou_04/source_4/ep5.md"
+          ],
+          "start": 572,
+          "end": 1179
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G3_fuchou_04/source_1/ep1.md",
+            "data/scripts/G3_fuchou_04/source_1/ep2.md",
+            "data/scripts/G3_fuchou_04/source_1/ep3.md",
+            "data/scripts/G3_fuchou_04/source_1/ep4.md",
+            "data/scripts/G3_fuchou_04/source_1/ep5.md"
+          ],
+          "start": 1033,
+          "end": 2101
+        }
+      }
+    },
+    "DG-045": {
+      "series_id": "G8_zainan_03",
+      "split": "test",
+      "unit": "S",
+      "episode_no": 3,
+      "scene_no": 2,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G8_zainan_03/source_3/ep1.md",
+            "data/scripts/G8_zainan_03/source_3/ep2.md",
+            "data/scripts/G8_zainan_03/source_3/ep3.md",
+            "data/scripts/G8_zainan_03/source_3/ep4.md",
+            "data/scripts/G8_zainan_03/source_3/ep5.md"
+          ],
+          "start": 2770,
+          "end": 3229
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G8_zainan_03/source_2/ep1.md",
+            "data/scripts/G8_zainan_03/source_2/ep2.md",
+            "data/scripts/G8_zainan_03/source_2/ep3.md",
+            "data/scripts/G8_zainan_03/source_2/ep4.md",
+            "data/scripts/G8_zainan_03/source_2/ep5.md"
+          ],
+          "start": 3021,
+          "end": 3115
+        }
+      }
+    },
+    "DG-046": {
+      "series_id": "G4_chuanyue_04",
+      "split": "train",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G4_chuanyue_04/source_4/ep1.md",
+            "data/scripts/G4_chuanyue_04/source_4/ep2.md",
+            "data/scripts/G4_chuanyue_04/source_4/ep3.md",
+            "data/scripts/G4_chuanyue_04/source_4/ep4.md",
+            "data/scripts/G4_chuanyue_04/source_4/ep5.md"
+          ],
+          "start": 0,
+          "end": 3634
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G4_chuanyue_04/source_3/ep1.md",
+            "data/scripts/G4_chuanyue_04/source_3/ep2.md",
+            "data/scripts/G4_chuanyue_04/source_3/ep3.md",
+            "data/scripts/G4_chuanyue_04/source_3/ep4.md",
+            "data/scripts/G4_chuanyue_04/source_3/ep5.md"
+          ],
+          "start": 0,
+          "end": 5566
+        }
+      }
+    },
+    "DG-047": {
+      "series_id": "G2_tianchong_02",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 1,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G2_tianchong_02/source_1/ep1.md",
+            "data/scripts/G2_tianchong_02/source_1/ep2.md",
+            "data/scripts/G2_tianchong_02/source_1/ep3.md",
+            "data/scripts/G2_tianchong_02/source_1/ep4.md",
+            "data/scripts/G2_tianchong_02/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 1144
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G2_tianchong_02/source_2/ep1.md",
+            "data/scripts/G2_tianchong_02/source_2/ep2.md",
+            "data/scripts/G2_tianchong_02/source_2/ep3.md",
+            "data/scripts/G2_tianchong_02/source_2/ep4.md",
+            "data/scripts/G2_tianchong_02/source_2/ep5.md"
+          ],
+          "start": 0,
+          "end": 1730
+        }
+      }
+    },
+    "DG-048": {
+      "series_id": "G4_chuanyue_01",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G4_chuanyue_01/source_2/ep1.md",
+            "data/scripts/G4_chuanyue_01/source_2/ep2.md",
+            "data/scripts/G4_chuanyue_01/source_2/ep3.md",
+            "data/scripts/G4_chuanyue_01/source_2/ep4.md",
+            "data/scripts/G4_chuanyue_01/source_2/ep5.md"
+          ],
+          "start": 1589,
+          "end": 2682
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G4_chuanyue_01/source_3/ep1.md",
+            "data/scripts/G4_chuanyue_01/source_3/ep2.md",
+            "data/scripts/G4_chuanyue_01/source_3/ep3.md",
+            "data/scripts/G4_chuanyue_01/source_3/ep4.md",
+            "data/scripts/G4_chuanyue_01/source_3/ep5.md"
+          ],
+          "start": 1901,
+          "end": 3152
+        }
+      }
+    },
+    "DG-049": {
+      "series_id": "G5_xuanyi_04",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 5,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G5_xuanyi_04/source_2/ep1.md",
+            "data/scripts/G5_xuanyi_04/source_2/ep2.md",
+            "data/scripts/G5_xuanyi_04/source_2/ep3.md",
+            "data/scripts/G5_xuanyi_04/source_2/ep4.md",
+            "data/scripts/G5_xuanyi_04/source_2/ep5.md"
+          ],
+          "start": 5643,
+          "end": 6900
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G5_xuanyi_04/source_3/ep1.md",
+            "data/scripts/G5_xuanyi_04/source_3/ep2.md",
+            "data/scripts/G5_xuanyi_04/source_3/ep3.md",
+            "data/scripts/G5_xuanyi_04/source_3/ep4.md",
+            "data/scripts/G5_xuanyi_04/source_3/ep5.md"
+          ],
+          "start": 4939,
+          "end": 6190
+        }
+      }
+    },
+    "DG-050": {
+      "series_id": "G8_zainan_02",
+      "split": "dev",
+      "unit": "F",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I6_G8_zainan_02_01/clean.md"
+          ],
+          "start": 0,
+          "end": 5085
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I6_G8_zainan_02_01/edited.md"
+          ],
+          "start": 0,
+          "end": 5070
+        }
+      }
+    },
+    "DG-051": {
+      "series_id": "G8_zainan_05",
+      "split": "test",
+      "unit": "F",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I6_G8_zainan_05_01/clean.md"
+          ],
+          "start": 0,
+          "end": 4857
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I6_G8_zainan_05_01/edited.md"
+          ],
+          "start": 0,
+          "end": 4811
+        }
+      }
+    },
+    "DG-052": {
+      "series_id": "G3_fuchou_04",
+      "split": "train",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G3_fuchou_04/source_4/ep1.md",
+            "data/scripts/G3_fuchou_04/source_4/ep2.md",
+            "data/scripts/G3_fuchou_04/source_4/ep3.md",
+            "data/scripts/G3_fuchou_04/source_4/ep4.md",
+            "data/scripts/G3_fuchou_04/source_4/ep5.md"
+          ],
+          "start": 0,
+          "end": 4003
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G3_fuchou_04/source_3/ep1.md",
+            "data/scripts/G3_fuchou_04/source_3/ep2.md",
+            "data/scripts/G3_fuchou_04/source_3/ep3.md",
+            "data/scripts/G3_fuchou_04/source_3/ep4.md",
+            "data/scripts/G3_fuchou_04/source_3/ep5.md"
+          ],
+          "start": 0,
+          "end": 5954
+        }
+      }
+    },
+    "DG-053": {
+      "series_id": "G4_chuanyue_04",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G4_chuanyue_04/source_3/ep1.md",
+            "data/scripts/G4_chuanyue_04/source_3/ep2.md",
+            "data/scripts/G4_chuanyue_04/source_3/ep3.md",
+            "data/scripts/G4_chuanyue_04/source_3/ep4.md",
+            "data/scripts/G4_chuanyue_04/source_3/ep5.md"
+          ],
+          "start": 2376,
+          "end": 3315
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G4_chuanyue_04/source_4/ep1.md",
+            "data/scripts/G4_chuanyue_04/source_4/ep2.md",
+            "data/scripts/G4_chuanyue_04/source_4/ep3.md",
+            "data/scripts/G4_chuanyue_04/source_4/ep4.md",
+            "data/scripts/G4_chuanyue_04/source_4/ep5.md"
+          ],
+          "start": 1559,
+          "end": 2294
+        }
+      }
+    },
+    "DG-054": {
+      "series_id": "G4_chuanyue_01",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I1_G4_chuanyue_01_01/clean.md"
+          ],
+          "start": 1901,
+          "end": 3152
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I1_G4_chuanyue_01_01/edited.md"
+          ],
+          "start": 1901,
+          "end": 3122
+        }
+      }
+    },
+    "DG-055": {
+      "series_id": "G7_gongdou_04",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 1,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I3_G7_gongdou_04_01/clean.md"
+          ],
+          "start": 0,
+          "end": 1034
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I3_G7_gongdou_04_01/edited.md"
+          ],
+          "start": 0,
+          "end": 1012
+        }
+      }
+    },
+    "DG-056": {
+      "series_id": "G3_fuchou_02",
+      "split": "test",
+      "unit": "S",
+      "episode_no": 1,
+      "scene_no": 2,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G3_fuchou_02/source_1/ep1.md",
+            "data/scripts/G3_fuchou_02/source_1/ep2.md",
+            "data/scripts/G3_fuchou_02/source_1/ep3.md",
+            "data/scripts/G3_fuchou_02/source_1/ep4.md",
+            "data/scripts/G3_fuchou_02/source_1/ep5.md"
+          ],
+          "start": 1024,
+          "end": 1186
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G3_fuchou_02/source_4/ep1.md",
+            "data/scripts/G3_fuchou_02/source_4/ep2.md",
+            "data/scripts/G3_fuchou_02/source_4/ep3.md",
+            "data/scripts/G3_fuchou_02/source_4/ep4.md",
+            "data/scripts/G3_fuchou_02/source_4/ep5.md"
+          ],
+          "start": 603,
+          "end": 768
+        }
+      }
+    },
+    "DG-057": {
+      "series_id": "G6_jiating_02",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G6_jiating_02/source_1/ep1.md",
+            "data/scripts/G6_jiating_02/source_1/ep2.md",
+            "data/scripts/G6_jiating_02/source_1/ep3.md",
+            "data/scripts/G6_jiating_02/source_1/ep4.md",
+            "data/scripts/G6_jiating_02/source_1/ep5.md"
+          ],
+          "start": 1562,
+          "end": 2583
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G6_jiating_02/source_4/ep1.md",
+            "data/scripts/G6_jiating_02/source_4/ep2.md",
+            "data/scripts/G6_jiating_02/source_4/ep3.md",
+            "data/scripts/G6_jiating_02/source_4/ep4.md",
+            "data/scripts/G6_jiating_02/source_4/ep5.md"
+          ],
+          "start": 1251,
+          "end": 1938
+        }
+      }
+    },
+    "DG-058": {
+      "series_id": "G6_jiating_05",
+      "split": "test",
+      "unit": "S",
+      "episode_no": 4,
+      "scene_no": 2,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G6_jiating_05/source_4/ep1.md",
+            "data/scripts/G6_jiating_05/source_4/ep2.md",
+            "data/scripts/G6_jiating_05/source_4/ep3.md",
+            "data/scripts/G6_jiating_05/source_4/ep4.md",
+            "data/scripts/G6_jiating_05/source_4/ep5.md"
+          ],
+          "start": 3594,
+          "end": 3727
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G6_jiating_05/source_2/ep1.md",
+            "data/scripts/G6_jiating_05/source_2/ep2.md",
+            "data/scripts/G6_jiating_05/source_2/ep3.md",
+            "data/scripts/G6_jiating_05/source_2/ep4.md",
+            "data/scripts/G6_jiating_05/source_2/ep5.md"
+          ],
+          "start": 4312,
+          "end": 4555
+        }
+      }
+    },
+    "DG-059": {
+      "series_id": "G7_gongdou_02",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 1,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G7_gongdou_02/source_3/ep1.md",
+            "data/scripts/G7_gongdou_02/source_3/ep2.md",
+            "data/scripts/G7_gongdou_02/source_3/ep3.md",
+            "data/scripts/G7_gongdou_02/source_3/ep4.md",
+            "data/scripts/G7_gongdou_02/source_3/ep5.md"
+          ],
+          "start": 0,
+          "end": 1039
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G7_gongdou_02/source_4/ep1.md",
+            "data/scripts/G7_gongdou_02/source_4/ep2.md",
+            "data/scripts/G7_gongdou_02/source_4/ep3.md",
+            "data/scripts/G7_gongdou_02/source_4/ep4.md",
+            "data/scripts/G7_gongdou_02/source_4/ep5.md"
+          ],
+          "start": 0,
+          "end": 873
+        }
+      }
+    },
+    "DG-060": {
+      "series_id": "G8_zainan_04",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G8_zainan_04/source_1/ep1.md",
+            "data/scripts/G8_zainan_04/source_1/ep2.md",
+            "data/scripts/G8_zainan_04/source_1/ep3.md",
+            "data/scripts/G8_zainan_04/source_1/ep4.md",
+            "data/scripts/G8_zainan_04/source_1/ep5.md"
+          ],
+          "start": 3997,
+          "end": 4862
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G8_zainan_04/source_3/ep1.md",
+            "data/scripts/G8_zainan_04/source_3/ep2.md",
+            "data/scripts/G8_zainan_04/source_3/ep3.md",
+            "data/scripts/G8_zainan_04/source_3/ep4.md",
+            "data/scripts/G8_zainan_04/source_3/ep5.md"
+          ],
+          "start": 2451,
+          "end": 3601
+        }
+      }
+    },
+    "DG-061": {
+      "series_id": "G7_gongdou_01",
+      "split": "test",
+      "unit": "S",
+      "episode_no": 2,
+      "scene_no": 1,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G7_gongdou_01/source_2/ep1.md",
+            "data/scripts/G7_gongdou_01/source_2/ep2.md",
+            "data/scripts/G7_gongdou_01/source_2/ep3.md",
+            "data/scripts/G7_gongdou_01/source_2/ep4.md",
+            "data/scripts/G7_gongdou_01/source_2/ep5.md"
+          ],
+          "start": 1590,
+          "end": 1907
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G7_gongdou_01/source_1/ep1.md",
+            "data/scripts/G7_gongdou_01/source_1/ep2.md",
+            "data/scripts/G7_gongdou_01/source_1/ep3.md",
+            "data/scripts/G7_gongdou_01/source_1/ep4.md",
+            "data/scripts/G7_gongdou_01/source_1/ep5.md"
+          ],
+          "start": 886,
+          "end": 1247
+        }
+      }
+    },
+    "DG-062": {
+      "series_id": "G6_jiating_04",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 5,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G6_jiating_04/source_3/ep1.md",
+            "data/scripts/G6_jiating_04/source_3/ep2.md",
+            "data/scripts/G6_jiating_04/source_3/ep3.md",
+            "data/scripts/G6_jiating_04/source_3/ep4.md",
+            "data/scripts/G6_jiating_04/source_3/ep5.md"
+          ],
+          "start": 3592,
+          "end": 4507
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G6_jiating_04/source_2/ep1.md",
+            "data/scripts/G6_jiating_04/source_2/ep2.md",
+            "data/scripts/G6_jiating_04/source_2/ep3.md",
+            "data/scripts/G6_jiating_04/source_2/ep4.md",
+            "data/scripts/G6_jiating_04/source_2/ep5.md"
+          ],
+          "start": 5296,
+          "end": 6415
+        }
+      }
+    },
+    "DG-063": {
+      "series_id": "G2_tianchong_01",
+      "split": "train",
+      "unit": "F",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I6_G2_tianchong_01_01/edited.md"
+          ],
+          "start": 0,
+          "end": 5071
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I6_G2_tianchong_01_01/clean.md"
+          ],
+          "start": 0,
+          "end": 5084
+        }
+      }
+    },
+    "DG-064": {
+      "series_id": "G6_jiating_01",
+      "split": "test",
+      "unit": "S",
+      "episode_no": 1,
+      "scene_no": 1,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G6_jiating_01/source_3/ep1.md",
+            "data/scripts/G6_jiating_01/source_3/ep2.md",
+            "data/scripts/G6_jiating_01/source_3/ep3.md",
+            "data/scripts/G6_jiating_01/source_3/ep4.md",
+            "data/scripts/G6_jiating_01/source_3/ep5.md"
+          ],
+          "start": 10,
+          "end": 836
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G6_jiating_01/source_1/ep1.md",
+            "data/scripts/G6_jiating_01/source_1/ep2.md",
+            "data/scripts/G6_jiating_01/source_1/ep3.md",
+            "data/scripts/G6_jiating_01/source_1/ep4.md",
+            "data/scripts/G6_jiating_01/source_1/ep5.md"
+          ],
+          "start": 10,
+          "end": 1184
+        }
+      }
+    },
+    "DG-065": {
+      "series_id": "G8_zainan_04",
+      "split": "train",
+      "unit": "F",
+      "episode_no": 2,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I6_G8_zainan_04_01/clean.md"
+          ],
+          "start": 0,
+          "end": 4731
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I6_G8_zainan_04_01/edited.md"
+          ],
+          "start": 0,
+          "end": 4690
+        }
+      }
+    },
+    "DG-066": {
+      "series_id": "G6_jiating_04",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I4_G6_jiating_04_01/edited.md"
+          ],
+          "start": 1720,
+          "end": 2682
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I4_G6_jiating_04_01/clean.md"
+          ],
+          "start": 1720,
+          "end": 2481
+        }
+      }
+    },
+    "DG-067": {
+      "series_id": "G6_jiating_03",
+      "split": "train",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G6_jiating_03/source_4/ep1.md",
+            "data/scripts/G6_jiating_03/source_4/ep2.md",
+            "data/scripts/G6_jiating_03/source_4/ep3.md",
+            "data/scripts/G6_jiating_03/source_4/ep4.md",
+            "data/scripts/G6_jiating_03/source_4/ep5.md"
+          ],
+          "start": 0,
+          "end": 5324
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G6_jiating_03/source_2/ep1.md",
+            "data/scripts/G6_jiating_03/source_2/ep2.md",
+            "data/scripts/G6_jiating_03/source_2/ep3.md",
+            "data/scripts/G6_jiating_03/source_2/ep4.md",
+            "data/scripts/G6_jiating_03/source_2/ep5.md"
+          ],
+          "start": 0,
+          "end": 4889
+        }
+      }
+    },
+    "DG-068": {
+      "series_id": "G4_chuanyue_03",
+      "split": "train",
+      "unit": "S",
+      "episode_no": 4,
+      "scene_no": 2,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G4_chuanyue_03/source_4/ep1.md",
+            "data/scripts/G4_chuanyue_03/source_4/ep2.md",
+            "data/scripts/G4_chuanyue_03/source_4/ep3.md",
+            "data/scripts/G4_chuanyue_03/source_4/ep4.md",
+            "data/scripts/G4_chuanyue_03/source_4/ep5.md"
+          ],
+          "start": 2883,
+          "end": 3115
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G4_chuanyue_03/source_3/ep1.md",
+            "data/scripts/G4_chuanyue_03/source_3/ep2.md",
+            "data/scripts/G4_chuanyue_03/source_3/ep3.md",
+            "data/scripts/G4_chuanyue_03/source_3/ep4.md",
+            "data/scripts/G4_chuanyue_03/source_3/ep5.md"
+          ],
+          "start": 4659,
+          "end": 5115
+        }
+      }
+    },
+    "DG-069": {
+      "series_id": "G3_fuchou_01",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G3_fuchou_01/source_3/ep1.md",
+            "data/scripts/G3_fuchou_01/source_3/ep2.md",
+            "data/scripts/G3_fuchou_01/source_3/ep3.md",
+            "data/scripts/G3_fuchou_01/source_3/ep4.md",
+            "data/scripts/G3_fuchou_01/source_3/ep5.md"
+          ],
+          "start": 3203,
+          "end": 4153
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G3_fuchou_01/source_4/ep1.md",
+            "data/scripts/G3_fuchou_01/source_4/ep2.md",
+            "data/scripts/G3_fuchou_01/source_4/ep3.md",
+            "data/scripts/G3_fuchou_01/source_4/ep4.md",
+            "data/scripts/G3_fuchou_01/source_4/ep5.md"
+          ],
+          "start": 2884,
+          "end": 3854
+        }
+      }
+    },
+    "DG-070": {
+      "series_id": "G3_fuchou_05",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G3_fuchou_05/source_4/ep1.md",
+            "data/scripts/G3_fuchou_05/source_4/ep2.md",
+            "data/scripts/G3_fuchou_05/source_4/ep3.md",
+            "data/scripts/G3_fuchou_05/source_4/ep4.md",
+            "data/scripts/G3_fuchou_05/source_4/ep5.md"
+          ],
+          "start": 1819,
+          "end": 3103
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G3_fuchou_05/source_3/ep1.md",
+            "data/scripts/G3_fuchou_05/source_3/ep2.md",
+            "data/scripts/G3_fuchou_05/source_3/ep3.md",
+            "data/scripts/G3_fuchou_05/source_3/ep4.md",
+            "data/scripts/G3_fuchou_05/source_3/ep5.md"
+          ],
+          "start": 2259,
+          "end": 3534
+        }
+      }
+    },
+    "DG-071": {
+      "series_id": "G2_tianchong_01",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 5,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G2_tianchong_01/source_4/ep1.md",
+            "data/scripts/G2_tianchong_01/source_4/ep2.md",
+            "data/scripts/G2_tianchong_01/source_4/ep3.md",
+            "data/scripts/G2_tianchong_01/source_4/ep4.md",
+            "data/scripts/G2_tianchong_01/source_4/ep5.md"
+          ],
+          "start": 3588,
+          "end": 4546
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G2_tianchong_01/source_3/ep1.md",
+            "data/scripts/G2_tianchong_01/source_3/ep2.md",
+            "data/scripts/G2_tianchong_01/source_3/ep3.md",
+            "data/scripts/G2_tianchong_01/source_3/ep4.md",
+            "data/scripts/G2_tianchong_01/source_3/ep5.md"
+          ],
+          "start": 4021,
+          "end": 5084
+        }
+      }
+    },
+    "DG-072": {
+      "series_id": "G6_jiating_03",
+      "split": "train",
+      "unit": "S",
+      "episode_no": 5,
+      "scene_no": 1,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G6_jiating_03/source_4/ep1.md",
+            "data/scripts/G6_jiating_03/source_4/ep2.md",
+            "data/scripts/G6_jiating_03/source_4/ep3.md",
+            "data/scripts/G6_jiating_03/source_4/ep4.md",
+            "data/scripts/G6_jiating_03/source_4/ep5.md"
+          ],
+          "start": 5287,
+          "end": 5324
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G6_jiating_03/source_1/ep1.md",
+            "data/scripts/G6_jiating_03/source_1/ep2.md",
+            "data/scripts/G6_jiating_03/source_1/ep3.md",
+            "data/scripts/G6_jiating_03/source_1/ep4.md",
+            "data/scripts/G6_jiating_03/source_1/ep5.md"
+          ],
+          "start": 4177,
+          "end": 4433
+        }
+      }
+    },
+    "DG-073": {
+      "series_id": "G1_nixi_03",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 1,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I3_G1_nixi_03_01/clean.md"
+          ],
+          "start": 0,
+          "end": 633
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I3_G1_nixi_03_01/edited.md"
+          ],
+          "start": 0,
+          "end": 609
+        }
+      }
+    },
+    "DG-074": {
+      "series_id": "G6_jiating_04",
+      "split": "dev",
+      "unit": "S",
+      "episode_no": 5,
+      "scene_no": 1,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G6_jiating_04/source_4/ep1.md",
+            "data/scripts/G6_jiating_04/source_4/ep2.md",
+            "data/scripts/G6_jiating_04/source_4/ep3.md",
+            "data/scripts/G6_jiating_04/source_4/ep4.md",
+            "data/scripts/G6_jiating_04/source_4/ep5.md"
+          ],
+          "start": 3116,
+          "end": 3451
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G6_jiating_04/source_1/ep1.md",
+            "data/scripts/G6_jiating_04/source_1/ep2.md",
+            "data/scripts/G6_jiating_04/source_1/ep3.md",
+            "data/scripts/G6_jiating_04/source_1/ep4.md",
+            "data/scripts/G6_jiating_04/source_1/ep5.md"
+          ],
+          "start": 4338,
+          "end": 4632
+        }
+      }
+    },
+    "DG-075": {
+      "series_id": "G6_jiating_03",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 2,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I1_G6_jiating_03_01/clean.md"
+          ],
+          "start": 1251,
+          "end": 2518
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I1_G6_jiating_03_01/edited.md"
+          ],
+          "start": 1251,
+          "end": 2475
+        }
+      }
+    },
+    "DG-076": {
+      "series_id": "G7_gongdou_04",
+      "split": "dev",
+      "unit": "E",
+      "episode_no": 5,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G7_gongdou_04/source_2/ep1.md",
+            "data/scripts/G7_gongdou_04/source_2/ep2.md",
+            "data/scripts/G7_gongdou_04/source_2/ep3.md",
+            "data/scripts/G7_gongdou_04/source_2/ep4.md",
+            "data/scripts/G7_gongdou_04/source_2/ep5.md"
+          ],
+          "start": 4818,
+          "end": 6031
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G7_gongdou_04/source_4/ep1.md",
+            "data/scripts/G7_gongdou_04/source_4/ep2.md",
+            "data/scripts/G7_gongdou_04/source_4/ep3.md",
+            "data/scripts/G7_gongdou_04/source_4/ep4.md",
+            "data/scripts/G7_gongdou_04/source_4/ep5.md"
+          ],
+          "start": 3813,
+          "end": 4866
+        }
+      }
+    },
+    "DG-077": {
+      "series_id": "G2_tianchong_04",
+      "split": "dev",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G2_tianchong_04/source_3/ep1.md",
+            "data/scripts/G2_tianchong_04/source_3/ep2.md",
+            "data/scripts/G2_tianchong_04/source_3/ep3.md",
+            "data/scripts/G2_tianchong_04/source_3/ep4.md",
+            "data/scripts/G2_tianchong_04/source_3/ep5.md"
+          ],
+          "start": 0,
+          "end": 4724
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G2_tianchong_04/source_2/ep1.md",
+            "data/scripts/G2_tianchong_04/source_2/ep2.md",
+            "data/scripts/G2_tianchong_04/source_2/ep3.md",
+            "data/scripts/G2_tianchong_04/source_2/ep4.md",
+            "data/scripts/G2_tianchong_04/source_2/ep5.md"
+          ],
+          "start": 0,
+          "end": 5758
+        }
+      }
+    },
+    "DG-078": {
+      "series_id": "G8_zainan_01",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 2,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G8_zainan_01/source_1/ep1.md",
+            "data/scripts/G8_zainan_01/source_1/ep2.md",
+            "data/scripts/G8_zainan_01/source_1/ep3.md",
+            "data/scripts/G8_zainan_01/source_1/ep4.md",
+            "data/scripts/G8_zainan_01/source_1/ep5.md"
+          ],
+          "start": 1122,
+          "end": 2102
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G8_zainan_01/source_2/ep1.md",
+            "data/scripts/G8_zainan_01/source_2/ep2.md",
+            "data/scripts/G8_zainan_01/source_2/ep3.md",
+            "data/scripts/G8_zainan_01/source_2/ep4.md",
+            "data/scripts/G8_zainan_01/source_2/ep5.md"
+          ],
+          "start": 1282,
+          "end": 2708
+        }
+      }
+    },
+    "DG-079": {
+      "series_id": "G1_nixi_01",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 2,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G1_nixi_01/source_4/ep1.md",
+            "data/scripts/G1_nixi_01/source_4/ep2.md",
+            "data/scripts/G1_nixi_01/source_4/ep3.md",
+            "data/scripts/G1_nixi_01/source_4/ep4.md",
+            "data/scripts/G1_nixi_01/source_4/ep5.md"
+          ],
+          "start": 748,
+          "end": 1354
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G1_nixi_01/source_2/ep1.md",
+            "data/scripts/G1_nixi_01/source_2/ep2.md",
+            "data/scripts/G1_nixi_01/source_2/ep3.md",
+            "data/scripts/G1_nixi_01/source_2/ep4.md",
+            "data/scripts/G1_nixi_01/source_2/ep5.md"
+          ],
+          "start": 1189,
+          "end": 2444
+        }
+      }
+    },
+    "DG-080": {
+      "series_id": "G1_nixi_01",
+      "split": "test",
+      "unit": "F",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I6_G1_nixi_01_01/edited.md"
+          ],
+          "start": 0,
+          "end": 4495
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I6_G1_nixi_01_01/clean.md"
+          ],
+          "start": 0,
+          "end": 4557
+        }
+      }
+    },
+    "DG-081": {
+      "series_id": "G5_xuanyi_03",
+      "split": "train",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G5_xuanyi_03/source_2/ep1.md",
+            "data/scripts/G5_xuanyi_03/source_2/ep2.md",
+            "data/scripts/G5_xuanyi_03/source_2/ep3.md",
+            "data/scripts/G5_xuanyi_03/source_2/ep4.md",
+            "data/scripts/G5_xuanyi_03/source_2/ep5.md"
+          ],
+          "start": 0,
+          "end": 5469
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G5_xuanyi_03/source_4/ep1.md",
+            "data/scripts/G5_xuanyi_03/source_4/ep2.md",
+            "data/scripts/G5_xuanyi_03/source_4/ep3.md",
+            "data/scripts/G5_xuanyi_03/source_4/ep4.md",
+            "data/scripts/G5_xuanyi_03/source_4/ep5.md"
+          ],
+          "start": 0,
+          "end": 5070
+        }
+      }
+    },
+    "DG-082": {
+      "series_id": "G7_gongdou_03",
+      "split": "train",
+      "unit": "S",
+      "episode_no": 5,
+      "scene_no": 3,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G7_gongdou_03/source_2/ep1.md",
+            "data/scripts/G7_gongdou_03/source_2/ep2.md",
+            "data/scripts/G7_gongdou_03/source_2/ep3.md",
+            "data/scripts/G7_gongdou_03/source_2/ep4.md",
+            "data/scripts/G7_gongdou_03/source_2/ep5.md"
+          ],
+          "start": 5831,
+          "end": 5993
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G7_gongdou_03/source_4/ep1.md",
+            "data/scripts/G7_gongdou_03/source_4/ep2.md",
+            "data/scripts/G7_gongdou_03/source_4/ep3.md",
+            "data/scripts/G7_gongdou_03/source_4/ep4.md",
+            "data/scripts/G7_gongdou_03/source_4/ep5.md"
+          ],
+          "start": 4263,
+          "end": 4401
+        }
+      }
+    },
+    "DG-083": {
+      "series_id": "G6_jiating_02",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I2_G6_jiating_02_01/clean.md"
+          ],
+          "start": 2664,
+          "end": 4130
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I2_G6_jiating_02_01/edited.md"
+          ],
+          "start": 2664,
+          "end": 4215
+        }
+      }
+    },
+    "DG-084": {
+      "series_id": "G6_jiating_02",
+      "split": "train",
+      "unit": "S",
+      "episode_no": 2,
+      "scene_no": 1,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G6_jiating_02/source_3/ep1.md",
+            "data/scripts/G6_jiating_02/source_3/ep2.md",
+            "data/scripts/G6_jiating_02/source_3/ep3.md",
+            "data/scripts/G6_jiating_02/source_3/ep4.md",
+            "data/scripts/G6_jiating_02/source_3/ep5.md"
+          ],
+          "start": 843,
+          "end": 1787
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G6_jiating_02/source_4/ep1.md",
+            "data/scripts/G6_jiating_02/source_4/ep2.md",
+            "data/scripts/G6_jiating_02/source_4/ep3.md",
+            "data/scripts/G6_jiating_02/source_4/ep4.md",
+            "data/scripts/G6_jiating_02/source_4/ep5.md"
+          ],
+          "start": 577,
+          "end": 1249
+        }
+      }
+    },
+    "DG-085": {
+      "series_id": "G4_chuanyue_01",
+      "split": "test",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G4_chuanyue_01/source_1/ep1.md",
+            "data/scripts/G4_chuanyue_01/source_1/ep2.md",
+            "data/scripts/G4_chuanyue_01/source_1/ep3.md",
+            "data/scripts/G4_chuanyue_01/source_1/ep4.md",
+            "data/scripts/G4_chuanyue_01/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 6159
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G4_chuanyue_01/source_4/ep1.md",
+            "data/scripts/G4_chuanyue_01/source_4/ep2.md",
+            "data/scripts/G4_chuanyue_01/source_4/ep3.md",
+            "data/scripts/G4_chuanyue_01/source_4/ep4.md",
+            "data/scripts/G4_chuanyue_01/source_4/ep5.md"
+          ],
+          "start": 0,
+          "end": 4752
+        }
+      }
+    },
+    "DG-086": {
+      "series_id": "G4_chuanyue_05",
+      "split": "dev",
+      "unit": "S",
+      "episode_no": 2,
+      "scene_no": 3,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G4_chuanyue_05/source_2/ep1.md",
+            "data/scripts/G4_chuanyue_05/source_2/ep2.md",
+            "data/scripts/G4_chuanyue_05/source_2/ep3.md",
+            "data/scripts/G4_chuanyue_05/source_2/ep4.md",
+            "data/scripts/G4_chuanyue_05/source_2/ep5.md"
+          ],
+          "start": 2061,
+          "end": 2424
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G4_chuanyue_05/source_3/ep1.md",
+            "data/scripts/G4_chuanyue_05/source_3/ep2.md",
+            "data/scripts/G4_chuanyue_05/source_3/ep3.md",
+            "data/scripts/G4_chuanyue_05/source_3/ep4.md",
+            "data/scripts/G4_chuanyue_05/source_3/ep5.md"
+          ],
+          "start": 1759,
+          "end": 2206
+        }
+      }
+    },
+    "DG-087": {
+      "series_id": "G1_nixi_04",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 5,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G1_nixi_04/source_3/ep1.md",
+            "data/scripts/G1_nixi_04/source_3/ep2.md",
+            "data/scripts/G1_nixi_04/source_3/ep3.md",
+            "data/scripts/G1_nixi_04/source_3/ep4.md",
+            "data/scripts/G1_nixi_04/source_3/ep5.md"
+          ],
+          "start": 3582,
+          "end": 4443
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G1_nixi_04/source_4/ep1.md",
+            "data/scripts/G1_nixi_04/source_4/ep2.md",
+            "data/scripts/G1_nixi_04/source_4/ep3.md",
+            "data/scripts/G1_nixi_04/source_4/ep4.md",
+            "data/scripts/G1_nixi_04/source_4/ep5.md"
+          ],
+          "start": 2876,
+          "end": 3695
+        }
+      }
+    },
+    "DG-088": {
+      "series_id": "G7_gongdou_02",
+      "split": "train",
+      "unit": "S",
+      "episode_no": 2,
+      "scene_no": 2,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I5_G7_gongdou_02_01/clean.md"
+          ],
+          "start": 1317,
+          "end": 1685
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I5_G7_gongdou_02_01/edited.md"
+          ],
+          "start": 1317,
+          "end": 1685
+        }
+      }
+    },
+    "DG-089": {
+      "series_id": "G2_tianchong_05",
+      "split": "test",
+      "unit": "E",
+      "episode_no": 3,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G2_tianchong_05/source_4/ep1.md",
+            "data/scripts/G2_tianchong_05/source_4/ep2.md",
+            "data/scripts/G2_tianchong_05/source_4/ep3.md",
+            "data/scripts/G2_tianchong_05/source_4/ep4.md",
+            "data/scripts/G2_tianchong_05/source_4/ep5.md"
+          ],
+          "start": 2143,
+          "end": 3227
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G2_tianchong_05/source_1/ep1.md",
+            "data/scripts/G2_tianchong_05/source_1/ep2.md",
+            "data/scripts/G2_tianchong_05/source_1/ep3.md",
+            "data/scripts/G2_tianchong_05/source_1/ep4.md",
+            "data/scripts/G2_tianchong_05/source_1/ep5.md"
+          ],
+          "start": 1557,
+          "end": 2681
+        }
+      }
+    },
+    "DG-090": {
+      "series_id": "G8_zainan_05",
+      "split": "test",
+      "unit": "S",
+      "episode_no": 1,
+      "scene_no": 4,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G8_zainan_05/source_1/ep1.md",
+            "data/scripts/G8_zainan_05/source_1/ep2.md",
+            "data/scripts/G8_zainan_05/source_1/ep3.md",
+            "data/scripts/G8_zainan_05/source_1/ep4.md",
+            "data/scripts/G8_zainan_05/source_1/ep5.md"
+          ],
+          "start": 655,
+          "end": 1046
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G8_zainan_05/source_3/ep1.md",
+            "data/scripts/G8_zainan_05/source_3/ep2.md",
+            "data/scripts/G8_zainan_05/source_3/ep3.md",
+            "data/scripts/G8_zainan_05/source_3/ep4.md",
+            "data/scripts/G8_zainan_05/source_3/ep5.md"
+          ],
+          "start": 522,
+          "end": 774
+        }
+      }
+    },
+    "DG-091": {
+      "series_id": "G7_gongdou_05",
+      "split": "test",
+      "unit": "S",
+      "episode_no": 2,
+      "scene_no": 2,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G7_gongdou_05/source_1/ep1.md",
+            "data/scripts/G7_gongdou_05/source_1/ep2.md",
+            "data/scripts/G7_gongdou_05/source_1/ep3.md",
+            "data/scripts/G7_gongdou_05/source_1/ep4.md",
+            "data/scripts/G7_gongdou_05/source_1/ep5.md"
+          ],
+          "start": 1657,
+          "end": 2315
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G7_gongdou_05/source_3/ep1.md",
+            "data/scripts/G7_gongdou_05/source_3/ep2.md",
+            "data/scripts/G7_gongdou_05/source_3/ep3.md",
+            "data/scripts/G7_gongdou_05/source_3/ep4.md",
+            "data/scripts/G7_gongdou_05/source_3/ep5.md"
+          ],
+          "start": 1366,
+          "end": 1770
+        }
+      }
+    },
+    "DG-092": {
+      "series_id": "G2_tianchong_02",
+      "split": "test",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G2_tianchong_02/source_1/ep1.md",
+            "data/scripts/G2_tianchong_02/source_1/ep2.md",
+            "data/scripts/G2_tianchong_02/source_1/ep3.md",
+            "data/scripts/G2_tianchong_02/source_1/ep4.md",
+            "data/scripts/G2_tianchong_02/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 6291
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G2_tianchong_02/source_3/ep1.md",
+            "data/scripts/G2_tianchong_02/source_3/ep2.md",
+            "data/scripts/G2_tianchong_02/source_3/ep3.md",
+            "data/scripts/G2_tianchong_02/source_3/ep4.md",
+            "data/scripts/G2_tianchong_02/source_3/ep5.md"
+          ],
+          "start": 0,
+          "end": 4516
+        }
+      }
+    },
+    "DG-093": {
+      "series_id": "G7_gongdou_03",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 4,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G7_gongdou_03/source_2/ep1.md",
+            "data/scripts/G7_gongdou_03/source_2/ep2.md",
+            "data/scripts/G7_gongdou_03/source_2/ep3.md",
+            "data/scripts/G7_gongdou_03/source_2/ep4.md",
+            "data/scripts/G7_gongdou_03/source_2/ep5.md"
+          ],
+          "start": 4058,
+          "end": 5505
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G7_gongdou_03/source_3/ep1.md",
+            "data/scripts/G7_gongdou_03/source_3/ep2.md",
+            "data/scripts/G7_gongdou_03/source_3/ep3.md",
+            "data/scripts/G7_gongdou_03/source_3/ep4.md",
+            "data/scripts/G7_gongdou_03/source_3/ep5.md"
+          ],
+          "start": 2882,
+          "end": 3870
+        }
+      }
+    },
+    "DG-094": {
+      "series_id": "G2_tianchong_03",
+      "split": "train",
+      "unit": "S",
+      "episode_no": 1,
+      "scene_no": 2,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I5_G2_tianchong_03_01/edited.md"
+          ],
+          "start": 476,
+          "end": 797
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I5_G2_tianchong_03_01/clean.md"
+          ],
+          "start": 476,
+          "end": 797
+        }
+      }
+    },
+    "DG-095": {
+      "series_id": "G1_nixi_05",
+      "split": "train",
+      "unit": "E",
+      "episode_no": 1,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/interventions/I3_G1_nixi_05_01/edited.md"
+          ],
+          "start": 0,
+          "end": 816
+        },
+        "B": {
+          "paths": [
+            "data/interventions/I3_G1_nixi_05_01/clean.md"
+          ],
+          "start": 0,
+          "end": 824
+        }
+      }
+    },
+    "DG-096": {
+      "series_id": "G7_gongdou_04",
+      "split": "dev",
+      "unit": "F",
+      "episode_no": null,
+      "scene_no": null,
+      "sides": {
+        "A": {
+          "paths": [
+            "data/scripts/G7_gongdou_04/source_1/ep1.md",
+            "data/scripts/G7_gongdou_04/source_1/ep2.md",
+            "data/scripts/G7_gongdou_04/source_1/ep3.md",
+            "data/scripts/G7_gongdou_04/source_1/ep4.md",
+            "data/scripts/G7_gongdou_04/source_1/ep5.md"
+          ],
+          "start": 0,
+          "end": 5517
+        },
+        "B": {
+          "paths": [
+            "data/scripts/G7_gongdou_04/source_3/ep1.md",
+            "data/scripts/G7_gongdou_04/source_3/ep2.md",
+            "data/scripts/G7_gongdou_04/source_3/ep3.md",
+            "data/scripts/G7_gongdou_04/source_3/ep4.md",
+            "data/scripts/G7_gongdou_04/source_3/ep5.md"
+          ],
+          "start": 0,
+          "end": 6147
+        }
+      }
+    }
+  }
+}

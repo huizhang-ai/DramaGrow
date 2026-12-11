@@ -1,0 +1,532 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "婆婆最后的存折",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G6_jiating_01",
+  "genre_id": "G6",
+  "logline": "为了给患阿尔茨海默症的婆婆凑手术费，儿媳卖掉婚房却被小姑子诬陷卷款潜逃，直到婆婆清醒的最后一刻，从贴身衣袋掏出一本记录了二十年偏心账目的存折。",
+  "audience_promise": [
+    "情感共鸣：隐忍儿媳在'孝顺'枷锁下的窒息与爆发",
+    "昭雪时刻：被偏爱的子女因贪婪露出马脚，沉默者用证据反击",
+    "亲情底色：老人装糊涂背后的无奈补偿与最终悔悟"
+  ],
+  "characters": [
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "protagonist",
+      "persona": "32 岁，全职照顾患病婆婆五年。外表温顺如水，内心早已千疮百孔但责任感极强。为了家庭完整一直压抑自我，直到底线被击穿。",
+      "voice": "语速中等偏慢，极少使用感叹号；习惯用'没事''我来吧'作为句首缓冲；情绪激动时反而变得极度礼貌和疏离（'请您自重'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林婉偷偷卖掉了自己和丈夫名下的唯一住房，钱并未私吞，而是垫付了婆婆的高额进口药费和之前被小姑子挪用的家用缺口",
+          "known_by": [
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "zhang_xiuying",
+      "name": "张秀英",
+      "role_type": "supporting",
+      "persona": "65 岁，婆婆，早期阿尔茨海默症患者。大部分时间糊涂，偶尔清醒。看似偏心女儿，实则对儿子的无能感到绝望，对儿媳怀有深层愧疚。",
+      "voice": "糊涂时：重复短句，逻辑跳跃（'饭呢？冷了吗？'）；清醒时：语调低沉沙哑，字斟句酌，常带叹息，眼神锐利。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "张秀英其实记得女儿偷拿家里积蓄去赌博的事实，那本'偏心账目'是她留给儿媳的最后保障，也是给女儿的惩罚",
+          "known_by": [
+            "zhang_xiuying"
+          ],
+          "must_stay_hidden_until_episode": 5
+        }
+      ]
+    },
+    {
+      "id": "zhao_min",
+      "name": "赵敏",
+      "role_type": "antagonist",
+      "persona": "29 岁，小姑子，啃老族兼赌徒。擅长利用母亲的病态和哥哥的软弱进行道德绑架，言语尖刻，毫无边界感。",
+      "voice": "语速极快，高音调，充满反问句和指责性词汇（'你算老几？''妈都没说话你急什么？'）；习惯打断别人说话。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "赵敏不仅挪用了家用，还伪造了母亲的签名借了高利贷，急需这笔拆迁预付款填坑",
+          "known_by": [
+            "zhao_min"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "chen_gang",
+      "name": "陈刚",
+      "role_type": "ally",
+      "persona": "34 岁，丈夫，林婉的丈夫，赵敏的哥哥。典型的'和稀泥'式男人，逃避冲突，愚孝且懦弱。在真相面前经历从盲目护妹到羞愧觉醒的过程。",
+      "voice": "犹豫不决，常用模糊词汇（'差不多''再看看''别闹了'）；面对冲突时习惯性沉默或转移话题；觉醒后语言简短有力。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_wan",
+      "b": "zhang_xiuying",
+      "type": "婆媳",
+      "initial_state": "表面和睦实则疏离，林婉单方面付出，张秀英因病痛和愧疚无法表达认可"
+    },
+    {
+      "a": "zhao_min",
+      "b": "lin_wan",
+      "type": "姑嫂/仇敌",
+      "initial_state": "赵敏视林婉为阻碍自己吸血的障碍，林婉视赵敏为家庭毒瘤但忍让"
+    },
+    {
+      "a": "chen_gang",
+      "b": "zhao_min",
+      "type": "兄妹",
+      "initial_state": "陈刚无底线包容妹妹，认为'她不容易'，忽视其对妻子的伤害"
+    },
+    {
+      "a": "chen_gang",
+      "b": "lin_wan",
+      "type": "夫妻",
+      "initial_state": "感情尚存但被家务琐事和原生家庭矛盾消磨殆尽，陈刚长期缺席情感支持"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "冲突爆发：拆迁款到账当日，赵敏逼问款项去向，指控林婉私吞，家庭会议变成审判现场。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "银行短信提示50万拆迁款到账，赵敏立刻冲进病房要求转账给自己'做生意'",
+          "assigned_to": "zhao_min"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "林婉出示账单显示账户余额为零，赵敏炸锅，指责林婉转移资产",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "陈刚要求林婉解释，林婉沉默不语，只是默默收拾婆婆的脏衣物",
+          "assigned_to": "chen_gang"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：病房监护仪滴答声中，赵敏一把夺过林婉手中的手机，屏幕亮着银行余额'0.00'的界面，她尖叫：'钱呢？'",
+      "ending_cliffhanger_requirement": "林婉被赶出病房，在走廊尽头接了一个电话，低声说：'合同签了，明天过户，钱会直接打入医院账户。'挂断后，她看着窗玻璃上自己的倒影，眼泪没流下来。",
+      "emotional_beat": "受辱与压抑"
+    },
+    {
+      "episode_no": 2,
+      "goal": "危机升级：赵敏雇佣私家侦探挖掘林婉'罪证'，发现卖房线索并煽动陈刚离婚，同时高利贷催收电话逼近。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "赵敏将偷拍的林婉与中介见面照片甩给陈刚，煽动其起诉林婉侵占财产",
+          "assigned_to": "zhao_min"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "陈刚质问林婉，林婉反问信用卡逾期及高利贷利息谁还，陈刚动摇但未完全信任",
+          "assigned_to": "chen_gang"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "赵敏接到催收威胁电话，恐慌中决定加快逼迫林婉交出'藏起来的钱'",
+          "assigned_to": "zhao_min"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：陈刚的早餐桌上放着一叠偷拍照片，第一张就是林婉在中介所签字的特写，赵敏在旁边冷笑：'哥，你被戴绿帽还是被掏空家底，选一个吧。'",
+      "ending_cliffhanger_requirement": "婆婆张秀英突然清醒，死死抓住林婉的手腕，力气大得惊人，她从喉咙里挤出两个字：'别走……'，然后昏睡过去。赵敏在一旁翻了个白眼：'装什么装。'",
+      "emotional_beat": "误解加深与微光"
+    },
+    {
+      "episode_no": 3,
+      "goal": "初步反击：手术紧急进行，赵敏试图阻拦以保全'可能存在的现金'，林婉公开部分垫资证明，揭露赵敏债务冰山一角。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "医院催缴手术费，赵敏声称没钱，要求等拆迁款'回来'",
+          "assigned_to": "zhao_min"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "林婉拿出汇款单，显示三天前已支付首期手术费，来源是'房屋售款'",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "林婉淡淡说出剩余款项还了赵敏去年的高利贷利息，并出示借条复印件，陈刚震惊",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：手术室红灯亮起，护士拿着缴费单冲出来说：'还差五万，不然没法开台！'赵敏双手抱胸：'找那个卖房的贱人要啊。'",
+      "ending_cliffhanger_requirement": "陈刚拿着林婉给的借条复印件去找赵敏对质，赵敏慌不择路打翻了婆婆床头的旧铁皮盒子，一本泛黄的黑色笔记本掉了出来，封面上写着'账'。",
+      "emotional_beat": "理性反击与悬念揭示"
+    },
+    {
+      "episode_no": 4,
+      "goal": "至暗时刻：赵敏狗急跳墙抢夺笔记本并伪造遗嘱，婆婆病情恶化进入弥留状态，林婉面临被净身出户的法律风险。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "赵敏抢走笔记本，声称这是母亲留给她的遗产，并拿出一份伪造的'赠予协议'",
+          "assigned_to": "zhao_min"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "陈刚在赵敏的强势和伪造文件面前再次退缩，要求林婉暂时搬出去'避风头'",
+          "assigned_to": "chen_gang"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林婉拒绝离开，守在婆婆床边，婆婆生命体征急剧下降，医生下达病危通知",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：赵敏举着那本黑色笔记本狂笑：'妈说了，这钱就是留给我翻本的！林婉，你在这个家连只蚂蚁都不如！'",
+      "ending_cliffhanger_requirement": "心电监护仪发出刺耳长鸣，直线拉平。赵敏第一反应不是哭，而是扑向床头柜疯狂翻找：'存折呢？密码是多少？'林婉冷冷地看着她：'妈最后的话，你根本没听。'",
+      "emotional_beat": "绝望压迫与人性丑恶"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极昭雪：婆婆临终清醒时刻揭露真相，存折与账本双重证据击碎赵敏谎言，陈刚彻底觉醒，林婉获得自由与尊严。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "就在赵敏翻找时，原本被认为已去世的张秀英手指微动，用尽最后力气指向自己贴身内衣口袋",
+          "assigned_to": "zhang_xiuying"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林婉从中取出一本真正的存折和另一页夹在里面的信。存折余额为零（已提前转为信托基金给林婉），信中详细记录了赵敏十年来的赌博欠款及林婉的垫付明细",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "张秀英清醒片刻，对赵敏说'你走吧'，对林婉说'对不起'后离世。警察随后赶到（林婉提前报警举报赵敏诈骗/伪造文书），赵敏崩溃被捕。",
+          "assigned_to": "zhang_xiuying"
+        },
+        {
+          "node_id": "n5_4",
+          "description": "葬礼后，陈刚卖掉车子凑首付买了一套小公寓，房产证只写林婉一人名字。林婉接受房产，但选择暂时分居冷静，陈刚开始真正学习承担责任。",
+          "assigned_to": "chen_gang"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：死寂的病房里，赵敏的翻找声格外刺耳。突然，一只枯瘦的手抓住了她的脚踝，张秀英浑浊的眼睛里闪过一丝从未有过的清明与冰冷。",
+      "ending_cliffhanger_requirement": "林婉站在新的公寓窗前，阳光洒在脸上。手机响起，是陈刚发来的消息：'我在学做饭，今晚能尝尝吗？'林婉没有回复，但嘴角微微上扬，关上了窗，也关上了过去的阴霾。",
+      "emotional_beat": "悲凉的释然与新生"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_money_flow",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第 1 集'失踪的50万' → 第 3 集揭示钱用于支付手术费和偿还赵敏债务，并非私吞"
+    },
+    {
+      "thread_id": "t2_notebook",
+      "setup_episode": 3,
+      "payoff_episode": 5,
+      "description": "第 3 集结尾掉落的假象笔记本（赵敏争夺焦点） → 第 5 集揭示真相反而是婆婆贴身携带的真正存折与信件，形成真假对照"
+    },
+    {
+      "thread_id": "t3_house_sale",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第 1 集结尾林婉打电话卖房 → 第 5 集结尾陈刚卖房买车重构家庭资产，象征林婉从'牺牲者'变为'被尊重者'，关系彻底重置"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "和解无过程：陈刚不能仅因一本笔记本就瞬间变成完美丈夫，必须表现出羞愧、挣扎和实际行动（如卖房买车）",
+      "反派降智：赵敏的贪婪必须有逻辑支撑（赌债逼门），不能只是为了坏而坏，她的每一步行动都要符合'搞钱'的核心动机",
+      "苦情堆砌无反击：林婉不能全程哭泣抱怨，必须在第 3 集拿出确凿证据（汇款单、借条）进行理性反击"
+    ]
+  }
+}

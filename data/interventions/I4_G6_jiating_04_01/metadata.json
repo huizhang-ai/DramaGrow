@@ -1,0 +1,9 @@
+{
+  "sample_id": "I4_G6_jiating_04_01",
+  "series_id": "G6_jiating_04",
+  "split": "dev",
+  "intervention_type": "I4",
+  "modified_episodes": [
+    3
+  ]
+}

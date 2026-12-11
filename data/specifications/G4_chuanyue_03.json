@@ -1,0 +1,529 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "反派自救：只有我知道结局",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G4_chuanyue_03",
+  "genre_id": "G4",
+  "logline": "穿成古言权谋文中活不过三章的恶毒女配，在赐死诏书下达前夜，她利用对剧情的预知，将原本要杀她的男主变成了自己的挡箭牌。",
+  "audience_promise": [
+    "信息差利用：利用原著剧情漏洞反向操作，让原主角措手不及",
+    "命运改写：从必死结局到掌控全局的爽感递进",
+    "规则博弈：对抗'剧情修正力'，每一次改变都引发新的危机"
+  ],
+  "characters": [
+    {
+      "id": "shen_wanqing",
+      "name": "沈晚晴",
+      "role_type": "protagonist",
+      "persona": "20岁，丞相府嫡女，原著中因陷害女主被赐死的炮灰。穿越后清醒冷静，擅长伪装柔弱，实则心狠手辣。动机是活下去并摆脱家族控制。",
+      "voice": "表面温顺恭谦，多用敬语和自贬词（'妾身愚钝'）；内心独白犀利短促，充满现代吐槽感（'这剧情bug也太大了'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈晚晴知晓原著所有关键转折点及人物弱点，包括男主的隐秘旧疾",
+          "known_by": [
+            "shen_wanqing"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "她并非完全自愿穿越，脑海中有一个倒计时系统，若偏离主线过多会遭受电击惩罚",
+          "known_by": [
+            "shen_wanqing"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "xiao_jingheng",
+      "name": "萧景恒",
+      "role_type": "antagonist",
+      "persona": "24岁，摄政王，原著男主。冷血多疑，掌控欲强。起初视沈晚晴为棋子，后察觉其异常，成为最大的不可控变量。",
+      "voice": "惜字如金，语调平淡无起伏，常用反问句施压（'本王准你说话了吗？'）；习惯用命令式短句。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "萧景恒早已发现沈晚晴性格大变，并在暗中观察测试她是否为敌国细作",
+          "known_by": [
+            "xiao_jingheng"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "lin_ruo",
+      "name": "林若",
+      "role_type": "ally",
+      "persona": "18岁，原著女主，看似小白花实则黑莲花。被沈晚晴提前截胡救下，成为沈晚晴在宫中的眼线。",
+      "voice": "声音轻柔甜美，爱用叠词（'姐姐小心'）；但在无人时语气冷漠精准，汇报情报时条理清晰。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    },
+    {
+      "id": "gu_yanzhi",
+      "name": "顾言之",
+      "role_type": "supporting",
+      "persona": "22岁，太医令之子，聪明敏锐。因治好沈晚晴的'怪病'而卷入纷争，是隐约察觉世界异常的旁观者。",
+      "voice": "文雅书卷气，喜欢引经据典，说话迂回含蓄（'此脉象……颇为有趣'）；困惑时会不自觉摩挲玉佩。",
+      "must_enter_by_episode": 3,
+      "secrets": [
+        {
+          "content": "顾言之发现沈晚晴的药方来自几百年后的医学理论，怀疑她非本朝人",
+          "known_by": [
+            "gu_yanzhi"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_wanqing",
+      "b": "xiao_jingheng",
+      "type": "猎物与猎人/未婚夫妻",
+      "initial_state": "萧景恒准备弃子，沈晚晴试图通过提供价值保命"
+    },
+    {
+      "a": "shen_wanqing",
+      "b": "lin_ruo",
+      "type": "救命恩人与盟友",
+      "initial_state": "沈晚晴截胡原剧情救了林若，林若对其既感激又警惕"
+    },
+    {
+      "a": "xiao_jingheng",
+      "b": "gu_yanzhi",
+      "type": "君臣/医患",
+      "initial_state": "萧景恒信任顾言之的医术，顾言之敬畏萧景恒的权势"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "生死逆转：在赐死诏书下达前，利用预知信息向萧景恒展示唯一能解他困局的价值，换取暂缓处决。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "沈晚晴醒来，发现距离原著死亡时间只剩三个时辰，窗外已有禁军包围声",
+          "assigned_to": "shen_wanqing"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "沈晚晴没有逃跑，而是写下萧景恒生母之死的真正凶手线索，让人送入王府",
+          "assigned_to": "shen_wanqing"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "萧景恒深夜闯入沈府，刀架在沈晚晴脖子上质问真伪，沈晚晴赌他不敢杀唯一知情人"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚晴从刑场噩梦惊醒，摸到颈间冰凉的锁链，窗外传来更鼓声——三更天了，离斩首还有两个时辰。",
+      "ending_cliffhanger_requirement": "萧景恒收回刀，冷笑一声：'本王给你一夜时间证明。若有一句假话，本王亲自送你上路。'门外禁军并未撤退，反而围得更紧。",
+      "emotional_beat": "绝境求生的窒息感"
+    },
+    {
+      "episode_no": 2,
+      "goal": "建立同盟：救出原女主林若获取宫内情报，同时应对萧景恒的初步试探与监视。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "沈晚晴按照剧情，提前一刻钟出现在御花园假山后，救下即将被推入湖中的林若",
+          "assigned_to": "shen_wanqing"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "林若震惊于沈晚晴的转变，沈晚晴以'共同生存'为由提出合作，交换宫中动向",
+          "assigned_to": "shen_wanqing"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "萧景恒派人监视沈晚晴，发现她与林若接触，误以为她在结党营私，决定加快清除计划"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚晴看着水中挣扎的少女，脑海中系统警告响起：'偏离剧情5%，电击准备。'她咬牙跳入水中。",
+      "ending_cliffhanger_requirement": "林若颤抖着递给沈晚晴一张纸条，上面写着明日早朝宰相将被弹劾的通敌罪证——那是沈晚晴父亲的死穴。",
+      "emotional_beat": "利益捆绑的紧张"
+    },
+    {
+      "episode_no": 3,
+      "goal": "双重危机：父亲通敌案爆发导致家族覆灭，系统惩罚加剧，顾言之察觉生理异常。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "早朝之上，宰相果然被弹劾，皇帝震怒下令抄家。沈晚晴因已嫁入王府（名义上）暂免，但被软禁",
+          "assigned_to": "shen_wanqing"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "沈晚晴突发高烧（系统惩罚），顾言之前来诊治，发现她脉搏紊乱且脑中有奇异波动",
+          "assigned_to": "gu_yanzhi"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "萧景恒来探视，实则是来确认沈晚晴是否真的无辜。沈晚晴在半昏迷中喊出现代词汇'系统'"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：圣旨宣读声穿透雨幕，沈晚晴跪在湿冷的青石板上，看着父亲被戴枷锁带走，系统倒计时归零，剧痛袭来。",
+      "ending_cliffhanger_requirement": "顾言之收起银针，眼神复杂地看着昏睡的沈晚晴，低声自语：'姑娘究竟是何人？这药方……闻所未闻。'",
+      "emotional_beat": "身心双重受创的虐点"
+    },
+    {
+      "episode_no": 4,
+      "goal": "绝地布局：利用顾言之的疑虑传递消息，向萧景恒揭露真凶，完成从棋子到棋手的身份转换。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "沈晚晴苏醒，向顾言之坦白部分真相（称自己梦预未来），换取顾言之协助传递消息",
+          "assigned_to": "shen_wanqing"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "沈晚晴将真正的通敌证据（指向二皇子）交给萧景恒，这是原著中萧景恒登基的关键",
+          "assigned_to": "shen_wanqing"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "萧景恒发动政变，清洗二皇子势力。沈晚晴站在城楼上，看着局势改变，系统提示'主线重塑成功'"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚晴将一枚染血的玉佩塞给顾言之，'请公子务必将此物交给摄政王，这是我沈家满门性命的筹码。'",
+      "ending_cliffhanger_requirement": "萧景恒登上皇位，回望沈晚晴，眼神深邃：'你究竟还藏了多少秘密？'沈晚晴微笑，脑海中新任务弹出：'攻略暴君，难度SSS。'",
+      "emotional_beat": "逆袭成功的爽感与新的挑战"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终局博弈：在新权力格局下，沈晚晴直面萧景恒的最终清算，确立共生关系并开启新篇章。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "新皇登基大典前夜，萧景恒单独召见沈晚晴，列出她所有'未卜先知'的疑点，进行最后审讯",
+          "assigned_to": "xiao_jingheng"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "沈晚晴不再伪装，直接点破萧景恒的生母之死虽已报仇但心魔未除，提出做他的'镜子'而非'棋子'",
+          "assigned_to": "shen_wanqing"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "萧景恒被击中软肋，选择保留沈晚晴的秘密并册封其为后，两人达成危险的政治与情感同盟"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：金銮殿后密室，萧景恒把玩着那枚染血玉佩，周围没有任何侍卫，只有他和沈晚晴两个人。",
+      "ending_cliffhanger_requirement": "沈晚晴接过凤印，脑海中的系统突然黑屏重启，显示一行红字：'警告：检测到更高维度的干涉者。'她抬头，看见萧景恒眼中闪过一丝同样的红光。",
+      "emotional_beat": "势均力敌的张力与悬疑收尾"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_mother_death",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集沈晚晴提供萧景恒生母死因线索 → 第4集证实线索真实，成为萧景恒夺位的关键动力"
+    },
+    {
+      "thread_id": "t2_system_penalty",
+      "setup_episode": 2,
+      "payoff_episode": 3,
+      "description": "第2集系统警告偏离剧情 → 第3集沈晚晴因拯救父亲失败遭受电击惩罚，引出顾言之的怀疑"
+    },
+    {
+      "thread_id": "t3_gu_suspicion",
+      "setup_episode": 3,
+      "payoff_episode": 4,
+      "description": "第3集顾言之发现药方异常 → 第4集沈晚晴利用顾言之的求知欲传递关键情报"
+    },
+    {
+      "thread_id": "t4_final_confrontation",
+      "setup_episode": 4,
+      "payoff_episode": 5,
+      "description": "第4集结尾萧景恒质问秘密 → 第5集双方摊牌，从互相利用转为危险同盟"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角遗忘自己明确预知过的信息（记忆一致性硬伤）",
+      "金手指无代价包办一切（系统惩罚必须真实存在且痛苦）",
+      "反派降智（萧景恒必须始终保持高智商压迫感，不能轻易相信主角）"
+    ]
+  }
+}

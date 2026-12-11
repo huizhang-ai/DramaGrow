@@ -1,0 +1,535 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "离婚冷静期：前夫他悔疯了",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G2_tianchong_04",
+  "genre_id": "G2",
+  "logline": "契约夫妻期满当天，高冷总裁顾宴臣终于等来妻子苏浅的离婚协议，却在她转身的瞬间发现，她手机备忘录里写满了对他过敏源的记录——而那个让他痛不欲生的“白月光”，此刻正拿着假孕检单逼宫。",
+  "audience_promise": [
+    "极致反差：对外禁欲高冷的总裁，私下对妻子有着病态的占有欲与关注",
+    "爽感打脸：女主不解释、不纠缠，直接走人，让男主在失去中崩溃追妻",
+    "真相暴击：所有冷漠背后的深情细节（如过敏源记录）在关键时刻曝光"
+  ],
+  "characters": [
+    {
+      "id": "gu_yanchen",
+      "name": "顾宴臣",
+      "role_type": "protagonist",
+      "persona": "29岁，顾氏集团总裁。外表冷酷理智，实则因童年创伤极度缺乏安全感，用冷漠掩饰深情。以为苏浅只爱钱，实则早已沦陷却不敢承认。",
+      "voice": "短句为主，命令式语气，极少使用情绪形容词。习惯用'我不希望''立刻''闭嘴'等词汇。面对苏浅时语速会变慢，带有压抑的颤抖。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "三年前救他的人其实是苏浅，而非林婉儿；他一直误认林婉儿为恩人",
+          "known_by": [
+            "gu_yanchen"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "顾宴臣患有严重的幽闭恐惧症，只有闻着苏浅常用的雪松香薰才能入睡",
+          "known_by": [
+            "gu_yanchen",
+            "su_qian"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "su_qian",
+      "name": "苏浅",
+      "role_type": "protagonist",
+      "persona": "26岁，落魄千金，顾宴臣的契约妻子。清醒独立，隐忍克制。三年婚姻让她看清了顾宴臣的'不爱'，决定放手搞事业。",
+      "voice": "温和但疏离，礼貌用语多（'好的''谢谢''顾总'）。被误解时不急于辩解，而是用事实行动回应。内心独白细腻感性，与外在冷静形成反差。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "苏浅一直在暗中资助顾宴臣寻找当年的救命恩人线索，导致自己经济拮据",
+          "known_by": [
+            "su_qian"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "lin_wan_er",
+      "name": "林婉儿",
+      "role_type": "antagonist",
+      "persona": "26岁，顾宴臣的'白月光'，海归艺术家。表面柔弱无害，实则心机深沉，擅长利用愧疚感操控人心。",
+      "voice": "语调轻柔，喜欢用反问句和示弱句式（'是不是我打扰你们了？''我只是想……'）。在人前说话带点气音，营造病弱感。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "林婉儿并未怀孕，孕检单是PS合成的；当年救顾宴臣时她只是路过拍照发朋友圈",
+          "known_by": [
+            "lin_wan_er"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "zhao_kai",
+      "name": "赵凯",
+      "role_type": "ally",
+      "persona": "30岁，顾宴臣的特助兼损友。唯恐天下不乱，实际上是神助攻。看透老板心思却不敢明说，经常无意中泄露关键信息。",
+      "voice": "语速快，爱用网络流行语和夸张比喻。喜欢吐槽老板（'老板又犯病了'），对苏浅尊称'少夫人'或'苏姐'。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "gu_yanchen",
+      "b": "su_qian",
+      "type": "契约夫妻/即将离异",
+      "initial_state": "表面相敬如宾的陌生人，实则顾宴臣单方面依赖，苏浅单方面失望准备离开"
+    },
+    {
+      "a": "gu_yanchen",
+      "b": "lin_wan_er",
+      "type": "恩人/暧昧对象",
+      "initial_state": "顾宴臣出于责任感照顾林婉儿，林婉儿借此索取资源并挑拨夫妻关系"
+    },
+    {
+      "a": "su_qian",
+      "b": "lin_wan_er",
+      "type": "情敌/替身受害者",
+      "initial_state": "苏浅无视林婉儿的挑衅，林婉儿视苏浅为眼中钉"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立离别氛围：离婚日临近，苏浅收拾行李，顾宴臣察觉异常却傲慢忽视。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "苏浅将签好字的离婚协议放在书桌显眼处，开始打包个人物品，只带走旧物，留下顾宴臣送的所有奢侈品",
+          "assigned_to": "su_qian"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "顾宴臣回家看到空荡的衣帽间，质问苏浅是否在闹脾气，苏浅平静回答'合约到期，好聚好散'",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "深夜顾宴臣失眠，习惯性寻找雪松香薰未果，烦躁中发现苏浅留下的过敏药箱，里面贴满了便签提醒他的过敏源",
+          "assigned_to": "gu_yanchen"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写镜头，一只修长的手将'离婚协议书'轻轻压在顾宴臣常看的财经杂志下，旁边是一杯温热的牛奶。",
+      "ending_cliffhanger_requirement": "顾宴臣拿起那张写满他过敏源的便签纸，手指微微颤抖，此时门铃响起，门外传来林婉儿娇弱的声音：'宴臣哥哥，我好像…怀孕了'。",
+      "emotional_beat": "平静的绝望与突如其来的冲击"
+    },
+    {
+      "episode_no": 2,
+      "goal": "误会升级与决裂：林婉儿介入，顾宴臣被迫维护'孕妇'，苏浅彻底死心搬离。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "林婉儿出示假孕检单，顾宴臣震惊之余下意识看向苏浅，苏浅面无表情地递上早就准备好的搬家纸箱",
+          "assigned_to": "lin_wan_er"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "顾宴臣试图挽留，要求苏浅'暂时别走'，苏浅冷笑：'顾总，请给未来的顾太太留点空间'，转身离开",
+          "assigned_to": "su_qian"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "苏浅搬入老旧公寓，顾宴臣在豪宅中对着空房间发呆，赵凯无意透露苏浅这三年来从未花过顾家一分钱，反而卖掉了自己的嫁妆",
+          "assigned_to": "zhao_kai"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林婉儿捂着肚子倒在顾宴臣怀里，眼神却越过他的肩膀，挑衅地看着站在楼梯口的苏浅。",
+      "ending_cliffhanger_requirement": "苏浅在新公寓吃泡面时，接到医院电话：'苏小姐，您之前捐赠的骨髓配型成功了，患者急需手术签字'。与此同时，顾宴臣发现了苏浅藏在书架夹层里的日记本。",
+      "emotional_beat": "决绝的离开与迟来的疑惑"
+    },
+    {
+      "episode_no": 3,
+      "goal": "真相初现与危机：顾宴臣阅读日记发现端倪；苏浅在医院遭遇林婉儿恶意骚扰。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "顾宴臣翻阅日记，发现三年前火灾当晚，苏浅为了救他背部留下烧伤疤痕，而林婉儿只是趁机合影，心中产生巨大动摇",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "顾宴臣疯了一样冲出家门去医院找苏浅，路上遭遇车祸轻微擦伤，但他毫不在意，同时因接触林婉儿送的含坚果香水而过敏发作",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "医院里，苏浅正在为配型患者（顾家秘密亲属）签字，林婉儿赶到医院大闹，指责苏浅勾引医生，顾宴臣及时赶到制止",
+          "assigned_to": "su_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写日记本泛黄的页角，上面画着一个背影，旁注：'今天他又做噩梦了，我只能抱着他直到天亮，尽管他醒来后会推开我'。",
+      "ending_cliffhanger_requirement": "顾宴臣满身是血且过敏红肿地冲进病房，正好看见林婉儿伸手要打苏浅，他一把抓住林婉儿的手腕，眼神冰冷得可怕：'滚'。",
+      "emotional_beat": "悔恨的爆发与保护欲觉醒"
+    },
+    {
+      "episode_no": 4,
+      "goal": "高潮反转：公开拆穿林婉儿谎言，顾宴臣卑微求和，苏浅给出考验。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "顾宴臣当场让人查验林婉儿孕检单真伪，并放出当年火灾监控录像及苏浅背部伤痕鉴定，林婉儿人设崩塌被保安带走",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "顾宴臣向苏浅展示自己查到的她暗中资助寻找恩人的转账记录，痛哭流涕请求原谅，愿意净身出户",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "苏浅没有立刻答应复婚，而是递给顾宴臣一份新的'恋爱试用期合同'，规定他必须重新追求自己。顾宴臣含泪签字。",
+          "assigned_to": "su_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：顾宴臣跪在病床前，手里紧紧攥着那枚被苏浅扔掉的婚戒，声音沙哑：'浅浅，我错了，我真的错了'。",
+      "ending_cliffhanger_requirement": "苏浅转身走出病房，嘴角露出一丝不易察觉的微笑。顾宴臣立刻爬起来跟上，像个粘人的大金毛。画面定格在两人一前一后的背影，字幕：'追妻之路，才刚刚开始'。",
+      "emotional_beat": "爽快的打脸与甜蜜的开端"
+    },
+    {
+      "episode_no": 5,
+      "goal": "兑现承诺与新起点：顾宴臣通过第一次'追求考核'，两人关系实质性修复，开启新篇章。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "顾宴臣严格执行'恋爱合同'第一条：每天手写一封情书并亲自送到苏浅工作室，被同事围观调侃，但他甘之如饴",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "苏浅遭遇职场刁难，顾宴臣没有直接动用权势压人，而是尊重苏浅意愿，提供专业建议并陪她加班到深夜，展现平等尊重",
+          "assigned_to": "su_qian"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "深夜回家，顾宴臣再次失眠，苏浅主动点燃雪松香薰并拥抱他。顾宴臣在苏浅耳边低语：'这次换我守护你'。两人相拥而眠，关系从'契约'真正转变为'爱人'。",
+          "assigned_to": "gu_yanchen"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：顾氏集团前台，全公司最年轻的总裁捧着一束并不昂贵但精心搭配的野花，紧张地整理领带，询问：'苏设计师到了吗？'",
+      "ending_cliffhanger_requirement": "晨光熹微，顾宴臣看着熟睡的苏浅，轻轻吻了她的额头。手机屏幕亮起，是一条来自未知号码的短信：'游戏结束了吗？'。顾宴臣眼神一凛，迅速删除短信，将苏浅搂得更紧。",
+      "emotional_beat": "温馨的治愈与新的潜在威胁"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_savior",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集顾宴臣对'恩人'林婉儿的维护 → 第3集日记揭示苏浅才是真恩人 → 第4集彻底反转打脸"
+    },
+    {
+      "thread_id": "t2_allergy",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集苏浅留下的过敏源便签 → 第3集顾宴臣在混乱中因接触林婉儿送的含坚果香水而过敏发作，印证苏浅的细心与林婉儿的无心/恶意"
+    },
+    {
+      "thread_id": "t3_diary",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集结尾顾宴臣发现日记本 → 第3集阅读日记得知真相 → 第4集作为关键证据挽回苏浅"
+    },
+    {
+      "thread_id": "t4_contract",
+      "setup_episode": 4,
+      "payoff_episode": 5,
+      "description": "第4集苏浅提出'恋爱试用期合同' → 第5集顾宴臣通过实际行动履行合同约定，完成关系性质的根本转变"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "女主在受到污蔑时不进行任何有效反击或澄清，纯靠男主机械降神拯救",
+      "男主在明知女主委屈的情况下，依然选择优先安抚反派，导致逻辑崩坏",
+      "反派降智，没有任何铺垫地突然自曝其短，必须有具体的证据链（如监控、化验单）推动反转"
+    ]
+  }
+}

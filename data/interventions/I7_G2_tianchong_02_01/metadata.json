@@ -1,0 +1,9 @@
+{
+  "sample_id": "I7_G2_tianchong_02_01",
+  "series_id": "G2_tianchong_02",
+  "split": "test",
+  "intervention_type": "I7",
+  "modified_episodes": [
+    2
+  ]
+}

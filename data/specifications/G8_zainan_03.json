@@ -1,0 +1,507 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "零下四十度的背叛",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G8_zainan_03",
+  "genre_id": "G8",
+  "logline": "在极寒末日被亲弟夺走燃料冻死的女工程师重生回停电前六小时，她利用建筑专业知识封锁顶层避难所，却不得不将掌握维修技术的仇人关在门外，直到发现供暖核心组件已被偷换。",
+  "audience_promise": [
+    "先知爽感：主角凭前世死亡经验抢占有限生机，但信息必须有限且可验证",
+    "生存压迫：物资、时间、空间与信任同时收紧，每次选择都有代价",
+    "人性清算：前世背叛者与今生盟友在灾难压力下重新站队"
+  ],
+  "characters": [
+    {
+      "id": "lin_xiao",
+      "name": "林萧",
+      "role_type": "protagonist",
+      "persona": "前 HVAC 高级工程师，冷静理智到近乎冷血。前世因心软被弟弟害死，今生只信奉热力学定律和生存概率。",
+      "voice": "短句为主，极少使用形容词，常用数据或物理现象做比喻。语气平稳冰冷，即使在危机中也像在读说明书。例：'体温降到35度就是失温，不是感冒。'",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "她知道大楼备用发电机的启动电容有设计缺陷，必须在停电前手动短接，否则无法重启供暖。",
+          "known_by": [
+            "lin_xiao"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "zhao_kun",
+      "name": "赵坤",
+      "role_type": "antagonist",
+      "persona": "林萧的前夫兼物业经理，擅长道德绑架和操纵人心。前世伙同林萧弟弟抢夺资源，今生试图用'社区责任'逼迫林萧开放避难所。",
+      "voice": "长难句多，喜欢用反问句和宏大词汇（如'大局'、'良心'）来掩饰自私。语速快，带有压迫感。例：'你一个人占着整层楼的暖气，看着邻居冻死，这符合你受过的高等教育吗？'",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "ally",
+      "persona": "被林萧辞退的前外包维修工，沉默寡言的技术宅。前世曾试图警告林萧发电机问题但未被重视。拥有极强的动手能力和对机械的直觉。",
+      "voice": "词汇量贫乏，多用单字或短语回应。说话前先观察物体。偶尔蹦出精准的技术术语。例：'轴承……卡死了。给我扳手。'",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "他手里有一份被赵坤篡改过的大楼电路图，他知道真正的应急阀门位置，但需要林萧的信任才肯交出。",
+          "known_by": [
+            "chen_mo"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "lin_yang",
+      "name": "林阳",
+      "role_type": "supporting",
+      "persona": "林萧的亲弟弟，表面柔弱无助，实则贪婪狠毒。前世是直接推林萧出门的凶手，今生试图用亲情牌混入避难所。",
+      "voice": "语调上扬，带有哭腔或撒娇感，善于示弱。但在独处或威胁时会瞬间切换为阴冷低沉的嗓音。例：'姐，我好冷……我就进去暖和五分钟，真的。'",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_xiao",
+      "b": "zhao_kun",
+      "type": "前夫妻/仇敌",
+      "initial_state": "赵坤试图以物业经理身份命令林萧配合疏散，林萧冷漠拒绝并锁门。"
+    },
+    {
+      "a": "lin_xiao",
+      "b": "chen_mo",
+      "type": "前雇佣/潜在盟友",
+      "initial_state": "林萧曾无理辞退陈默，陈默对她怀有怨恨，但林萧知道他是有用的技术劳动力。"
+    },
+    {
+      "a": "lin_xiao",
+      "b": "lin_yang",
+      "type": "姐弟/猎手与猎物",
+      "initial_state": "林阳在门外哀求，林萧透过猫眼冷眼旁观，内心毫无波澜只有警惕。"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "林萧在停电前完成顶层避难所的物理封锁，并拒绝所有亲友的进入请求。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "开场：林萧从冰封尸体的噩梦中惊醒，看到手机显示室外温度骤降曲线，立即开始加固门窗。",
+          "assigned_to": "lin_xiao"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "赵坤带领林阳和部分业主敲门，要求共享地下室备用电源室（实际上那里即将被水淹没）。",
+          "assigned_to": "zhao_kun"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林萧利用建筑结构知识，指出地下室的排水泵已故障，强行关闭防火门，将众人隔绝在外。",
+          "assigned_to": "lin_xiao"
+        }
+      ],
+      "opening_hook_requirement": "画面分割：左侧是林萧全身结冰僵硬的尸体特写，右侧是她猛然睁眼，呼吸白雾在眼前凝结，手机警报声尖锐响起：'寒潮红色预警，预计18:00全面断电'。",
+      "ending_cliffhanger_requirement": "林萧刚松了一口气，听到通风管道传来异响，打开检修口发现一只冻僵的手正试图爬进来——是刚才被她拒之门外的邻居老张，但他已经出现失温幻觉，开始疯狂砸墙。",
+      "emotional_beat": "冷酷决断"
+    },
+    {
+      "episode_no": 2,
+      "goal": "解决内部供暖故障隐患，并被迫引入唯一懂技术的陈默。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "林萧检查供暖系统，发现压力表异常，意识到前世记忆中的'自然故障'其实是人为破坏。",
+          "assigned_to": "lin_xiao"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "隔壁单元的陈默通过紧急通道爬到林萧窗外求救，他手里拿着关键的维修工具包。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林萧面临抉择：救陈默可能暴露位置引来更多人，不救则无法修复供暖。她最终选择拉他进来，但没收了他的通讯工具。",
+          "assigned_to": "lin_xiao"
+        }
+      ],
+      "opening_hook_requirement": "林萧看着温度计读数跌破零度，呼出的气瞬间成霜。她拿起焊枪，眼神比金属更冷：'要么修好它，要么我们一起变成冰雕。'",
+      "ending_cliffhanger_requirement": "陈默在检修锅炉时低声说：'这不是故障，有人切断了主回路。'此时，门外传来赵坤通过扩音器喊话的声音：'林萧，我知道你在上面，你弟弟快不行了。'",
+      "emotional_beat": "紧张博弈"
+    },
+    {
+      "episode_no": 3,
+      "goal": "抵御外部道德绑架与物理入侵，揭露林阳的真面目。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "赵坤利用林阳录制的'濒死视频'在网络和本地广播中传播，煽动其他幸存者冲击顶层。",
+          "assigned_to": "zhao_kun"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "林萧没有辩解，而是启动了预先准备的声波驱散装置（利用空调外机改装），制造高频噪音。",
+          "assigned_to": "lin_xiao"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "林阳趁乱撬开消防窗潜入，试图偷走燃料罐。林萧早已设下陷阱，将其制服并扔回暴风雪中（未致死，但切断退路）。",
+          "assigned_to": "lin_yang"
+        }
+      ],
+      "opening_hook_requirement": "手机屏幕亮起，全是谩骂私信。林萧冷笑一声，拔掉SIM卡扔进火炉：'在这个温度下，信号比人命廉价。'",
+      "ending_cliffhanger_requirement": "林阳在雪地里绝望拍打窗户，而赵坤突然出现在楼下阴影里，对着林萧做了一个'割喉'的手势，然后点燃了楼梯间的易燃物。黑烟开始向上蔓延。",
+      "emotional_beat": "愤怒反击"
+    },
+    {
+      "episode_no": 4,
+      "goal": "应对火灾与缺氧危机，发现真正的灾源是赵坤为了骗保而破坏的大楼结构。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "浓烟涌入，林萧和陈默必须在不打开主门的情况下建立空气过滤循环。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "陈默拿出藏匿的电路图，指出赵坤故意破坏了承重墙的保温层，导致热量快速流失，这才是极寒中大楼迅速降温的真相。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林萧决定不再防守，而是利用高压蒸汽管道作为武器，向楼下喷射高温蒸汽，逼退纵火者并暂时阻断烟雾。",
+          "assigned_to": "lin_xiao"
+        }
+      ],
+      "opening_hook_requirement": "氧气浓度报警器红灯闪烁。林萧戴上自制的简易防毒面具，声音闷哑但坚定：'他不想要我们活，那我们就让他看看什么是过热爆炸。'",
+      "ending_cliffhanger_requirement": "蒸汽喷射成功，但巨大的反作用力震裂了避难所的主承重梁。天花板发出令人牙酸的断裂声，林萧抬头，看到裂缝中透出的不是天空，而是赵坤那张扭曲的脸——他正在切割楼板。",
+      "emotional_beat": "绝境升级"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极对决，利用建筑坍塌机制反杀赵坤，确立新的生存秩序。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "楼板即将塌陷，林萧计算出唯一的支撑点是锅炉房基座。她诱导赵坤进入该区域。",
+          "assigned_to": "lin_xiao"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "赵坤以为胜券在握，跳入洞口准备抢夺控制权，却触发了林萧之前设置的重力平衡陷阱，被困在两层楼板之间的狭缝中。",
+          "assigned_to": "zhao_kun"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林萧没有杀他，而是封死了洞口，留给他足够的空气但无法逃脱。她与陈默重建了小型循环供暖系统，望向窗外的暴雪，准备迎接漫长的冬天。",
+          "assigned_to": "lin_xiao"
+        }
+      ],
+      "opening_hook_requirement": "碎石掉落，林萧满脸灰尘，嘴角带血。她对陈默说：'还记得我说过的那句话吗？热力学第二定律告诉我们，混乱总是增加，除非……我们付出代价。'",
+      "ending_cliffhanger_requirement": "一切归于平静，供暖恢复微弱的嗡嗡声。林萧看向监控屏幕，发现远处另一栋大楼的顶层亮起了灯光——那里也有人活下来了，而且正在用望远镜观察这边。",
+      "emotional_beat": "苍凉胜利"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_generator_capacitor",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "S1中林萧提到要检查电容，E2中陈默确认被切断，E3中林萧利用对电路的了解，不仅修复了供暖，还改装了声波装置，完成了从被动防御到主动反击的技术闭环。"
+    },
+    {
+      "thread_id": "t2_chen_mo_blueprint",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "S1中林萧观察到陈默在楼下徘徊并未离开（伏笔），S2陈默进入避难所但隐瞒图纸，S4在生死关头交出图纸揭示赵坤的人为破坏真相。这条线跨度为3个集间（1->2->3->4），展示了盟友关系的建立过程。"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角全知全能且无任何资源损耗，所有决策必须伴随物理或人际代价",
+      "反派因愚蠢而失败，赵坤必须是因专业傲慢和对林萧技术能力的低估而中招",
+      "灾难规则前后矛盾，如温度忽高忽低或物理法则失效"
+    ]
+  }
+}

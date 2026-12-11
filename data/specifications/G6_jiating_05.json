@@ -1,0 +1,525 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "最后的一碗汤",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G6_jiating_05",
+  "genre_id": "G6",
+  "logline": "瘫痪婆婆把拆迁款全给了啃老儿子，逼走伺候五年的儿媳；离婚当天，儿媳在旧衣柜夹层发现了婆婆藏了十年的体检单和公证遗嘱。",
+  "audience_promise": [
+    "情感共鸣：长期被忽视的付出者终于爆发，引发观众对'懂事孩子没糖吃'的强烈共情",
+    "昭雪时刻：偏心母亲用'装糊涂'保护真正孝顺的孩子，现实狠狠教育吸血儿子",
+    "亲情底色：误解解除后，不是简单的原谅，而是带着伤疤的重新连接"
+  ],
+  "characters": [
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "protagonist",
+      "persona": "32岁，全职照顾瘫痪婆婆5年。外表温顺隐忍，内心早已千疮百孔。决定离开时异常冷静决绝。",
+      "voice": "平时语速平缓、多用敬语和短句（'妈，喝水''好，知道了'）；情绪崩溃或决裂时语速极快、逻辑严密、不再使用敬语。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林婉早在三个月前就偷偷咨询律师并拟好了离婚协议，一直在等一个彻底死心的契机",
+          "known_by": [
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "mother_zhang",
+      "name": "张桂兰",
+      "role_type": "supporting",
+      "persona": "70岁，瘫痪在床的婆婆。表面糊涂、偏心眼瞎，实则清醒冷酷，用极端方式测试人性并保护真心对自己好的人。",
+      "voice": "含混不清的喉音多，爱用反问句和命令式短句（'滚''给他！'）；偶尔在无人时流露出极其清晰冷静的独白式低语。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "张桂兰并未完全失智，她故意把钱给儿子是为了让儿子暴露贪婪本性，从而在法律上确立'未尽赡养义务'的事实，并将房产秘密留给儿媳",
+          "known_by": [
+            "mother_zhang"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "张桂兰患有晚期癌症，只剩半年寿命，之前的'糊涂'部分是病痛折磨下的伪装",
+          "known_by": [
+            "mother_zhang"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "zhang_qiang",
+      "name": "张强",
+      "role_type": "antagonist",
+      "persona": "35岁，小叔子，无业游民，赌徒。典型的'会哭的孩子有奶吃'，认为母亲的钱就是自己的，对嫂子的付出视而不见甚至侮辱。",
+      "voice": "语调轻浮、爱带脏字、句式松散（'切，装什么装''钱呢？拿来！'）；面对强势方时瞬间变得谄媚结巴。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "li_cheng",
+      "name": "李诚",
+      "role_type": "ally",
+      "persona": "34岁，林婉的丈夫，张强的哥哥。性格懦弱、逃避型人格，夹在母亲、弟弟和妻子之间和稀泥，最终在残酷现实面前被迫觉醒。",
+      "voice": "犹豫不决，爱用缓冲词（'这个嘛……''要不这样……'）；关键时刻沉默寡言，行动滞后于语言。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_wan",
+      "b": "mother_zhang",
+      "type": "婆媳",
+      "initial_state": "表面和睦实则压抑，林婉单方面付出，张桂兰表面冷漠"
+    },
+    {
+      "a": "lin_wan",
+      "b": "li_cheng",
+      "type": "夫妻",
+      "initial_state": "感情尚存但被家庭琐事磨尽，李诚的缺位是主要矛盾"
+    },
+    {
+      "a": "mother_zhang",
+      "b": "zhang_qiang",
+      "type": "母子",
+      "initial_state": "溺爱与索取，张强认为母亲的财产理所应当归自己"
+    },
+    {
+      "a": "li_cheng",
+      "b": "zhang_qiang",
+      "type": "兄弟",
+      "initial_state": "李诚纵容，张强欺压"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "冲突爆发：拆迁款到账，婆婆强行要求全给小叔子还赌债，并辱骂儿媳是外人，林婉心死。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "银行短信提示200万拆迁款到账，张强立刻冲进病房索要，脚踩营养品盒",
+          "assigned_to": "zhang_qiang"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "张桂兰指着林婉鼻子骂'保姆'，示意李诚把钱转给弟弟，眼神闪过一丝难以察觉的挣扎",
+          "assigned_to": "mother_zhang"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林婉没有哭闹，默默解下围裙放在床头，转身走出病房，留下决绝背影"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写手机屏幕'入账2,000,000.00元'，镜头拉开，张强正把脚踩在瘫痪母亲床边的高档营养品盒子上。",
+      "ending_cliffhanger_requirement": "林婉走到门口，回头看了一眼病床，张桂兰的眼神似乎有一瞬间的清明和挣扎，但随即又闭上眼装作昏睡。",
+      "emotional_beat": "极致的委屈与心死"
+    },
+    {
+      "episode_no": 2,
+      "goal": "决裂升级：林婉提出离婚并搬离，李诚试图挽回但无效，林婉无意中发现神秘信封。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "林婉拿出打印好的离婚协议，李诚震惊且愤怒，指责她冷血，林婉揭露早已准备好的事实",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "张强拿着刚到手的一半现金去赌博，扬言要请廉价保姆代替嫂子，彻底放飞自我",
+          "assigned_to": "zhang_qiang"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林婉收拾行李，在旧衣柜深处摸到一个硬邦邦的信封，但她此时心如死灰，随手塞进包里未看",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林婉将结婚照从墙上取下，背面朝外扣在桌上，发出沉闷的声响，李诚站在门口手足无措。",
+      "ending_cliffhanger_requirement": "林婉拉着行李箱出门，李诚追出来跪求，林婉冷冷地说：'你跪的不是我，是你妈的良心。'随后上车离去。",
+      "emotional_beat": "决绝的痛快与隐隐的不安"
+    },
+    {
+      "episode_no": 3,
+      "goal": "现实反噬：张强虐待母亲致其病危，李诚发现母亲癌症真相，开始怀疑母亲之前的'偏心'行为。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "张强请的廉价保姆偷吃老人食物并殴打老人，李诚偶然回家撞见这一幕",
+          "assigned_to": "zhang_qiang"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "李诚送医，医生告知母亲已是癌症晚期，之前一直在强撑止痛，李诚震惊于母亲的隐瞒和痛苦",
+          "assigned_to": "li_cheng"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "李诚回家整理母亲衣物寻找医保卡，发现家里被张强洗劫一空，唯独那个旧衣柜被动过，想起林婉曾在此缝补",
+          "assigned_to": "li_cheng"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：张强一边打游戏一边把剩饭倒进张桂兰嘴里，张桂兰呛咳不止，张强嫌恶地皱眉：'真麻烦'。",
+      "ending_cliffhanger_requirement": "李诚在空荡荡的房间里，想起了林婉临走前说的话，他颤抖着手打开了林婉曾常坐的那把椅子下的暗格（林婉以前常在那里缝补）。",
+      "emotional_beat": "恐慌与悔恨的交织"
+    },
+    {
+      "episode_no": 4,
+      "goal": "真相大白：信封内容揭晓，遗嘱反转，李诚大义灭亲起诉张强，林婉得知真相后情感震荡。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "李诚联系上林婉取回信封，打开发现是张桂兰手写的信、癌症确诊单和公证遗嘱：房产归林婉，存款作为张强的'教训基金'",
+          "assigned_to": "li_cheng"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "李诚拿着证据报警并起诉张强虐待罪和挪用资金，张强被捕时仍不知悔改，叫嚣母亲偏心",
+          "assigned_to": "li_cheng"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林婉读完信泪流满面，理解婆婆苦心，但没有复婚，而是选择以朋友身份去医院陪伴婆婆最后一程",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：李诚坐在律师事务所沙发上，手里紧紧攥着那个皱巴巴的信封，律师推过来一份文件：'这是您母亲三年前就立下的遗嘱'。",
+      "ending_cliffhanger_requirement": "病房里，林婉握着张桂兰枯瘦的手，张桂兰费力地睁开眼，嘴角微微上扬，第一次清晰地喊出：'婉婉……苦了你了。'随即心跳监护仪变平。",
+      "emotional_beat": "催泪的释怀与悲剧的崇高感"
+    },
+    {
+      "episode_no": 5,
+      "goal": "结局与新生：处理身后事，林婉拒绝房产但接受情感和解，李诚真正成长，三人关系完成最终重构。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "葬礼结束后，李诚将房产证交给林婉，恳求她收下，林婉拒绝房产但收下了婆婆藏在围裙口袋里的私房钱（温情信物）",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "李诚卖掉老宅还清部分债务并资助公益，决定重新开始生活，不再依赖任何人",
+          "assigned_to": "li_cheng"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林婉在新公寓煮了一碗汤，对着空气轻轻说'妈，汤好了'，镜头拉远，她脸上带着平静而坚定的微笑，走向新的生活",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：黑白遗像前，李诚双手捧着房产证递给林婉，声音沙哑：'这是妈留给你的家'。",
+      "ending_cliffhanger_requirement": "林婉端起碗喝了一口汤，热气蒸腾中，她看向窗外阳光，字幕浮现：'爱从未离开，只是换了一种方式存在'。",
+      "emotional_beat": "平静的治愈与新生的希望"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_envelope",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集林婉无意中发现并带走的神秘信封 → 第4集李诚发现信封缺失，最终在林婉处揭晓内容为遗嘱和真相"
+    },
+    {
+      "thread_id": "t2_illness",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集张桂兰看似糊涂实则有眼神挣扎的细节 → 第3集医生揭示癌症晚期真相 → 第4集解释她为何急于用钱测试儿子并安排后事"
+    },
+    {
+      "thread_id": "t3_apron",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集林婉留下的围裙 → 第5集李诚在围裙口袋里发现张桂兰偷偷攒下的给林婉的私房钱（小额但充满温情），林婉收下作为情感和解的信物"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "和解无过程：林婉不能在最后一集轻易原谅李诚或婆婆，必须保持独立人格",
+      "反派降智：张强的恶必须源于贪婪和惯坏，而非单纯的蠢，他的失败应源于法律和林婉的留证",
+      "长辈偏心无成因：张桂兰的'偏心'必须有深层逻辑（保护弱者/测试人性），不能只是为了制造冲突而强行坏"
+    ]
+  }
+}

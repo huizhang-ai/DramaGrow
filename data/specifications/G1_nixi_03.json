@@ -1,0 +1,537 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "千亿赘婿：请叫我董事长",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G1_nixi_03",
+  "genre_id": "G1",
+  "logline": "被岳母逼签离婚协议净身出户的上门女婿，在民政局门口接到集团紧急电话——他随手扔掉的前妻旧手机里，存着足以让全市豪门破产的商业机密。",
+  "audience_promise": [
+    "身份反差：唯唯诺诺的软饭男 vs 掌控全球经济命脉的神秘大佬",
+    "打脸时刻：前岳母引以为傲的靠山跪求主角原谅",
+    "尊严修复：主角不仅夺回财产，更让轻视他的人仰望"
+  ],
+  "characters": [
+    {
+      "id": "lin_chen",
+      "name": "林辰",
+      "role_type": "protagonist",
+      "persona": "26岁，表面是苏家受气包赘婿，实则是全球最大财团'天穹集团'幕后掌舵人。隐忍三年只为寻找当年救命恩人（前妻），如今心死决定回归。",
+      "voice": "前期低沉顺从，常用'好''我知道了'等短句；后期语速平缓但极具压迫感，不再使用敬语，指令清晰简短（'十分钟内，我要苏氏消失'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林辰是天穹集团唯一董事，拥有调动万亿资金的权限",
+          "known_by": [
+            "lin_chen",
+            "zhao_si"
+          ],
+          "must_stay_hidden_until_episode": 3
+        },
+        {
+          "content": "苏婉儿并非林辰真正的救命恩人，只是长得像，林辰一直在观察",
+          "known_by": [
+            "lin_chen"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "su_wan_er",
+      "name": "苏婉儿",
+      "role_type": "ally",
+      "persona": "25岁，林家大女儿，性格软弱善良。虽被母亲逼迫离婚，但内心仍维护丈夫，是林辰在苏家唯一的温暖来源，也是林辰隐忍的关键原因。",
+      "voice": "温柔怯懦，说话常带犹豫语气词（'那个……''要不……'），习惯用反问句确认对方情绪（'你没事吧？'）。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "wang_lan",
+      "name": "王兰",
+      "role_type": "antagonist",
+      "persona": "50岁，苏婉儿母亲，势利眼市侩妇人。极度崇拜金钱权力，认为林辰是家族耻辱，一心攀附本地富豪赵总。",
+      "voice": "尖利高亢，语速极快，喜欢用贬低性标签（'废物''吃软饭的'），句尾常带感叹号式的情绪宣泄。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "zhao_si",
+      "name": "赵四",
+      "role_type": "supporting",
+      "persona": "40岁，天穹集团江南区执行总裁，林辰的头号下属。外表粗犷霸气，但在林辰面前卑躬屈膝，负责执行林辰的清理计划。",
+      "voice": "对外人凶狠霸道（'滚''不想活了？'），对林辰极度恭敬谦卑（'主上''属下该死'），形成强烈反差萌。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "赵四是林辰的死忠部下，正在全城搜索林辰下落",
+          "known_by": [
+            "zhao_si",
+            "lin_chen"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "li_kun",
+      "name": "李坤",
+      "role_type": "antagonist",
+      "persona": "30岁，本地暴发户，追求苏婉儿不成转而羞辱林辰。自以为是商界新星，实则只是赵四手下的一家子公司经理，狐假虎威。",
+      "voice": "傲慢轻浮，喜欢炫耀数字和名牌（'我这表八十万''你赔得起吗'），常用挑衅性反问句。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_chen",
+      "b": "su_wan_er",
+      "type": "夫妻",
+      "initial_state": "名义夫妻，林辰单方面守护，苏婉儿愧疚且无奈"
+    },
+    {
+      "a": "lin_chen",
+      "b": "wang_lan",
+      "type": "岳母与女婿",
+      "initial_state": "极度厌恶与蔑视，王兰视林辰为垃圾"
+    },
+    {
+      "a": "lin_chen",
+      "b": "zhao_si",
+      "type": "主仆/上下级",
+      "initial_state": "赵四焦急寻找主人，林辰刻意回避接触"
+    },
+    {
+      "a": "li_kun",
+      "b": "wang_lan",
+      "type": "巴结与被巴结",
+      "initial_state": "王兰极力撮合李坤与苏婉儿，李坤享受这种追捧"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "建立困境与伏笔：林辰在极致羞辱中签下离婚协议，看似失去一切，实则带走关键密钥并启动反击程序。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "民政局门口，王兰逼迫林辰按手印放弃所有财产，李坤扔下一百元羞辱林辰，苏婉儿哭求无效。",
+          "assigned_to": "wang_lan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "林辰平静接受羞辱，顺手拿走苏婉儿遗落的破旧手机（内含天穹集团核心代码备份），转身离开。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林辰走出大门，李坤开车溅泥侮辱。林辰拨通电话，语气瞬间冰冷，下达'清洗计划'指令。",
+          "assigned_to": "lin_chen"
+        }
+      ],
+      "opening_hook_requirement": "特写一只满是泥泞的手按下鲜红指印，背景音是王兰尖锐的笑声：'签了这字，你这就滚出我们苏家！'",
+      "ending_cliffhanger_requirement": "林辰站在雨中，对着手机冷冷说道：'天枢，是我。启动一级清算。'",
+      "emotional_beat": "压抑后的冷冽爆发前奏"
+    },
+    {
+      "episode_no": 2,
+      "goal": "升级冲突：林辰潜入苏氏产业内部进行尽职调查，遭遇李坤二次羞辱，赵四带队登场制造巨大悬念。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "苏家参加商会晚宴，王兰强迫苏婉儿向李坤献殷勤。林辰身穿清洁工制服混入现场，暗中记录苏氏财务造假证据。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "林辰被王兰和李坤发现，当众遭受泼酒、驱赶等极致羞辱，李坤扬言要打断他的腿。",
+          "assigned_to": "li_kun"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "宴会厅大门被撞开，赵四率领黑衣保镖团队无视众人，径直走向角落里的'清洁工'林辰。",
+          "assigned_to": "zhao_si"
+        }
+      ],
+      "opening_hook_requirement": "金碧辉煌的宴会厅，李坤将红酒杯砸在林辰脚边，玻璃碎裂声中，王兰尖叫：'别脏了李总的鞋！'",
+      "ending_cliffhanger_requirement": "赵四走到林辰面前三米处停下，深深鞠躬，全场死寂。李坤惊恐地问：'赵总，您这是给谁行礼？'",
+      "emotional_beat": "悬念拉满的身份质疑"
+    },
+    {
+      "episode_no": 3,
+      "goal": "不可逆转折：林辰真实身份公开，李坤靠山崩塌，苏家从傲慢转为恐慌，林辰切断情感联系。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "赵四高声宣布林辰为天穹集团董事长，并呈上至尊黑卡。李坤试图辩解，接到上级电话后被吓得当场下跪。",
+          "assigned_to": "zhao_si"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "林辰揭露李坤公司因破解手机数据失败而遭反噬破产的事实，王兰瘫软在地，苏婉儿震惊失语。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "苏婉儿追出大厅道歉，林辰冷漠拒绝，眼神陌生疏离，宣告两人关系彻底终结。",
+          "assigned_to": "lin_chen"
+        }
+      ],
+      "opening_hook_requirement": "赵四九十九度鞠躬的背影占据画面中心，李坤脸上的嘲讽凝固成惊恐，酒杯从手中滑落摔得粉碎。",
+      "ending_cliffhanger_requirement": "林辰头也不回地坐进豪车，车窗升起隔绝了苏婉儿的哭声。他看着手中的旧手机，眼神复杂。",
+      "emotional_beat": "爽感巅峰与情感虐点交织"
+    },
+    {
+      "episode_no": 4,
+      "goal": "最大危机与真相揭露：苏家面临破产清算的最后挣扎，林辰揭开'报恩'真相，彻底粉碎苏婉儿的复合幻想。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "苏氏集团被银行收楼，王兰在街头撒泼被路人嘲笑。苏婉儿找到林辰，愿净身出户求复合。",
+          "assigned_to": "wang_lan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "林辰告知残酷真相：他隐忍三年只因苏婉儿长得像救命恩人，如今恩已还，情未生。这是对苏婉儿最大的否定。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "苏婉儿崩溃离去。林辰命令赵四加速收购苏氏剩余资产，不留任何余地，展现商业帝王的冷酷。",
+          "assigned_to": "lin_chen"
+        }
+      ],
+      "opening_hook_requirement": "昔日豪华的苏家别墅贴上封条，王兰坐在垃圾堆旁，手里紧紧攥着那张被揉皱的离婚协议，双眼空洞。",
+      "ending_cliffhanger_requirement": "林辰站在落地窗前俯瞰城市，赵四汇报：'老板，当年救您的那位小姐的线索，断了。'",
+      "emotional_beat": "彻底的决裂与内心的空虚"
+    },
+    {
+      "episode_no": 5,
+      "goal": "结局与新生：完成对苏家的终极清算，林辰找回真正的自我与使命，留下续作钩子。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "天穹集团正式公告收购苏氏，李坤因商业犯罪被捕，王兰精神失常。苏婉儿在远处默默注视，选择放手。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林辰回到天穹大厦顶层，换上西装，恢复霸主气场。他烧毁了三年的'赘婿'日记，象征过去彻底死亡。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林辰准备前往机场寻找真正恩人。此时手机亮起，神秘人发来一张照片：'主人，她没死，但在敌人手里。'",
+          "assigned_to": "lin_chen"
+        }
+      ],
+      "opening_hook_requirement": "法庭宣判声响起，李坤戴上手铐被押走，镜头扫过旁听席上空无一人的家属席，只有林辰冷漠的背影。",
+      "ending_cliffhanger_requirement": "豪车驶向机场，林辰看着照片上模糊的身影，眼神重新燃起火焰：'改道，去北境。'",
+      "emotional_beat": "尘埃落定与新的征程"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_phone",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集林辰拿走的'破旧手机' → 第3集揭示那是天穹集团最高权限密钥，李坤的公司正是因破解此手机数据失败而被反噬破产"
+    },
+    {
+      "thread_id": "t2_cleaner",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集林辰穿清洁工服被羞辱 → 第4集揭示他当时是在亲自检查苏氏旗下物业的服务质量，为收购做尽职调查"
+    },
+    {
+      "thread_id": "t3_true_love",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集林辰对苏婉儿的隐忍 → 第4集揭晓这只是'报恩'而非爱情，真正的感情线留给续作"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "反派在明确知道主角身份后依然无理由嚣张（必须表现为恐惧或试图补救）",
+      "主角依靠运气或第三方巧合获胜（所有打脸必须基于主角之前的布局或绝对实力）",
+      "女主角毫无理由地突然变心或洗白（苏婉儿的后悔必须基于利益丧失和真实愧疚，且不被主角接受）"
+    ]
+  }
+}

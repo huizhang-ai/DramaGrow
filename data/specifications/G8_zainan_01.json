@@ -1,0 +1,507 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "尸变倒计时：七日囚笼",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G8_zainan_01",
+  "genre_id": "G8",
+  "logline": "重生回丧尸爆发前七天的房产中介，利用对楼体结构的熟悉抢占废弃防空洞，却发现自己前世救下的“完美盟友”竟是引发病毒泄露的零号病人携带者。",
+  "audience_promise": [
+    "先知爽感：主角凭前世死亡经验抢占有限生机，但信息必须有限且可验证",
+    "生存压迫：物资、时间、空间与信任同时收紧，每次选择都有代价",
+    "人性清算：前世背叛者与今生盟友在灾难压力下重新站队"
+  ],
+  "characters": [
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "protagonist",
+      "persona": "前房产中介，现末日求生者。冷静到近乎冷血，极度务实，擅长利用规则漏洞和空间结构。前世被邻居分食，今生不再轻信任何人。",
+      "voice": "短句为主，极少使用形容词，指令清晰。口头禅：'别废话，看结果。' 语调平稳低沉，即使在危机中也保持令人不安的冷静。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "他知道小区地下防空洞的具体入口位置及加固方法，这是前世他用命换来的情报。",
+          "known_by": [
+            "chen_mo"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "lin_yue",
+      "name": "林悦",
+      "role_type": "ally",
+      "persona": "急诊科护士，外表柔弱但心理素质极强。前世是陈默的救命恩人，今生主动寻求合作。看似无私，实则隐藏着致命的医疗秘密。",
+      "voice": "语速中等偏快，喜欢用医学术语解释现状，语气中带有一种职业性的疏离感。口头禅：'从病理学角度看……' 声音轻柔但坚定。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "她在一周前的夜班中接触了一名不明原因高烧死亡的流浪汉，并私自保留了血液样本进行研究，她自己是无症状携带者，随时可能变异。",
+          "known_by": [
+            "lin_yue"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "zhao_kun",
+      "name": "赵坤",
+      "role_type": "antagonist",
+      "persona": "小区业委会主任，典型的道德绑架者。擅长煽动群众情绪，前世带头抢夺陈默物资并将其推出门外。今生试图用'集体利益'控制避难所。",
+      "voice": "声音洪亮，喜欢使用反问句和排比句进行道德施压。口头禅：'大家说是不是这个理？' 语域居高临下，充满伪善的热情。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    },
+    {
+      "id": "xiao_wu",
+      "name": "小伍",
+      "role_type": "supporting",
+      "persona": "外卖骑手，体能极好但缺乏主见。前世因犹豫不决而死，今生成为陈默的执行者，但对林悦有盲目的好感，容易成为突破口。",
+      "voice": "口语化重，夹杂网络流行语，句长不稳定，紧张时会结巴。口头禅：'默哥，咋整？' 语域卑微且急切。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "chen_mo",
+      "b": "lin_yue",
+      "type": "盟友/潜在威胁",
+      "initial_state": "陈默因前世恩情信任林悦，林悦因愧疚和利用心理接近陈默，双方表面和谐但底层互有保留。"
+    },
+    {
+      "a": "chen_mo",
+      "b": "zhao_kun",
+      "type": "死敌",
+      "initial_state": "赵坤视陈默为独占资源的自私鬼，陈默视赵坤为必须清除的不稳定因素，双方处于冷战对峙状态。"
+    },
+    {
+      "a": "lin_yue",
+      "b": "xiao_wu",
+      "type": "暧昧/利用",
+      "initial_state": "小伍崇拜并保护林悦，林悦利用小伍的忠诚作为自己在团队中的筹码。"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立重生事实，完成初步物资囤积与避难所选址，组建核心小队。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "陈默在超市抢购高热量食物时，通过手机新闻确认‘狂犬病’异常传播，前世记忆与现实重叠。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "陈默找到正在被流氓骚扰的林悦，出手相助并邀请她加入‘封闭测试’项目（实为避难准备）。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "陈默雇佣小伍搬运物资至废弃防空洞入口，并用高额佣金封口。",
+          "assigned_to": "chen_mo"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：陈默从被丧尸撕咬的剧痛中惊醒，冷汗淋漓，看向手机日期显示‘距离爆发还有7天’，窗外传来第一声疑似野兽的低吼。",
+      "ending_cliffhanger_requirement": "陈默刚锁好防空洞铁门，对讲机里传来赵坤的声音：‘陈先生，我看到你往地下室运东西了，咱们聊聊？’",
+      "emotional_beat": "惊悚转紧迫"
+    },
+    {
+      "episode_no": 2,
+      "goal": "加固避难所，应对赵坤的第一次试探性入侵，建立内部秩序。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "陈默展示部分物资，提出‘劳动换生存’规则，小伍积极响应，赵坤暗中观察。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "赵坤带领几名业主试图强行进入防空洞，声称要‘检查安全隐患’，陈默利用陷阱机关逼退众人。",
+          "assigned_to": "zhao_kun"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林悦在整理急救包时，神色慌张地将一支试管藏入内衣，陈默瞥见但未当场揭穿。",
+          "assigned_to": "lin_yue"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：赵坤带着居委会红袖章站在铁门外，身后跟着举着手机的围观群众，直播镜头正对着陈默的脸。",
+      "ending_cliffhanger_requirement": "深夜，防空洞内的监控屏幕突然闪烁，画面中出现一只在外面徘徊的、眼球浑浊的流浪狗，它正疯狂抓挠通风口。",
+      "emotional_beat": "对抗与压抑"
+    },
+    {
+      "episode_no": 3,
+      "goal": "丧尸爆发初期，外部封锁形成，内部出现首例感染疑云，信任危机爆发。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "城市全面断网断电，广播宣布戒严。外面的惨叫声清晰可闻，赵坤等人被迫退回防空洞外围的储藏室。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "小伍在外出收集雨水时被抓伤，林悦坚持为他包扎并隐瞒伤口深度，陈默要求隔离小伍。",
+          "assigned_to": "xiao_wu"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "赵坤煽动众人，称陈默想独吞资源并害死小伍，要求打开主避难所大门‘公平分配’。",
+          "assigned_to": "zhao_kun"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：刺耳的警报声划破夜空，远处高楼火光冲天，陈默看着手表，秒针跳动，轻声说：‘开始了。’",
+      "ending_cliffhanger_requirement": "小伍在隔离间内突然停止呻吟，猛地抬头，双眼全黑，对着摄像头露出一个诡异的微笑。",
+      "emotional_beat": "恐慌与猜忌"
+    },
+    {
+      "episode_no": 4,
+      "goal": "真相揭露，林悦的秘密曝光，避难所防线崩溃，主角面临终极抉择。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "小伍尸变冲出隔离间，咬伤两名业主。混乱中，林悦的试管掉落摔碎，绿色气体弥漫。",
+          "assigned_to": "xiao_wu"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "陈默逼问林悦，林悦承认自己是携带者，并称自己在研发抗体，需要活体实验数据（即众人的反应）。",
+          "assigned_to": "lin_yue"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "赵坤趁乱偷走备用钥匙，试图打开主避难所大门引入丧尸以消灭陈默，导致外层防线彻底失守。",
+          "assigned_to": "zhao_kun"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：小伍嘶吼着扑向镜头，鲜血溅满屏幕，随后画面剧烈晃动，传来林悦尖锐的惊叫声。",
+      "ending_cliffhanger_requirement": "陈默手持消防斧站在通往深层避难所的闸门前，身后是涌来的尸群和疯狂的赵坤，面前是哭求开门的林悦，他缓缓举起了斧头。",
+      "emotional_beat": "绝望与反转"
+    },
+    {
+      "episode_no": 5,
+      "goal": "清理门户，利用地形反杀，确立新秩序，留下续作悬念。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "陈默没有砍林悦，而是砍断了闸门液压杆，将赵坤和尸群关在外层，利用防毒面具和预先准备的燃烧瓶清理通道。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林悦因吸入过量自身携带的病毒变种而开始尸变，她在最后清醒时刻将真正的抗体数据芯片交给陈默，请求被处决。",
+          "assigned_to": "lin_yue"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "陈默含泪开枪，带着芯片和仅剩的物资进入深层防空洞，发现那里不仅有更多物资，还有一张军方撤离地图。",
+          "assigned_to": "chen_mo"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：闸门重重落下，隔绝了惨叫。陈默在黑暗中点燃打火机，火光照亮了他满是血污但眼神坚毅的脸。",
+      "ending_cliffhanger_requirement": "陈默展开地图，红色标记显示下一个安全区在三百公里外，而收音机里突然传来清晰的军方广播：‘所有幸存者请注意，不要前往任何避难所，重复，不要前往……’",
+      "emotional_beat": "悲壮与希望"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_lin_secret",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "铺垫：林悦在第1集结尾和第2集私下隐藏试管的行为；回收：第4集试管摔碎，揭示她是携带者及所谓‘盟友’身份的虚假性。"
+    },
+    {
+      "thread_id": "t2_bunker_layout",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "铺垫：第2集陈默强调防空洞有多层结构并改造了液压闸门；回收：第5集陈默利用液压闸门切断尸群，实现反杀，证明其预谋的必要性。"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角全知全能、物资无限或每次判断都正确，导致灾难失去压力",
+      "反派为抢物资无理由降智，或队伍在致命风险后无代价和解",
+      "只写囤货清单和打脸，不让角色面临真实的取舍、损失与关系变化"
+    ]
+  }
+}

@@ -1,0 +1,507 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "妈，这房我不卖了",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "initial_state": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string"
+          },
+          "emotional_beat": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer"
+        },
+        "episode_lines_max": {
+          "type": "integer"
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "series_id": "G6_jiating_04",
+  "genre_id": "G6",
+  "logline": "为了给弟弟凑彩礼，母亲逼刚还完房贷的姐姐卖房，姐姐在签约前一刻亮出早已转移的房产证和母亲的“偏心账本”，让全家陷入绝境与反思。",
+  "audience_promise": [
+    "情感共鸣：长期被忽视的付出者爆发，精准打击吸血亲属的痛点",
+    "昭雪时刻：用铁证（账本/录音）打破‘一家人不说两家话’的道德绑架",
+    "亲情底色：冲突后并非决裂，而是重建边界后的真实和解"
+  ],
+  "characters": [
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "protagonist",
+      "persona": "32岁，公司财务主管，家中长女。表面温顺实则内心早已划清界限，擅长用数据和逻辑反击情感勒索。",
+      "voice": "语速平稳冷静，习惯用短句和反问句（'算过吗？''凭什么？'）；情绪激动时反而沉默，只用眼神施压。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林婉早在半年前就将房产抵押给信托基金，法律上她已无处置权，且手中握有母亲私下挪用她工资补贴弟弟的完整账本。",
+          "known_by": [
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "mother_zhang",
+      "name": "张秀兰",
+      "role_type": "antagonist",
+      "persona": "58岁，退休工人，重男轻女的传统母亲。认为女儿的一切都是家里的，儿子才是根。口头禅是'我养你这么大'。",
+      "voice": "高声调，爱用感叹句和道德大词（'白眼狼''没良心'）；理亏时会提高音量掩饰心虚，喜欢翻旧账。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "张秀兰私下偷拿了林婉的身份证复印件去办网贷，试图填补儿子赌博窟窿，但被林婉发现并拦截。",
+          "known_by": [
+            "mother_zhang",
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "lin_qiang",
+      "name": "林强",
+      "role_type": "supporting",
+      "persona": "26岁，林婉的弟弟，啃老族，软饭硬吃。性格懦弱但贪婪，依赖母亲和姐姐生存，关键时刻甩锅。",
+      "voice": "拖长音，爱用模糊词汇（'差不多''看着办'）；遇到压力时结巴，习惯性求助母亲（'妈你看姐……'）。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "father_lin",
+      "name": "林建国",
+      "role_type": "ally",
+      "persona": "60岁，沉默寡言的老父亲，常年在家务事中失声。内心愧疚但不敢反抗妻子，最终在关键时刻选择站在女儿一边。",
+      "voice": "极少说话，多用语气词（'唉''嗯'）；开口时句子破碎，常以叹气结尾，但在第4集有长篇独白。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_wan",
+      "b": "mother_zhang",
+      "type": "母女",
+      "initial_state": "表面顺从实则疏离，母亲视女儿为资源库，女儿视母亲为情感黑洞"
+    },
+    {
+      "a": "lin_wan",
+      "b": "lin_qiang",
+      "type": "姐弟",
+      "initial_state": "单方面供养与被供养，林婉即将切断供给"
+    },
+    {
+      "a": "mother_zhang",
+      "b": "lin_qiang",
+      "type": "母子",
+      "initial_state": "溺爱与纵容，母亲为儿子不惜牺牲女儿利益"
+    },
+    {
+      "a": "father_lin",
+      "b": "lin_wan",
+      "type": "父女",
+      "initial_state": "沉默的愧疚者，父亲想帮女儿但不敢发声"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "冲突爆发：母亲逼迫林婉签卖房协议给弟弟付首付，林婉首次公开拒绝并抛出第一颗炸弹。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "家庭聚餐变批斗会，母亲拿出拟好的卖房合同拍在桌上，要求林婉签字，弟弟在一旁煽风点火。",
+          "assigned_to": "mother_zhang"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "林婉平静地收起合同，表示房子我有用，引发母亲撒泼打滚，指责其不孝。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林婉起身离开，回头冷冷地说：'妈，这字我签不了，因为房子早就不在我名下了。'",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写一只颤抖的手按在卖房合同上，镜头拉开，是母亲张秀兰指着林婉的鼻子骂'不孝女'。",
+      "ending_cliffhanger_requirement": "林婉转身离去，留下全场死寂的母亲和弟弟，观众疑问：房子去哪了？",
+      "emotional_beat": "压抑后的第一声惊雷"
+    },
+    {
+      "episode_no": 2,
+      "goal": "矛盾升级：家人围堵林婉公司施压，父亲暗中传递关键线索，揭示母亲更深的算计。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "张秀兰和林强到林婉公司闹事，拉横幅说女儿不养老，企图利用舆论迫使林婉就范。",
+          "assigned_to": "mother_zhang"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "林婉报警处理，展现职业素养和冷静，同事围观议论纷纷，母亲颜面扫地但仍不罢休。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "混乱中，父亲林建国趁乱塞给林婉一张皱巴巴的银行回执单，眼神惊恐又愧疚。",
+          "assigned_to": "father_lin"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林婉正在开会，前台惊慌跑进来说'你妈在楼下哭诉你要断绝关系'，全会议室目光聚焦。",
+      "ending_cliffhanger_requirement": "林婉看着回执单，瞳孔地震——那是她攒了五年的装修款，收款人却是林强的游戏充值账号。",
+      "emotional_beat": "背叛感与愤怒值拉满"
+    },
+    {
+      "episode_no": 3,
+      "goal": "真相揭露：林婉回家摊牌，拿出'偏心账本'和房产信托证明，彻底击碎母亲的道德绑架。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "林婉回家将一摞打印好的Excel表格摔在茶几上，详细列出多年来给家里的每一笔钱及去向。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "展示房产已设立不可撤销信托受益人为自己，法律上母亲无法强制出售，且已无剩余价值可榨取。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "张秀兰崩溃试图抢夺账本撕毁，林婉拦住并播放录音，揭露母亲'女儿迟早嫁人，钱先紧着儿子'的真实心态。",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林婉把一摞打印好的Excel表格摔在茶几上，纸张散落，每一行都是红色的支出数字。",
+      "ending_cliffhanger_requirement": "录音里传来张秀兰的声音：'反正她是女的，迟早要嫁人，钱先紧着强强用。'林强脸色惨白，张秀兰瘫坐在地。",
+      "emotional_beat": "爽感释放与道德审判"
+    },
+    {
+      "episode_no": 4,
+      "goal": "危机顶点：母亲面临法律风险（冒用身份办贷未遂），弟弟甩锅，父亲终于爆发承担部分责任。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "林婉指出母亲曾偷拿身份证复印件办网贷未遂的事实，若报警母亲需负法律责任，且弟弟知情。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "林强惊慌失措下意识后退，暴露他也参与策划，母子关系出现裂痕，张秀兰试图让丈夫顶罪。",
+          "assigned_to": "lin_qiang"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "父亲林建国终于爆发，承认自己的软弱，并提出愿意卖掉老宅替儿子还债，但要求儿子必须独立，否则断绝关系。",
+          "assigned_to": "father_lin"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：警察上门了解之前的闹事情况及疑似诈骗线索，张秀兰吓得躲到林强身后，林强却下意识往后退了一步。",
+      "ending_cliffhanger_requirement": "林婉看着崩溃的家庭，拿出一份《断供协议》：'签了它，我不报警，但从此经济独立，仅尽法定赡养义务。'",
+      "emotional_beat": "悲凉中的希望与边界确立"
+    },
+    {
+      "episode_no": 5,
+      "goal": "结局与新生：签署断供协议，家庭关系重构，林婉搬离原生家庭阴影，开启新生活。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "张秀兰在林建国的逼迫和法律威慑下，颤抖着签下断供协议，林强因失去依靠而怨怼母亲。",
+          "assigned_to": "mother_zhang"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林婉整理行李搬出家门，父亲在电梯口追上，递给她一把藏私房钱的抽屉钥匙道歉，林婉泪流满面但拒绝金钱补偿。",
+          "assigned_to": "father_lin"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林婉回到自己的公寓，阳光洒入，她删除了手机里母亲的催款备忘录，给自己泡了一杯茶，真正拥有自己的人生。",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写钢笔尖在《断供协议》上悬停，墨水晕开一个小点，张秀兰的手剧烈颤抖。",
+      "ending_cliffhanger_requirement": "林婉坐在阳台上喝茶，手机震动，是一条来自陌生号码的短信：'姐，我错了，能借我五百吃饭吗？'林婉微笑，直接拉黑。",
+      "emotional_beat": "释然与彻底的自我掌控"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_account_book",
+      "setup_episode": 2,
+      "payoff_episode": 3,
+      "description": "第2集父亲给的银行回执单（伏笔：母亲偷钱）→ 第3集林婉拿出完整账本（回收：多年剥削的证据链闭环）"
+    },
+    {
+      "thread_id": "t2_house_ownership",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集结尾林婉暗示房子不在名下（悬念Setup）→ 第3集揭示信托结构（部分解答）→ 第5集林婉彻底切断经济联系，确认房产作为独立基石的最终归属（最终Payoff：房子不仅是资产，更是独立的象征）"
+    },
+    {
+      "thread_id": "t3_father_silence",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集父亲塞纸条时的手抖与欲言又止（铺垫：父亲的愧疚与觉醒）→ 第4集父亲主动卖房救场并道歉（回收：人物弧光完成）"
+    },
+    {
+      "thread_id": "t4_legal_threat",
+      "setup_episode": 4,
+      "payoff_episode": 5,
+      "description": "第4集林婉抛出母亲冒用身份办贷的法律风险（Setup：终极筹码）→ 第5集母亲被迫签署断供协议（Payoff：通过法律威慑达成非暴力切割）"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "和解无过程：禁止母亲突然痛哭流涕就获得原谅，必须通过法律威慑或利益切割达成暂时和平",
+      "反派降智：禁止母亲做出完全不符合生活常识的愚蠢行为，她的恶应源于愚昧和偏心的惯性",
+      "主角圣母：禁止林婉在最后关头无条件原谅并继续金钱供养，必须确立清晰的边界"
+    ]
+  }
+}

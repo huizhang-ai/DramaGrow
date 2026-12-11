@@ -1,0 +1,541 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "离婚前夜，顾总他破防了",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G2_tianchong_05",
+  "genre_id": "G2",
+  "logline": "为了白月光回国而被迫签署离婚协议的隐形妻子，在整理遗物时意外发现丈夫书房暗格里藏着写满她名字的日记本，而此刻白月光正拿着孕检单登堂入室。",
+  "audience_promise": [
+    "极致反差：对外冷血禁欲的总裁，私下对妻子有近乎病态的占有欲与关注",
+    "追妻火葬场：前期有多冷漠傲慢，后期就有多卑微崩溃",
+    "打脸爽感：白月光的绿茶手段被男主亲自拆穿并反杀"
+  ],
+  "characters": [
+    {
+      "id": "shen_wan",
+      "name": "沈晚",
+      "role_type": "protagonist",
+      "persona": "26岁，中医世家传人，性格温润但有骨气。三年前因家族债务被迫与顾延州契约结婚，一直以为自己是替身。决定离婚后展现出惊人的独立与清醒。",
+      "voice": "语速平缓，用词克制礼貌，极少使用感叹号。情绪激动时反而沉默，常用短句切断对话（'不用了''不必'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈晚并未真正签字，而是将离婚协议替换成了'分居冷静期申请'，她在等一个彻底死心的理由或一个留下的理由",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        },
+        {
+          "content": "沈晚患有轻微幽闭恐惧症，这是顾延州唯一不知道的弱点",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "gu_yanzhou",
+      "name": "顾延州",
+      "role_type": "protagonist",
+      "persona": "29岁，科技新贵，控制欲极强的完美主义者。深爱沈晚却因自卑和误解不敢表达，误以为沈晚只爱钱。通过'虐待式关心'来掩饰深情。",
+      "voice": "命令式口吻，喜欢用反问句施压（'你是在教我做事？'）。面对沈晚时会不自觉地放低音量，但措辞依然强硬。口头禅：'别闹'。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "顾延州从未爱过白月光林柔，当年的'救命之恩'是误会，他真正心动的是大学时在图书馆睡着的沈晚",
+          "known_by": [
+            "gu_yanzhou"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "书房暗格里的日记本记录了沈晚三年的所有喜好、生理期和笑容瞬间",
+          "known_by": [
+            "gu_yanzhou"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "lin_rou",
+      "name": "林柔",
+      "role_type": "antagonist",
+      "persona": "27岁，艺术策展人，外表柔弱小白花，实则心机深沉。利用顾延州的愧疚感介入婚姻，擅长伪造证据和装病。",
+      "voice": "声音甜腻软糯，习惯使用叠词和语气助词（'呀''呢''嘛'）。说话喜欢先示弱再指责（'我也不想的，可是……'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林柔的孕检单是伪造的，她并没有怀孕，只是买了假报告逼宫",
+          "known_by": [
+            "lin_rou"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "assistant_chen",
+      "name": "陈特助",
+      "role_type": "ally",
+      "persona": "30岁，顾延州的特助，全程见证老板的口是心非。既是工具人也是吐槽役，偶尔提供关键助攻。",
+      "voice": "职场专业腔，语速快，信息密度大。面对老板的无理要求时会无奈叹气，内心OS丰富但表面恭敬。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_wan",
+      "b": "gu_yanzhou",
+      "type": "夫妻（即将离异）",
+      "initial_state": "沈晚心如死灰准备离开，顾延州傲慢地认为沈晚在欲擒故纵"
+    },
+    {
+      "a": "gu_yanzhou",
+      "b": "lin_rou",
+      "type": "恩人/被追求者",
+      "initial_state": "顾延州出于责任感照顾，林柔单方面进攻并制造暧昧假象"
+    },
+    {
+      "a": "shen_wan",
+      "b": "lin_rou",
+      "type": "情敌",
+      "initial_state": "沈晚无视，林柔挑衅"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立冲突：离婚协议签署日，白月光带着'孕检单'上门，顾延州的态度让沈晚彻底心寒，双方进入冷战对峙状态。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "沈晚在客厅等待顾延州回家签离婚协议，此时门铃响，林柔捂着肚子出现，顾延州下意识护住林柔",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "林柔展示孕检单，顾延州震惊未否认。沈晚平静地将协议推过去说'签吧，我净身出户'，顾延州怒斥'别闹'",
+          "assigned_to": "gu_yanzhou"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "沈晚转身回房锁门，顾延州在门外暴躁徘徊却未破门，沈晚在房内无声流泪但眼神逐渐坚定",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚看着墙上的时钟指向23:59，手中的离婚协议书边角已被捏皱，门外传来高跟鞋声和男人焦急的'小心台阶'。",
+      "ending_cliffhanger_requirement": "沈晚回头冷笑：'顾总，这次我没闹，是你该醒了。'随后房门重重关上，将顾延州隔绝在外。",
+      "emotional_beat": "绝望后的决绝"
+    },
+    {
+      "episode_no": 2,
+      "goal": "秘密揭露：沈晚在书房找印章时无意发现顾延州的秘密日记，情感产生剧烈动摇；顾延州试图解释但被沈晚冷漠拒绝。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "沈晚回书房取印章准备搬离，不小心碰倒摆件，发现暗格中的黑色笔记本",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "沈晚翻阅日记，发现顾延州记录了她所有的生理期提醒、爱吃的菜以及那次图书馆的初遇，意识到自己并非替身",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "顾延州闯入书房夺走日记，慌乱中解释'这是以前写的'，沈晚质问'那现在呢？现在你也爱她吗？'，顾延州沉默",
+          "assigned_to": "gu_yanzhou"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚的手指触碰到冰冷的保险柜把手，余光瞥见一本泛黑的笔记本夹在《婚姻法》和《公司章程》之间。",
+      "ending_cliffhanger_requirement": "顾延州紧紧攥着日记本，指节发白，低声说'给我三天时间处理干净'。沈晚看着他，眼神复杂：'好，三天后民政局见。'",
+      "emotional_beat": "震惊与困惑"
+    },
+    {
+      "episode_no": 3,
+      "goal": "局势升级：沈晚识破林柔假孕但未声张，暗中配合顾延州设局；顾延州查出真相，决定在家宴上公开处刑林柔。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "陈特助查到林柔就诊记录造假并告知顾延州。沈晚此时提交的是'分居申请'而非离婚协议，顾延州看到文件后心态微变",
+          "assigned_to": "assistant_chen"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "家宴上，林柔故意假装腹痛陷害沈晚推人。顾延州没有扶林柔，而是直接调出监控投影",
+          "assigned_to": "gu_yanzhou"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "监控显示林柔自导自演。顾延州拿出真实医疗报告甩在林柔脸上，将其赶出家门，但沈晚依旧冷淡旁观",
+          "assigned_to": "gu_yanzhou"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：陈特助将一份文件递给顾延州，顾延州扫了一眼，脸色骤变，随即嘴角勾起一抹冰冷的笑意：'备车，去老宅。'",
+      "ending_cliffhanger_requirement": "林柔被保安拖走时尖叫'顾延州你不得好死'，顾延州转身看向沈晚求认可，沈晚却后退一步：'戏演完了，顾总，明天记得带证件。'",
+      "emotional_beat": "爽感与疏离"
+    },
+    {
+      "episode_no": 4,
+      "goal": "最大危机：民政局门口顾延州缺席引发误会，沈晚遭遇电梯故障触发幽闭恐惧症，顾延州疯狂救援并坦白真心。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "民政局门口，顾延州因处理林柔后续纠纷迟到。沈晚失落但释然，准备离开时被困故障电梯",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "沈晚幽闭恐惧症发作，呼吸困难濒临昏迷。顾延州赶到，不顾形象疯狂砸门撬锁",
+          "assigned_to": "gu_yanzhou"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "顾延州救出沈晚，抱着她颤抖道歉，首次坦白'图书馆初遇'及'日记本'的全部真相，沈晚意识模糊中听到心声",
+          "assigned_to": "gu_yanzhou"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚站在民政局台阶上，风吹起她的裙角。手机显示时间9:00，顾延州的消息框依旧空白。",
+      "ending_cliffhanger_requirement": "医院病房内，顾延州守在床边紧握沈晚的手，沈晚醒来抽回手，冷冷道：'顾延州，你的解释太晚了。'",
+      "emotional_beat": "惊恐与宣泄"
+    },
+    {
+      "episode_no": 5,
+      "goal": "结局兑现：沈晚给出'续约'考验，顾延州接受并开启追妻模式，两人关系从'契约'转为'真实恋爱'，主线闭环。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "沈晚出院回家，发现顾延州已搬离主卧住在客房，并手写了一份'追求计划书'放在餐桌上",
+          "assigned_to": "gu_yanzhou"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "沈晚撕毁原本的离婚/分居协议，重新拟定一份'为期一年的恋爱观察期合约'，要求顾延州重新追求",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "顾延州欣然签字，从背后抱住沈晚承诺'一辈子'。镜头拉远，两人影子重合，暗示关系新生",
+          "assigned_to": "gu_yanzhou"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚推开家门，屋内空荡冷清，唯有餐桌上一份手写信和一支钢笔显得格外刺眼。",
+      "ending_cliffhanger_requirement": "顾延州从背后抱住沈晚，下巴抵在她肩窝：'一年太短，我要一辈子。'沈晚没推开，只是轻声道：'看你表现。'",
+      "emotional_beat": "甜蜜与治愈"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_diary",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集沈晚发现日记本但不确定真假 → 第4集顾延州在电梯外/病房内背诵日记细节证明真心，完成情感闭环"
+    },
+    {
+      "thread_id": "t2_fake_pregnancy",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集林柔出示孕检单制造危机 → 第3集顾延州用真实医疗报告当众打脸，解决外部冲突"
+    },
+    {
+      "thread_id": "t3_phobia",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集沈晚在狭窄走廊略显不适（伏笔） → 第4集电梯故障触发幽闭恐惧，成为顾延州突破心防的关键契机"
+    },
+    {
+      "thread_id": "t4_divorce_paper",
+      "setup_episode": 3,
+      "payoff_episode": 5,
+      "description": "第3集沈晚提交的是'分居申请'而非离婚协议（展现留有余地） → 第5集沈晚撕毁旧协议，改为'恋爱观察期合约'，实现关系性质的根本转变"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "男主在不解释的情况下长期冷暴力女主（必须通过内心独白或配角视角揭示男主的纠结）",
+      "女主毫无理由地轻易原谅（必须有实质性的道歉行动和危机共患难作为转折）",
+      "反派降智导致误会无法解开（反派的阴谋必须被逻辑严密的证据链击破）"
+    ]
+  }
+}

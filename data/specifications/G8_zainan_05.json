@@ -1,0 +1,534 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "震后七小时：高地陷阱",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G8_zainan_05",
+  "genre_id": "G8",
+  "logline": "死于海啸吞没避难所的结构工程师重生回强震发生前三小时，利用专业优势抢占唯一的高地烂尾楼，却发现自己必须与前世推他入海的仇人合作才能启动逃生电梯，而真正的毁灭来自海底火山爆发引发的二次巨浪。",
+  "audience_promise": [
+    "先知爽感：主角凭前世死亡经验抢占有限生机，但信息必须有限且可验证",
+    "生存压迫：物资、时间、空间与信任同时收紧，每次选择都有代价",
+    "人性清算：前世背叛者与今生盟友在灾难压力下重新站队",
+    "灾情升级：局部异象逐步升级为系统性灾难，持续改写行动目标"
+  ],
+  "characters": [
+    {
+      "id": "lin_chen",
+      "name": "林辰",
+      "role_type": "protagonist",
+      "persona": "32岁结构工程师，冷静理智到近乎冷血。前世因轻信邻居导致全家遇难，今生只相信数据和自己手中的图纸。",
+      "voice": "短句为主，极少使用形容词，常用工程术语做比喻（如‘承重墙’、‘应力集中’）。语气平稳但带有不容置疑的命令感。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "他知道烂尾楼的备用发电机燃料箱是空的，必须在第一小时内从隔壁加油站偷油，否则电梯无法运行。",
+          "known_by": [
+            "lin_chen"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "zhao_kun",
+      "name": "赵坤",
+      "role_type": "antagonist",
+      "persona": "40岁社区业委会主任，擅长道德绑架和煽动群众。前世为了自己上救生艇将林辰推入海中，今生试图掌控避难所的领导权。",
+      "voice": "长篇大论，喜欢用‘大家’、‘集体’、‘公平’等大词包裹私欲。语调激昂，带有表演性质的关切，句尾常带反问句。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "su_qing",
+      "name": "苏青",
+      "role_type": "ally",
+      "persona": "28岁急诊科医生，林辰的前女友。拥有急救技能和冷静的手术台心态，是唯一能看穿林辰冷酷外表下恐惧的人。",
+      "voice": "语速中等，清晰精准。习惯用确认式语句（‘我检查一下’、‘血压正常’）。在危机中声音反而更轻柔，具有安抚力。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "她随身携带的医疗箱里有一支稀缺的强心针，这是林辰父亲（心脏病患者）活过今晚的关键，但她尚未告知林辰她带了药。",
+          "known_by": [
+            "su_qing"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "uncle_gen",
+      "name": "根叔",
+      "role_type": "supporting",
+      "persona": "60岁烂尾楼看守人，腿脚不便但熟悉建筑所有隐蔽通道。看似糊涂，实则掌握着大楼结构的致命弱点。",
+      "voice": "方言口音重，说话慢，喜欢重复关键信息。常用感叹词开头（‘哎哟’、‘啧啧’），句子结构简单但意象具体。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_chen",
+      "b": "zhao_kun",
+      "type": "仇敌/竞争者",
+      "initial_state": "表面客气，实则互相警惕。赵坤试图以‘业主代表’身份介入林辰的计划。"
+    },
+    {
+      "a": "lin_chen",
+      "b": "su_qing",
+      "type": "前任/潜在盟友",
+      "initial_state": "尴尬疏离。苏青不理解林辰为何突然变得极度偏执，但出于职业本能跟随他行动。"
+    },
+    {
+      "a": "lin_chen",
+      "b": "uncle_gen",
+      "type": "交易关系",
+      "initial_state": "林辰用两瓶威士忌换取了根叔对大楼通道的沉默和协助。"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立倒计时压力，完成从平地到高地的物理转移，并初步建立避难所秩序。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "开场：林辰在办公室惊醒，看到手机地震预警弹窗（倒计时3小时），立刻冲出公司。闪回前世被海水淹没的窒息感。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "林辰赶回家，强行带走患有心脏病的父亲和宠物，无视邻居赵坤的质疑和嘲笑，驾车直奔海边烂尾楼。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "抵达烂尾楼，林辰用备用钥匙开启货运电梯，说服根叔放行。此时第一次轻微余震发生，路人开始恐慌。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n1_4",
+          "description": "赵坤带领一群居民追至楼下，要求进入‘安全区’。林辰关闭电梯门，透过玻璃与赵坤对视，赵坤眼神怨毒。"
+        }
+      ],
+      "opening_hook_requirement": "前5行必须包含：1.林辰前世溺水死亡的痛苦特写；2.今生手机屏幕上的红色地震预警倒计时‘02:59:59’；3.窗外平静的海面与室内急促的呼吸声形成对比。",
+      "ending_cliffhanger_requirement": "电梯上升至10层时突然卡住，灯光熄灭，林辰听到钢缆发出的断裂声，同时手机收到最新推送：‘震级上调至8.5级，预计海啸高度15米’。",
+      "emotional_beat": "紧迫/决绝"
+    },
+    {
+      "episode_no": 2,
+      "goal": "解决电梯故障危机，引入医疗盟友，建立内部资源分配规则。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "林辰利用工程知识手动盘车，将电梯迫降至8层平台。父亲心脏病发作，情况危急。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "苏青恰好来烂尾楼进行公益义诊（前世伏笔），被困在8层。她为林父急救，稳定病情，两人重逢。",
+          "assigned_to": "su_qing"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "赵坤等人通过消防楼梯爬至8层，强行闯入。双方对峙，林辰提出‘按劳分配’原则，遭到赵坤‘人人平等’的道德抨击。",
+          "assigned_to": "zhao_kun"
+        },
+        {
+          "node_id": "n2_4",
+          "description": "林辰展示提前囤积的水和压缩饼干，但故意隐瞒了发电机缺油的事实，以此作为控制众人的筹码。"
+        }
+      ],
+      "opening_hook_requirement": "开场即展现电梯悬停的惊险视角，林辰满头大汗地手动摇柄，背景音是父亲痛苦的呻吟和苏青冷静的指令声。",
+      "ending_cliffhanger_requirement": "赵坤趁乱偷走了林辰的工具包，并威胁要破坏电梯控制面板，除非林辰交出所有物资钥匙。此时，远处传来沉闷的爆炸声。",
+      "emotional_beat": "紧张/博弈"
+    },
+    {
+      "episode_no": 3,
+      "goal": "外部灾情升级，内部矛盾激化，林辰被迫执行危险的偷油计划。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "爆炸声来自沿海化工厂，有毒烟雾随风飘向高地。众人恐慌，要求启动电梯前往顶层封闭空间。",
+          "assigned_to": "zhao_kun"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "林辰发现电梯无法启动（缺油），谎言濒临揭穿。他决定独自下山去隔壁加油站偷油，苏青要求同行。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "下山途中遭遇余震引发的落石，林辰为救苏青受伤。苏青发现林辰手臂上的旧伤疤（前世为救她留下的），心生疑虑。",
+          "assigned_to": "su_qing"
+        },
+        {
+          "node_id": "n3_4",
+          "description": "拿到油桶返回时，发现赵坤已带人控制了8层平台，并将根叔捆绑作为人质，逼迫林辰交出控制权。"
+        }
+      ],
+      "opening_hook_requirement": "镜头从高空俯瞰，有毒黄烟像怪兽舌头一样舔舐城市，林辰站在8层边缘，脚下是混乱的人群和逼近的烟雾。",
+      "ending_cliffhanger_requirement": "林辰举起油桶作为谈判筹码，赵坤冷笑说‘你以为我们只想要油？’，随后身后走出几个手持棍棒的暴徒，其中一人竟是林辰前世以为已死的弟弟。",
+      "emotional_beat": "绝望/反转"
+    },
+    {
+      "episode_no": 4,
+      "goal": "揭露最大阴谋，完成人性清算，应对终极灾难前的最后准备。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "弟弟揭露真相：赵坤早已知道这里不安全，他控制人群是为了抢夺林辰预先藏在顶层的私人救生艇（前世林辰未告诉任何人的底牌）。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "混战中，苏青拿出强心针救了险些窒息的根叔，根叔感激之下透露大楼顶层有一个废弃的直升机停机坪，结构比救生艇更稳。",
+          "assigned_to": "su_qing"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林辰利用对建筑结构的了解，引爆预先布置在楼梯间的烟雾弹（化学实验材料），制造混乱，夺回控制权。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n4_4",
+          "description": "赵坤被孤立，林辰没有杀他，而是将他锁在底层仓库，冷冷地说‘留着你当最后的压舱石’。"
+        }
+      ],
+      "opening_hook_requirement": "特写林辰弟弟扭曲的笑脸和林辰震惊的眼神，快速剪辑回忆片段：前世弟弟在海水中挣扎求救，而林辰无能为力。",
+      "ending_cliffhanger_requirement": "就在众人冲向顶层时，大地剧烈震颤，广播响起紧急通知：‘海底火山爆发，预计第二波海啸高度30米，所有沿海设施将在10分钟内被淹没’。30米远超烂尾楼高度。",
+      "emotional_beat": "震撼/抉择"
+    },
+    {
+      "episode_no": 5,
+      "goal": "绝境求生，利用专业知识实现反杀，留下开放式续作钩子。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "30米海啸意味着烂尾楼也会被吞没。林辰想起根叔提过的‘地下蓄水池’结构，那是整栋楼的地基核心，也是唯一可能形成气囊的空间。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林辰决定炸毁部分楼层，利用坍塌物堵塞低层入口，将人群逼入地下蓄水池改造的临时避难所。这需要精确计算爆破点。",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "苏青协助疏散老弱病残，林辰独自留下设置炸药。赵坤挣脱束缚，试图阻止林辰，两人在即将崩塌的楼道中搏斗。",
+          "assigned_to": "zhao_kun"
+        },
+        {
+          "node_id": "n5_4",
+          "description": "林辰险胜，按下起爆器。大楼部分坍塌，海水涌入，但地下空间完好。黑暗中，林辰握住苏青的手，等待救援。",
+          "assigned_to": "lin_chen"
+        }
+      ],
+      "opening_hook_requirement": "巨大的海浪阴影笼罩整个画面，林辰抬头仰望，雨水混合着海水打在他脸上，他对着对讲机平静地说：‘执行B计划，炸楼。’",
+      "ending_cliffhanger_requirement": "黑暗中的蓄水池，只有应急灯微弱的光。林辰打开收音机，里面传出沙沙声后是一个陌生的声音：‘这里是内陆第7号避难所，收到请回答……’林辰看向苏青，眼神复杂。",
+      "emotional_beat": "悲壮/希望"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_generator_oil",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "S1林辰秘密检查空油箱（观众知情，角色不知）；S2林辰隐瞒缺油事实维持权威；S3因缺油导致电梯无法直达顶层，迫使林辰冒险下山偷油，引发与赵坤的直接冲突。"
+    },
+    {
+      "thread_id": "t2_brother_betrayal",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "S2赵坤提到‘有个老朋友想见你’埋下伏笔；S3弟弟现身但未明说身份；S4弟弟揭露自己未被淹死且与赵坤勾结，彻底打破林辰的心理防线，促使他从‘自保’转向‘反击’。"
+    },
+    {
+      "thread_id": "t3_structural_weakness",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "S1根叔抱怨地下室‘总是积水，像个铁罐头’；S5林辰在绝境中回忆起这句话，意识到地下蓄水池的密封性可以作为最后的诺亚方舟，完成从‘向上逃’到‘向下躲’的策略逆转。"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角全知全能，每次判断都正确且无代价",
+      "灾难规则随剧情需要任意改变，前后逻辑矛盾",
+      "反派为抢物资无理由降智，或队伍在致命风险后无代价和解"
+    ]
+  }
+}

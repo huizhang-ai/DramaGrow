@@ -1,0 +1,528 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "凤印染血",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G7_gongdou_02",
+  "genre_id": "G7",
+  "logline": "被废入冷宫的罪妃沈清婉，借替新宠试毒之机重返御前，将当年导致家族满门抄斩的'巫蛊证据'反向植入皇后寝宫。",
+  "audience_promise": [
+    "智斗：不靠武力靠逻辑漏洞与心理博弈，台词句句带刺",
+    "位分升降：从阶下囚到掌事女官再到幕后执棋者的可视化权力位移",
+    "反将一军：看似自投罗网实为请君入瓮，陷害者自食其果"
+  ],
+  "characters": [
+    {
+      "id": "shen_qingwan",
+      "name": "沈清婉",
+      "role_type": "protagonist",
+      "persona": "24岁，前昭仪，现冷宫弃妃。沈家唯一幸存者。外表柔弱顺从，实则心如死灰后重组的冷酷复仇者。擅长药理与微表情观察。",
+      "voice": "语速极慢，常停顿思考；喜用敬语包裹杀机（'娘娘圣明'后接致命一击）；极少使用感叹号，情绪内敛，句尾常带'罢了'或'请娘娘示下'。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈清婉并未真正失去生育能力，当年的'滑胎药'其实是她主动服下的避子汤，以保全性命等待时机",
+          "known_by": [
+            "shen_qingwan"
+          ],
+          "must_stay_hidden_until_episode": 5
+        },
+        {
+          "content": "手中握有先帝遗诏副本的一角，证明皇后之父当年篡改过立储密旨",
+          "known_by": [
+            "shen_qingwan",
+            "gu_yanzhi"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "empress_wang",
+      "name": "王皇后",
+      "role_type": "antagonist",
+      "persona": "30岁，中宫之主，王家嫡女。傲慢、控制欲极强，视皇权为家族私产。认为沈清婉只是蝼蚁，不屑亲自出手，习惯借刀杀人。",
+      "voice": "语域高贵冷漠，常用命令式短句；喜欢用反问句表达轻蔑（'你也配？'）；在愤怒时会刻意压低声音，用词极度文雅但内容残忍。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "liu_meiren",
+      "name": "刘美人",
+      "role_type": "supporting",
+      "persona": "19岁，新晋宠妃，出身商贾之家。天真烂漫但贪慕虚荣，容易被利用。是皇后用来试探沈清婉和皇帝的'棋子'，也是沈清婉破局的关键道具。",
+      "voice": "语速快，语调上扬，充满生活气息和市井智慧；常用比喻（'像刚出炉的糕点'）；紧张时会结巴或重复词汇。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "刘美人的父亲曾私下资助过沈家旁支，刘美人对此知情但一直不敢声张",
+          "known_by": [
+            "liu_meiren",
+            "shen_qingwan"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "gu_yanzhi",
+      "name": "顾延之",
+      "role_type": "ally",
+      "persona": "28岁，太医院院判，沈清婉青梅竹马。表面中立客观，实则暗中保护沈清婉。行事谨慎，只在关键时刻提供关键信息或药物。",
+      "voice": "专业、克制，多用医学术语；说话留三分余地；对沈清婉时语气会微妙地柔和，但仍保持距离感（'沈氏，保重'）。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_qingwan",
+      "b": "empress_wang",
+      "type": "仇敌/主仆",
+      "initial_state": "皇后视沈为已死的威胁，沈视皇后为必除的目标。表面是废妃与主母，实则是猎人与伪装成猎物的狼。"
+    },
+    {
+      "a": "shen_qingwan",
+      "b": "liu_meiren",
+      "type": "利用与被利用/潜在盟友",
+      "initial_state": "沈清婉利用刘美人的受宠接近皇帝，刘美人视沈为可怜的前辈，后被沈的智慧折服。"
+    },
+    {
+      "a": "shen_qingwan",
+      "b": "gu_yanzhi",
+      "type": "旧识/暗中合作者",
+      "initial_state": "表面疏离，实则共享秘密。顾延之是沈清婉在宫中的唯一眼线。"
+    },
+    {
+      "a": "empress_wang",
+      "b": "liu_meiren",
+      "type": "操控者与棋子",
+      "initial_state": "皇后轻视刘美人，将其作为争宠工具和挡箭牌。"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "死局求生：沈清婉借刘美人中毒事件，从冷宫被提审，并在御前成功洗脱'下毒'嫌疑，反指皇后宫中管理不善，获得进入坤宁宫的机会。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "刘美人突发呕吐昏迷，太监在其枕下搜出沈清婉旧日的香囊，皇后下令彻查冷宫。",
+          "assigned_to": "empress_wang"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "沈清婉被押至御前，不辩解香囊来源，而是指出刘美人唇色发青而非发紫，断定非毒而是'相克食物'。",
+          "assigned_to": "shen_qingwan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "太医验证实为蟹与柿子同食所致。沈清婉顺势指出香囊是被他人栽赃，且只有皇后宫人能自由出入刘美人寝殿，以此换取'戴罪立功'进入坤宁宫洒扫的机会。",
+          "assigned_to": "shen_qingwan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：暴雨夜，冷宫破门而入，火把照亮沈清婉苍白的脸，她正对着镜子描眉，仿佛早已等候多时。",
+      "ending_cliffhanger_requirement": "皇帝虽未处罚皇后，但眼神生疑。沈清婉被带回冷宫途中，顾延之塞给她一包药粉，低声道：'这是你要的'引信'。'",
+      "emotional_beat": "绝境中的冷静反转"
+    },
+    {
+      "episode_no": 2,
+      "goal": "隐忍蛰伏：沈清婉在坤宁宫忍受屈辱，通过刘美人获取关键情报，并发现皇后销毁巫蛊证据的线索。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "沈清婉跪在坤宁宫门口刷洗石阶，忍受宫女欺辱，默默记录皇后作息与访客规律。",
+          "assigned_to": "shen_qingwan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "刘美人前来请安，故意打翻茶盏弄湿沈清婉衣袖，实则传递父亲资助沈家的消息，并暗示皇后近日频繁会见国师，神色慌张。",
+          "assigned_to": "liu_meiren"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "沈清婉在清理皇后书房废纸篓时，发现半张烧毁的符纸，与当年沈家'巫蛊案'所用符纸纹路一致，确认皇后心虚。",
+          "assigned_to": "shen_qingwan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈清婉跪在坤宁宫门口刷洗石阶，皇后轿撵经过，泥水溅了她一脸，皇后连眼皮都未抬。",
+      "ending_cliffhanger_requirement": "深夜，沈清婉在房中拼凑符纸残片，窗外忽然闪过一个人影，随即传来顾延之的咳嗽声——他在提醒她有人监视。",
+      "emotional_beat": "隐忍与发现线索的紧张"
+    },
+    {
+      "episode_no": 3,
+      "goal": "诱敌深入：沈清婉伪造带有王氏暗记的'升级版'巫蛊证据，利用刘美人的恐惧，诱导皇后主动将此'烫手山芋'收入密室。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "沈清婉仿制当年沈家'罪证'，但在其中夹入了只有皇后家族才懂的暗记（王氏族徽的变体），使其看起来像是王家内部更隐秘的诅咒仪式。",
+          "assigned_to": "shen_qingwan"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "沈清婉故意在刘美人面前'失手'掉落伪造证据的一角，刘美人惊恐捡起，沈清婉装作慌乱夺回并警告'此物沾不得'。",
+          "assigned_to": "shen_qingwan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "刘美人因恐惧向皇后告密，皇后为绝后患且不想让皇帝知晓王家内部可能有更深的谋逆传闻，决定将此物收入自己密室金柜，打算日后慢慢处理或用来嫁祸他人。",
+          "assigned_to": "empress_wang"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈清婉在灯下用小刀雕刻一枚微小的木印，手指被划破，血滴在木印上，她冷笑：'以血祭旗'。",
+      "ending_cliffhanger_requirement": "皇后将伪造证据锁入密室金柜。镜头切换，沈清婉站在远处高台，看着坤宁宫灯火熄灭，对顾延之说：'鱼已入瓮，只待开宴。'",
+      "emotional_beat": "布局完成的掌控感"
+    },
+    {
+      "episode_no": 4,
+      "goal": "危机爆发：寿宴前夕，皇后察觉异样试图转移证据，沈清婉被迫提前行动，在御前初步揭露皇后私藏违禁物，但未完全扳倒。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "寿宴前一日，皇后突然心血来潮要检查密室，沈清婉得知后，通过顾延之提前复制了金柜钥匙。",
+          "assigned_to": "shen_qingwan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "寿宴上，沈清婉献舞，舞毕呈上一份'贺礼'——竟是皇后密室金柜的钥匙。皇帝惊疑，命人当场开箱。",
+          "assigned_to": "shen_qingwan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "箱中取出带有王氏族徽暗记的巫蛊人偶。皇后辩称是有人栽赃，并反咬沈清婉曾在冷宫研习邪术。皇帝震怒但未定罪，下令彻查，沈清婉被暂时禁足，局势僵持。",
+          "assigned_to": "empress_wang"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：寿宴笙歌鼎沸，沈清婉一身素衣混在舞姬中，眼神却死死盯着高位上的皇后，手中紧攥着那把铜钥匙。",
+      "ending_cliffhanger_requirement": "沈清婉被侍卫押往偏殿禁足，路过皇后身边时，皇后低声狞笑：'没有实证，你依然是奴。'沈清婉袖中手指微动，捏碎了藏在指甲里的显影药囊。",
+      "emotional_beat": "功败垂成的压抑与最后一搏的准备"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极反杀：沈清婉利用显影药显现遗诏残角真相，彻底坐实皇后家族谋逆，完成复仇并拒绝复位，全身而退。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "禁足期间，沈清婉将之前获得的遗诏残角涂上显影药（即E1顾延之所给药粉），字迹显现，证明皇后之父曾篡改先帝立储密旨。",
+          "assigned_to": "shen_qingwan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "顾延之冒死将遗诏残角送入御前。皇帝看到真容，结合之前的巫蛊人偶，确信王家谋逆。皇后被废，打入冷宫。",
+          "assigned_to": "gu_yanzhi"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "皇帝欲恢复沈清婉昭仪之位，沈清婉当众揭穿自己当年'滑胎'真相（保留生育能力但不愿为仇人生子），拒绝复位，只求沈家平反。她转身离去，留下皇帝震惊与悔恨的背影。",
+          "assigned_to": "shen_qingwan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：昏暗的禁足偏殿，沈清婉将一滴药液滴在泛黄的纸角，原本空白的纸张上缓缓浮现出朱红色的'篡'字。",
+      "ending_cliffhanger_requirement": "沈清婉走出宫门，阳光刺眼。她回头看了一眼高耸的宫墙，嘴角微扬，轻声说：'这笼子里的鸟，终于飞了一只。'全剧终。",
+      "emotional_beat": "大仇得报的苍凉与自由的释然"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_xiangnang",
+      "setup_episode": 1,
+      "payoff_episode": 2,
+      "description": "第1集作为'罪证'出现的香囊 → 第2集揭示香囊是沈清婉故意留下的破绽，旨在获得进入坤宁宫的机会"
+    },
+    {
+      "thread_id": "t2_fuzhi",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集发现的烧毁符纸残片 → 第3集沈清婉据此伪造带有王氏族徽暗记的新证据 → 第4集成为指控皇后私藏巫蛊的初步铁证"
+    },
+    {
+      "thread_id": "t3_yizhao",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集结尾顾延之给的'引信'药粉（实为显影水） → 第4集禁足期间沈清婉使用它处理遗诏残角 → 第5集遗诏残角显现真容，成为压垮皇后的最后一根稻草"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "现代词汇/制度错乱（如出现'监控''警察''DNA'等概念，必须转化为古代对应手段如'眼线''大理寺''滴血验亲'）",
+      "反派计谋依赖主角必然犯蠢（皇后的每一步反应必须符合其高傲多疑的性格逻辑，不能强行降智）",
+      "位分/礼制前后不一致（冷宫妃嫔见皇后需行大礼，不可随意顶撞，冲突必须通过隐晦方式或第三方触发）"
+    ]
+  }
+}

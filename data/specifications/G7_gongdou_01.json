@@ -1,0 +1,521 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "凤囚寒鸦",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G7_gongdou_01",
+  "genre_id": "G7",
+  "logline": "被废黜的沈贵妃在冷宫服毒自尽未遂，重生回三年前选秀夜，她必须在成为贵妃前，利用前世记忆将陷害她的皇后与权臣连根拔起。",
+  "audience_promise": [
+    "智斗：利用预知信息差进行精准反杀，而非单纯武力压制",
+    "位分升降：从待选宫女到掌印女官再到贵妃的快速跃迁可视化",
+    "反将一军：设局者最终吞下自己准备的毒药/罪证"
+  ],
+  "characters": [
+    {
+      "id": "shen_wan",
+      "name": "沈晚",
+      "role_type": "protagonist",
+      "persona": "前世是被诬陷通奸赐死的沈贵妃，今生是初入宫的低位秀女。表面温婉顺从，实则心狠手辣，擅长借刀杀人。",
+      "voice": "语速中等偏慢，用词极度恭敬但暗藏机锋（'嫔妾愚钝，只知...'）；内心独白时语气冷冽、短促，带有现代逻辑的审视感。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈晚拥有前世三年的完整记忆，知道所有关键事件的时间点和参与者",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "前世害死她的并非皇后一人，而是皇帝默许的清洗",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 5
+        }
+      ]
+    },
+    {
+      "id": "empress_liu",
+      "name": "刘皇后",
+      "role_type": "antagonist",
+      "persona": "出身世家，端庄威严，视后宫为家族政治延伸。对任何可能威胁后位的妃嫓毫不留情，擅长利用礼法杀人。",
+      "voice": "语调平稳高昂，习惯使用反问句和命令式短句（'岂有此理''拖下去'）；从不解释动机，直接下达判决。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "jiang_qing",
+      "name": "江青",
+      "role_type": "ally",
+      "persona": "尚衣局低级绣娘，沈晚前世的唯一忠仆，因替沈晚顶罪被杖毙。今生被沈晚提前救下并安插在身边。性格怯懦但忠诚。",
+      "voice": "声音细弱，常带哭腔或犹豫（'娘娘...这...''奴婢不敢'）；句式破碎，多用语气词，体现底层小人物的惊恐。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "江青手中握有皇后私通外臣的书信残页（前世遗物，今生尚未完全理解其价值）",
+          "known_by": [
+            "jiang_qing",
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "li_changshi",
+      "name": "李长史",
+      "role_type": "supporting",
+      "persona": "内务府总管，典型的墙头草。谁得势就依附谁，消息灵通但毫无底线。沈晚利用他传递假消息。",
+      "voice": "圆滑世故，喜欢拉长尾音（'哎哟~''这事儿嘛...'）；说话留半句，看人下菜碟，对上位者谄媚，对下位者轻蔑。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_wan",
+      "b": "empress_liu",
+      "type": "仇敌/上下级",
+      "initial_state": "表面是低位秀女与尊贵皇后，实则是猎人与伪装成猎物的复仇者"
+    },
+    {
+      "a": "shen_wan",
+      "b": "jiang_qing",
+      "type": "主仆/盟友",
+      "initial_state": "沈晚单方面救赎并掌控江青，江青对沈晚既感激又畏惧"
+    },
+    {
+      "a": "shen_wan",
+      "b": "li_changshi",
+      "type": "利用与被利用",
+      "initial_state": "沈晚用金钱和情报换取李长史的配合，李长史认为沈晚是可以随意拿捏的小角色"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "破局：在选秀初选中避开前世被诬陷'衣饰逾制'的陷阱，并反向引起皇帝注意。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "选秀现场，沈晚发现贴身衣物被替换为违制的凤凰纹样（前世陷阱重现）",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "沈晚没有惊慌辩解，而是当场撕毁外衣，露出里面素净的中衣，称'心有敬畏，不敢僭越'",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "皇帝赞赏其'知进退'，刘皇后虽不悦但无法治罪，沈晚入选低位才人"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈晚在更衣室镜中发现衣领内侧绣着只有皇后能用的九凤纹，门外太监催促声已至，倒计时开始。",
+      "ending_cliffhanger_requirement": "沈晚跪谢皇恩时，抬头瞥见刘皇后捏碎了指甲套，眼神阴鸷地盯着她的背影。",
+      "emotional_beat": "惊险后的初步胜利"
+    },
+    {
+      "episode_no": 2,
+      "goal": "布局：救出前世忠仆江青，建立内线，并通过李长史散布谣言离间皇后与其娘家。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "沈晚以'修补旧衣'为由接近尚衣局，找到即将被灭口的江青并将其赎出",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "沈晚重金收买李长史，让他故意'泄露'皇后娘家贪污军饷的假账本去向，埋下伏笔",
+          "assigned_to": "li_changshi"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "江青在整理皇后废弃衣物时，无意发现夹层中的密信残页，沈晚暗示其妥善保管，此时两人尚不知其具体用途"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：尚衣局地牢，鞭打声停歇，江青奄奄一息，沈晚提着食盒出现在铁栏外，轻声说'想活命就跟我走'。",
+      "ending_cliffhanger_requirement": "李长史拿着假账本副本走向御史台方向，而阴影中，皇后的眼线正冷冷注视着他，手中匕首寒光一闪。",
+      "emotional_beat": "暗中织网的紧张感"
+    },
+    {
+      "episode_no": 3,
+      "goal": "交锋：皇后设局诬陷沈晚巫蛊，沈晚利用江青手中的密信残片和李长史的倒戈，将祸水引向皇后亲弟。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "沈晚宫中搜出扎针木偶（巫蛊证据），皇帝震怒，下令彻查",
+          "assigned_to": "empress_liu"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "沈晚不辩清白，反而指出木偶所用丝线是内务府特供，只有皇后宫中有库存，并要求查验来源",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "李长史突然出面作证，称近日皇后弟弟频繁出入内务府领取特殊丝线；江青呈上密信残页，虽不完整但足以证明皇后弟弟与外臣有私下资金往来嫌疑，转移了皇帝对巫蛊的注意力"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：御林军踢开殿门，从沈晚床底搜出布满银针的人偶，皇帝脸色铁青，剑已出鞘三寸。",
+      "ending_cliffhanger_requirement": "皇帝看向皇后的眼神充满怀疑，下令彻查皇后娘家，皇后瘫坐在地，而沈晚低头垂眸，嘴角微不可察地勾起。",
+      "emotional_beat": "绝地反击的高潮"
+    },
+    {
+      "episode_no": 4,
+      "goal": "反转：皇后势力暂时受挫但未倒，沈晚晋封贵妃。皇帝私下摊牌，揭示沈晚只是他清理门户的刀，沈晚意识到真正的危机来自皇权本身。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "皇后弟弟因贪腐和被疑结党被革职查办，皇后被夺权禁足，但未被废后",
+          "assigned_to": "empress_liu"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "沈晚晋封贵妃，掌管六宫事宜，李长史彻底倒戈成为其心腹",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "皇帝私下召见沈晚，冷漠透露他早已知晓皇后一家跋扈，留着她是为了平衡前朝，沈晚的每一步都在他算计中，警告她不要越界"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：金銮殿上，圣旨宣读声回荡，'沈氏婉柔，德容兼备，晋封贵妃'，群臣侧目，皇后在旁面色惨白。",
+      "ending_cliffhanger_requirement": "沈晚独自站在高台上，看着冷宫方向，皇帝在她身后低声说'这把刀，朕希望永远锋利，但也别忘了，刀柄在朕手里'，沈晚背脊发凉。",
+      "emotional_beat": "胜利的虚妄与新的恐惧"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终局：利用皇帝对皇后余党的清洗令，沈晚设局让皇后在绝望中自曝其父谋逆铁证，彻底扳倒刘家，同时沈晚在皇帝面前展现'无害'以保全自身。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "沈晚故意将一份伪造的'皇后父亲联络边军'信件碎片透露给被禁足的皇后，诱导其狗急跳墙联系旧部求救",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "皇后中计发出求救信，被李长史截获并呈交皇帝，坐实谋逆大罪，刘家满门抄斩，皇后被赐白绫",
+          "assigned_to": "li_changshi"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "皇帝欲顺势削弱沈家或其他外戚，沈晚主动交出部分权力并表现出对皇帝的绝对依赖与恐惧，成功让皇帝放下戒心，保留性命与地位",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n5_4",
+          "description": "沈晚登上后位候选之巅，但深知自己仍困于皇权牢笼，她看着镜中华服，眼神从仇恨转为深沉的生存意志"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：冷宫破窗，风雨交加，沈晚派心腹太监将一张纸条塞进皇后手中，纸条上只写了一个'逃'字。",
+      "ending_cliffhanger_requirement": "皇后悬梁自尽的消息传来，皇帝大笑离去。沈晚抚摸着凤印，对着镜中的自己低语：'游戏才刚刚开始。'",
+      "emotional_beat": "惨胜后的寒意与野心"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_secret_letter",
+      "setup_episode": 2,
+      "payoff_episode": 3,
+      "description": "第2集江青发现的密信残页 → 第3集成为转移皇帝注意力、指控皇后弟弟的关键物证"
+    },
+    {
+      "thread_id": "t2_li_changshi",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第2集沈晚收买李长史 → 第3集作证 → 第5集截获皇后求救信，完成从棋子到心腹的转变，确保持续掌控后勤与情报"
+    },
+    {
+      "thread_id": "t3_emperor_intent",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集皇帝对沈晚'知进退'的异常关注 → 第4集揭示皇帝利用沈晚制衡皇后 → 第5集沈晚通过示弱化解皇帝猜忌，确立长期共存关系"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角依靠现代科技或超自然力量解决问题（必须基于宫廷规则和人性弱点）",
+      "反派在没有足够动机的情况下突然降智或自首",
+      "位分称呼错误（如未晋封前自称臣妾，或对皇后不敬而未受罚）"
+    ]
+  }
+}

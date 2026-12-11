@@ -1,0 +1,536 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "完美替身",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G5_xuanyi_01",
+  "genre_id": "G5",
+  "logline": "整容医生林浅为亡姐复仇，潜伏进姐夫顾言的豪宅扮演“失忆回归”的姐姐，却发现顾言早已识破并享受这场猫鼠游戏，而真正的姐姐可能从未死去。",
+  "audience_promise": [
+    "身份错位：冒名顶替者与知情猎手之间的极限拉扯",
+    "真相递进：每集推翻一个关于“姐姐死因”的定论",
+    "细思恐极：日常温情细节回看全是控制与监视的伏笔"
+  ],
+  "characters": [
+    {
+      "id": "lin_qian",
+      "name": "林浅",
+      "role_type": "protagonist",
+      "persona": "26岁，天才整容医生，林婉的双胞胎妹妹。冷静、精密、强迫症。为了查清姐姐坠楼真相，通过手术微调面部特征模仿姐姐，潜入顾家。内心极度压抑恐惧，表面维持优雅。",
+      "voice": "语速中等偏慢，用词精准医疗化（如'创面''愈合期'）；紧张时会下意识重复动词（'确认一下，再确认一下'）；对顾言说话时刻意模仿姐姐的娇憨，但偶尔露出冷硬的底色。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林浅并未完全失忆，且通过微整形改变了骨相以匹配姐姐生前的照片",
+          "known_by": [
+            "lin_qian"
+          ],
+          "must_stay_hidden_until_episode": 3
+        },
+        {
+          "content": "姐姐林婉生前曾给林浅发过一条未读语音：'别回家，他在演戏'",
+          "known_by": [
+            "lin_qian"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "gu_yan",
+      "name": "顾言",
+      "role_type": "antagonist",
+      "persona": "32岁，知名建筑师，林婉的丈夫。温和儒雅，控制欲极强，有洁癖。看似深情悼念亡妻，实则享受掌控一切的感觉。他是这场游戏的庄家，早就知道回来的是妹妹。",
+      "voice": "语调永远平稳低沉，喜欢用反问句施加压力（'你觉得呢？'）；极少使用感叹号；在威胁人时反而会用亲昵的称呼（'浅浅'或'婉婉'混用，故意混淆）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "顾言掌握着林婉坠楼当晚的完整监控录像，并以此要挟真凶",
+          "known_by": [
+            "gu_yan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "顾言知道林浅是冒牌货，并在卧室安装了双向镜和录音设备",
+          "known_by": [
+            "gu_yan"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "ally",
+      "persona": "28岁，私家侦探，林浅的前男友。颓废、敏锐、行动派。受林浅委托调查林家旧案，负责外部接应。对林浅有愧疚感，因此过度保护导致有时鲁莽。",
+      "voice": "短句为主，带有烟嗓的沙哑感；常用俚语和黑话（'踩点''放风'）；情绪激动时会爆粗口；打电话时语速极快。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "陈默曾收受顾言竞争对手的钱财调查顾言，被顾言抓住把柄",
+          "known_by": [
+            "chen_mo",
+            "gu_yan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "supporting",
+      "persona": "已故/失踪的关键人物。林浅的姐姐，生前是芭蕾舞者，性格柔弱依赖他人。她的日记、视频和回忆构成了剧情的大部分迷雾。",
+      "voice": "仅出现在录音/视频中。声音轻柔带哭腔，习惯性道歉（'对不起，我又...'）；语尾常有气声。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_qian",
+      "b": "gu_yan",
+      "type": "伪夫妻/猎手与猎物",
+      "initial_state": "林浅试图欺骗顾言获取信任，顾言假装被欺骗实则观察操控"
+    },
+    {
+      "a": "lin_qian",
+      "b": "chen_mo",
+      "type": "前任/共犯",
+      "initial_state": "互相信任但有隔阂，陈默不知林浅已深入虎穴的危险程度"
+    },
+    {
+      "a": "gu_yan",
+      "b": "lin_wan",
+      "type": "夫妻",
+      "initial_state": "外人眼中的模范夫妻，实则是精神控制与依赖的关系"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "建立情境：林浅以“失忆归来”的身份进入顾家，展示顾言的完美伪装与细微的违和感，确立猫鼠游戏的基调。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "暴雨夜，林浅按响门铃，顾言开门后眼神在她脸上停留超过3秒，随后温柔拥抱并说：'你终于肯回来了，婉婉。'",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "晚餐时，顾言端出林婉最讨厌的香菜沙拉，林浅本能皱眉后强行吃下，顾言嘴角微不可察地抽动。",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "深夜林浅在书房寻找线索，发现电脑密码是姐姐生日，但文件夹名为'作品2.0'，内含大量林浅的生活照。",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：暴雨夜，林浅按响门铃，门开瞬间，顾言手中的红酒杯晃动，他盯着她的脸说：'你终于肯回来了，婉婉。'",
+      "ending_cliffhanger_requirement": "林浅在浴室镜子后发现一个针孔摄像头红灯闪烁，门外传来顾言的脚步声和钥匙转动声，她被迫迅速关掉灯装作熟睡。",
+      "emotional_beat": "惊悚与伪装的张力"
+    },
+    {
+      "episode_no": 2,
+      "goal": "矛盾升级：陈默介入提供外部情报，林浅发现顾言可能在“培养”一个新的林婉，同时顾言开始主动施压测试。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "陈默在花园外围与林浅接头，告知姐姐坠楼前曾接触过一家非法整形医院，且该医院老板上周刚坠楼身亡。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "顾言突然提前回家，撞见林浅在后院，借口找猫搪塞，顾言微笑递给她一只死猫标本，暗示他知道她在撒谎。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林浅在顾言的绘图板上看到一张设计图：一个囚禁式的地下室改造方案，标注为'工作室'，且通风系统指向无菌环境。",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林浅醒来，发现床头放着一束白色菊花和一张卡片：'纪念我们的重逢，以及即将到来的告别。'",
+      "ending_cliffhanger_requirement": "陈默发来短信：'查到了，那家医院的主刀医生上周死了，死因是坠楼。'同时顾言站在卧室门口，手里拿着林浅刚才藏起的手机，冷冷看着屏幕。",
+      "emotional_beat": "危机逼近与孤立无援"
+    },
+    {
+      "episode_no": 3,
+      "goal": "虚假胜利与陷阱：林浅以为抓到了顾言的把柄并实施反击，实则落入圈套；陈默的背叛浮出水面，林浅彻底失去外援。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "林浅假装妥协，邀请顾言庆祝“恢复记忆”，在酒中下药，并准备趁其昏迷拷问真相。",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "顾言喝下酒后并未倒下，反而拿出了解药，精准指出林浅左耳垂比婉婉小0.3毫米，揭穿其身份并嘲笑她的拙劣演技。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "陈默闯入救场，却用枪指向林浅，承认自己被顾言收买，因为顾言掌握了他过去受贿调查顾言的罪证，林浅陷入绝境。",
+          "assigned_to": "chen_mo"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林浅对着镜子练习姐姐的微笑，嘴角抽搐，她拿起手术刀划破手指，用疼痛保持清醒，眼神从恐惧转为决绝。",
+      "ending_cliffhanger_requirement": "顾言鼓掌走向被控制的林浅：'表演结束。现在，让我们开始真正的'治疗'。'镜头切到地下室门缓缓打开，里面传出仪器运作的嗡嗡声。",
+      "emotional_beat": "绝望与背叛"
+    },
+    {
+      "episode_no": 4,
+      "goal": "真相揭露：林浅被带入地下室，发现姐姐未死且处于被保护状态；顾言揭示“恶人”面具下的真实动机与外部威胁。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "地下室灯光亮起，出现的不是刑具而是重症监护设备，躺在里面的是毁容但活着的林婉，她艰难睁眼示意林浅噤声。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "顾言揭示真相：林婉目睹了某权贵的犯罪现场，顾言制造假死将她藏匿于此，并故意引诱杀手注意自己以转移视线。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林浅播放姐姐生前的未读语音'别回家，他在演戏'，顾言解释这是为了骗过监听姐姐手机的杀手组织，此时警报响起，杀手突破外围防线。",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：地下室灯光亮起，林浅看清床上的人，那人艰难地睁开眼，口型喊出：'浅浅，跑。'顾言却反锁了房门。",
+      "ending_cliffhanger_requirement": "别墅大门被撞开，黑衣杀手涌入。顾言将一把手术刀递给林浅：'你是医生，你知道怎么让人'安静'下来。'林浅握紧刀，眼神变得冰冷。",
+      "emotional_beat": "震撼释然与生死抉择"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极反击与结局：林浅利用医学知识反杀杀手，姐妹合力上传证据；顾言被捕前完成最后布局，留下开放式守护结局。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "林浅利用解剖知识精准刺入杀手要害致其瘫痪，陈默良心发现倒戈协助控制局面，林婉在病床上操作电脑将证据云端备份。",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "警察包围别墅，顾言为了不暴露林婉还活着的事实（避免杀手后续追杀），选择独自承担所有罪名并被捕，临走前对林浅眨眼。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "三个月后，林浅在新城市开业，收到一封没有署名的明信片，背面画着那只死猫标本，暗示顾言在狱中或暗中仍与她们保持联系。",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：手术刀划过空气的声音，林浅满头大汗地站在倒地的杀手身旁，陈默颤抖着拨打急救电话，林婉在背景中按下'发送'键。",
+      "ending_cliffhanger_requirement": "林浅抚摸明信片上的死猫图案，镜头拉远，窗外一辆黑色轿车缓缓驶离，车窗摇下，露出一只熟悉的手在挥手告别。",
+      "emotional_beat": "惨胜后的余韵与悬疑留白"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_scars",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集顾言指出林浅耳垂差异 → 第4集揭示顾言一直在通过微小特征确认林浅是否暴露，实则在测试杀手是否盯上她，而非单纯的控制欲"
+    },
+    {
+      "thread_id": "t2_design",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集的'囚禁式地下室'设计图 → 第4集揭示那是为了维持林婉生命的无菌监护室，并非刑房，反转顾言的动机"
+    },
+    {
+      "thread_id": "t3_cat",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第2集顾言送的死猫标本（死亡与终结的象征） → 第5集结尾明信片上的死猫（重生与守护的信号），象征顾言牺牲自我换取姐妹安全"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "顾言在第3集前流露出任何对林浅真实身份的知晓（必须通过微表情让观众怀疑，而非台词）",
+      "林浅作为医生不能犯低级医学错误（如用药剂量、解剖常识）",
+      "结局不能是简单的善恶有报，必须保留顾言行为动机的道德灰色地带"
+    ]
+  }
+}

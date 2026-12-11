@@ -1,0 +1,507 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "溃坝倒计时：洪峰之下",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G8_zainan_02",
+  "genre_id": "G8",
+  "logline": "死于水库溃坝的水利工程师重生回暴雨前12小时，试图带家人抢占唯一的高层避难所，却发现前世救他的盟友竟是导致大坝失修的幕后黑手，而唯一的逃生船票掌握在曾被他送进监狱的仇人手中。",
+  "audience_promise": [
+    "先知爽感：利用专业水文知识预判水势，精准卡位生存资源",
+    "生存压迫：水位上涨压缩活动空间，每次决策都伴随亲友伤亡风险",
+    "人性清算：在洪水淹没道德底线前，重新审判前世的背叛与牺牲"
+  ],
+  "characters": [
+    {
+      "id": "lin_yuan",
+      "name": "林远",
+      "role_type": "protagonist",
+      "persona": "32岁前水利局高级工程师，冷静理智但背负沉重愧疚。前世因盲目信任上级导致全家溺亡，今生变得多疑且极度务实，信奉数据而非人情。",
+      "voice": "短句为主，高频使用专业术语（'流速'、'压强'、'阈值'），语气冷硬，极少使用感叹词，常用反问句确认信息。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "他知道上游水库的大坝混凝土标号被偷换，这是必塌的死局，而非意外。",
+          "known_by": [
+            "lin_yuan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "zhao_kun",
+      "name": "赵坤",
+      "role_type": "antagonist",
+      "persona": "45岁水利局副局长，林远的前上司。表面儒雅负责，实则贪污工程款并试图掩盖。前世伪善地救援林远一家以博取名声，实则延误了最佳逃生时机。",
+      "voice": "官腔重，喜欢用长句和被动语态推卸责任，口头禅是'大局为重'、'正在协调'，语速平缓但带有压迫感。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "手里握有唯一能启动备用泄洪道的密钥，但他打算等水位更高时以此要挟更多政治资本。",
+          "known_by": [
+            "zhao_kun"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "ally",
+      "persona": "28岁地下排水系统维修工，曾因违规操作被林远举报入狱。性格孤僻暴戾，但对机械和水路有着天才般的直觉。是唯一知道城市地下暗河出口的人。",
+      "voice": "粗俗直接，夹杂大量脏话和工程黑话，句子破碎，声音沙哑。对林远充满敌意，常用嘲讽语气。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    },
+    {
+      "id": "su_qing",
+      "name": "苏晴",
+      "role_type": "supporting",
+      "persona": "30岁林远的妻子，妇产科医生。温柔坚韧，是林远人性的锚点。前世为了救邻居小孩而死，今生在林远的强硬保护下逐渐觉醒求生本能。",
+      "voice": "温和坚定，语速中等，常用关怀性问句，但在紧急时刻能发出简短有力的指令。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_yuan",
+      "b": "zhao_kun",
+      "type": "上下级/仇敌",
+      "initial_state": "表面尊卑有序，实则林远已看透赵坤的虚伪，赵坤视林远为需要安抚的刺头。"
+    },
+    {
+      "a": "lin_yuan",
+      "b": "chen_mo",
+      "type": "恩仇/合作",
+      "initial_state": "极度敌对。林远需要陈默的技能，陈默想报复林远，双方处于脆弱的利益交换初期。"
+    },
+    {
+      "a": "lin_yuan",
+      "b": "su_qing",
+      "type": "夫妻",
+      "initial_state": "深情但存在沟通隔阂。林远因重生秘密而显得疏离和控制欲过强，苏晴感到困惑但不安。"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "林远确认灾难倒计时，强行带妻女离开舒适区，并在赵坤面前埋下伏笔。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "开场：林远从溺亡噩梦中惊醒，手机显示暴雨预警升级，窗外雨声如鼓点。他立刻检查家中应急包，发现缺少关键净水片。",
+          "assigned_to": "lin_yuan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "林远冲入水利局会议室，当众指出大坝监测数据异常，被赵坤以'造谣生事'为由驱逐，并没收其门禁卡。",
+          "assigned_to": "lin_yuan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林远回家强制打包，苏晴质疑其疯狂行为。林远无法解释重生，只能展示伪造的'内部撤离通知'短信。",
+          "assigned_to": "lin_yuan"
+        }
+      ],
+      "opening_hook_requirement": "前5行内：特写林远肺部呛水的痛苦表情切到现实中大口喘气，手机屏幕弹出红色'特大暴雨红色预警'，时间显示距离前世死亡还有11小时58分。",
+      "ending_cliffhanger_requirement": "最后3行：林远驾车驶向高地避难所，广播突然中断，传来赵坤的声音：'鉴于局势紧张，所有私家车禁止进入避难所核心区，请返回低洼地带待命。'林远猛打方向盘，眼神狠厉。",
+      "emotional_beat": "焦虑转为决绝"
+    },
+    {
+      "episode_no": 2,
+      "goal": "获取交通工具与关键盟友，突破第一道封锁线。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "避难所入口被军队封锁，林远意识到常规路线已死。他想起前世陈默提到的地下排污口。",
+          "assigned_to": "lin_yuan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "林远找到刚出狱在修车铺的陈默，提出用赵坤贪污的证据交换陈默的改装越野车和带路服务。陈默冷笑拒绝。",
+          "assigned_to": "lin_yuan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "暴雨加剧，街道开始积水。赵坤的秘书开车路过，不慎陷入坑洼。林远趁机抢夺车辆钥匙，并威胁陈默若不合作就一起死在这里。",
+          "assigned_to": "chen_mo"
+        }
+      ],
+      "opening_hook_requirement": "前5行内：车窗外的雨水已经没过轮胎一半，收音机里全是杂音。林远看着导航上变红的路线，冷冷地对苏晴说：'坐稳，我们要走鬼路。'",
+      "ending_cliffhanger_requirement": "最后3行：车子冲进地下涵洞，黑暗中出现一双眼睛。陈默举起扳手：'林工，这里可不是你写报告的地方。'车头灯照亮了涵洞深处湍急的黑水。",
+      "emotional_beat": "紧张对峙"
+    },
+    {
+      "episode_no": 3,
+      "goal": "穿越地下暗河，揭露大坝真相，团队初步建立信任。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "在狭窄的地下管道中，水位迅速上涨。陈默凭借经验避开漩涡，林远利用流体力学知识计算开启闸门的时机，两人配合惊险过关。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "途中遇到被困的赵坤秘书，秘书求救。林远冷漠拒绝，并说出大坝混凝土标号被换的真相，陈默震惊，开始相信林远。",
+          "assigned_to": "lin_yuan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "冲出地面时，发现原本的避难所已被洪水包围，成为孤岛。赵坤站在避难所顶楼，手持扩音器指挥混乱的人群。",
+          "assigned_to": "zhao_kun"
+        }
+      ],
+      "opening_hook_requirement": "前5行内：浑浊的污水拍打在脸上，陈默怒吼着操纵方向盘避开漂浮的尸体。林远死死盯着压力表：'再慢三秒，我们就是下一具尸体！'",
+      "ending_cliffhanger_requirement": "最后3行：赵坤看到了林远，对着镜头假笑：'林工，你来得正好，这里有重要物资需要专业人士清点。'他身后，几个保镖正将老人推向边缘。",
+      "emotional_beat": "愤怒与震惊"
+    },
+    {
+      "episode_no": 4,
+      "goal": "正面交锋赵坤，争夺泄洪道控制权，灾情全面爆发。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "林远潜入避难所，发现赵坤并未组织救援，而是在转移贵重档案和现金。赵坤承认故意延迟泄洪以等待上级视察结束。",
+          "assigned_to": "zhao_kun"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "大坝出现裂缝，洪峰提前到达。赵坤企图乘坐直升机逃离，林远与陈默合力破坏直升机燃油管，迫使赵坤留下。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "赵坤拿出密钥威胁要同归于尽。苏晴利用医生身份，假装救治赵坤的心脏病，实则注射镇静剂，为林远争取夺钥时间。",
+          "assigned_to": "su_qing"
+        }
+      ],
+      "opening_hook_requirement": "前5行内：闪电划破夜空，照亮赵坤扭曲的脸。他脚下是摇摇欲坠的栏杆，手里攥着那枚银色密钥：'林远，你想当英雄？那就看着这些人淹死吧！'",
+      "ending_cliffhanger_requirement": "最后3行：密钥到手，但远处传来巨响，主坝体崩塌。巨浪如墙般压来。林远大喊：'来不及去高层了！所有人，跳进泳池！'",
+      "emotional_beat": "高潮对决"
+    },
+    {
+      "episode_no": 5,
+      "goal": "绝境求生，利用专业知识制造最后生机，完成人性救赎。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "众人跳入室内恒温泳池，利用泳池的浮力和结构强度抵御冲击波。赵坤在水中挣扎，林远选择先救苏晴和陈默，放弃了对赵坤的即时救援。",
+          "assigned_to": "lin_yuan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "水位稳定后，林远利用陈默找到的通风管道，带领幸存者爬向更高的塔吊平台。赵坤虽幸存但腿骨折，被留在底层等待救援（或死亡暗示）。",
+          "assigned_to": "lin_yuan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "黎明到来，救援直升机出现。林远看着满目疮痍的城市，手中紧握着那份被水浸泡的贪污证据副本。他看向陈默和苏晴，第一次露出了轻松的微笑。",
+          "assigned_to": "lin_yuan"
+        }
+      ],
+      "opening_hook_requirement": "前5行内：黑暗、窒息、冰冷。林远在浑水中睁开眼，看到苏晴惊恐的脸。他用力踢开变形的门框，气泡涌出，光线透入。",
+      "ending_cliffhanger_requirement": "最后3行：直升机索降绳抛下。林远没有立刻抓住，而是回头看了一眼沉在水底的赵坤办公室。镜头拉远，洪水未退，但新的秩序已在废墟上萌芽。",
+      "emotional_beat": "释然与希望"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_dam_secret",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "铺垫：林远前世记忆中大坝无故崩塌。回收：第4集赵坤亲口承认偷换混凝土标号并故意延迟泄洪，解释了灾难的人为成因，完成了对反派的终极审判。"
+    },
+    {
+      "thread_id": "t2_chen_mo_trust",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "铺垫：陈默因恨意拒绝合作，只谈交易。回收：第5集生死关头，陈默主动将唯一的呼吸管让给受伤的苏晴，标志着他从'复仇者'转变为'守护者'，彻底原谅林远。"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角全知全能且无任何资源损耗或身体伤害",
+      "反派在占据绝对优势时因低级失误突然降智",
+      "灾难规则前后矛盾（如水位忽高忽低无视物理规律）"
+    ]
+  }
+}

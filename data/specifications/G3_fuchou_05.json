@@ -1,0 +1,546 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "假面千金：请君入瓮",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G3_fuchou_05",
+  "genre_id": "G3",
+  "logline": "被豪门诬陷致死的设计师重生回订婚宴，她伪装失忆嫁给仇人之子，用一场精心设计的“医疗事故”让当年害死她的三位元凶在直播镜头前自毁前程。",
+  "audience_promise": [
+    "布局收网：主角利用信息差，引导反派一步步走进预设的陷阱",
+    "现世报：当年的伪证、抄袭与谋杀，以完全对称的方式回馈给加害者",
+    "真相大白：通过全网直播，将豪门的遮羞布彻底撕碎"
+  ],
+  "characters": [
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "protagonist",
+      "persona": "24岁，表面是温顺失忆的林家养女/准儿媳，实则是重生归来的天才设计师。冷静理智，善于伪装柔弱，内心燃烧着复仇烈火。",
+      "voice": "对外：语速缓慢，多用疑问句和示弱语气（'我真的不记得了...','这样好吗？'）；对内独白：短促、冷硬、充满逻辑推演（'第一步，切断后路。'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林婉并未失忆，且清楚记得前世被推下楼梯致死的每一个细节及幕后黑手",
+          "known_by": [
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "林婉手中的'过敏源'其实是她故意调包的无害粉末，真正的致命陷阱是心理诱导",
+          "known_by": [
+            "lin_wan",
+            "shen_qingzhou"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "gu_yao",
+      "name": "顾瑶",
+      "role_type": "antagonist",
+      "persona": "25岁，顾家大小姐，林婉的前闺蜜兼窃稿者。外表甜美名媛，实则嫉妒心极强，控制欲旺盛，习惯用'为你好'包装恶意。",
+      "voice": "高音区，语速快，喜欢使用反问句和道德绑架式词汇（'你怎么能这么想我？','大家都是为了你好呀'）；被戳穿时会瞬间尖利。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "当年林婉的'抄袭'证据是顾瑶伪造的，且顾瑶一直暗恋林婉的未婚夫（现丈夫）顾言",
+          "known_by": [
+            "gu_yao"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "shen_qingzhou",
+      "name": "沈清舟",
+      "role_type": "ally",
+      "persona": "28岁，顾家的私人医生，实则是当年被顾家打压的天才医学生。表面冷漠疏离，实则一直在收集顾家非法行医和药物试验的证据。",
+      "voice": "极简主义，惜字如金，常用医学术语代替情绪表达（'心率过速''瞳孔反应正常'）；关键时刻一针见血，不带感情色彩。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "沈清舟手里握有顾家老爷子长期服用违禁精神类药物的处方底单",
+          "known_by": [
+            "shen_qingzhou"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "gu_yan",
+      "name": "顾言",
+      "role_type": "supporting",
+      "persona": "26岁，顾家二少爷，林婉的丈夫。性格软弱，优柔寡断，既依赖家族权势又渴望独立，是顾瑶和林婉争夺的棋子，也是最终崩溃的突破口。",
+      "voice": "犹豫不决，经常使用'也许''可能''再看看吧'等模糊词汇；面对冲突时习惯逃避或转移话题。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_wan",
+      "b": "gu_yao",
+      "type": "闺蜜/仇敌",
+      "initial_state": "表面亲密无间的姐妹，顾瑶对林婉充满居高临下的怜悯与控制，林婉对顾瑶伪装顺从"
+    },
+    {
+      "a": "lin_wan",
+      "b": "gu_yan",
+      "type": "夫妻",
+      "initial_state": "政治联姻，顾言对林婉有愧疚但更恐惧家族压力，林婉利用顾言作为接近顾家核心的跳板"
+    },
+    {
+      "a": "lin_wan",
+      "b": "shen_qingzhou",
+      "type": "盟友",
+      "initial_state": "互相试探的陌生人，因共同的敌人顾家而结成秘密同盟"
+    },
+    {
+      "a": "gu_yao",
+      "b": "gu_yan",
+      "type": "兄妹/暧昧",
+      "initial_state": "顾瑶单方面掌控顾言，利用他对林婉的愧疚来操纵局势"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立复仇基调：林婉重生回订婚宴，假装失忆接受婚约，埋下'过敏'伏笔。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "闪回：前世林婉被顾瑶推下楼梯，顾瑶踩着她的脸冷笑'你的才华是我的了'",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "现实：订婚宴上林婉'意外'摔倒撞头，醒来后声称记忆缺失，只记得要嫁给顾言",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "顾瑶假意关心送上定制项链，林婉明知项链扣环有毒（前世导致皮肤溃烂）却欣然佩戴，并故意在镜头前展示",
+          "assigned_to": "gu_yao"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：第一视角眩晕镜头，耳边是顾瑶恶毒的低语'去死吧'，随即画面切到明亮的订婚宴现场，林婉摸着完好的额头露出诡异微笑。",
+      "ending_cliffhanger_requirement": "林婉戴上项链后，顾瑶眼中闪过一丝得逞的狠厉，而林婉在镜中整理衣领时，轻轻拨通了沈清舟的电话：'鱼饵已下。'",
+      "emotional_beat": "压抑后的反转期待"
+    },
+    {
+      "episode_no": 2,
+      "goal": "引入盟友与升级矛盾：沈清舟入场，顾瑶开始制造林婉'精神病'舆论，林婉获取初步信任。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "林婉出现轻微皮疹（项链所致），顾瑶趁机散布林婉'因车祸导致精神不稳定'的谣言",
+          "assigned_to": "gu_yao"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "沈清舟作为家庭医生介入，看似配合顾瑶开具镇静剂，实则偷偷替换为维生素，并与林婉建立眼神默契",
+          "assigned_to": "shen_qingzhou"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林婉在顾言面前表现出对顾瑶的过度依赖，引发顾言对妹妹控制欲的反感，同时暗示自己'梦到'了一些可怕的片段",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：顾瑶拿着手机直播，对着镜头叹气'姐姐自从受伤后，总是幻想有人害她，真让人心疼'，背景里林婉正安静地喝药。",
+      "ending_cliffhanger_requirement": "深夜，林婉潜入书房寻找前世被销毁的设计原稿，却撞见顾瑶正在往老爷子的补品里加东西，两人四目相对，顾瑶惊恐捂嘴。",
+      "emotional_beat": "紧张的博弈"
+    },
+    {
+      "episode_no": 3,
+      "goal": "关键转折：林婉利用撞破的秘密反向勒索顾瑶，迫使顾家同意举办'公开治疗'庆典。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "林婉没有揭发顾瑶投毒，而是装作被吓傻，顾瑶误以为林婉真的失忆严重且懦弱，决定提前动手",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "顾瑶在林婉饮食中加入致幻剂，林婉将计就计表现出攻击性，顾家为了面子决定在周年庆典上由沈清舟进行'公开矫正治疗'",
+          "assigned_to": "gu_yao"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "沈清舟告知林婉，他已准备好直播设备，并将'治疗'过程定义为'催眠回溯'，林婉确认过敏粉末已调包为无害淀粉",
+          "assigned_to": "shen_qingzhou"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林婉看着镜子里双眼通红的自己，嘴角扯出一个僵硬的弧度，低声说：'来吧，让我看看你有多着急。'",
+      "ending_cliffhanger_requirement": "庆典前夕，顾瑶收到一条匿名短信，内容是她前世推人下楼时的监控截图（其实是林婉PS的假图），顾瑶脸色惨白，决定在庆典上彻底毁掉林婉以绝后患。",
+      "emotional_beat": "暴风雨前的宁静"
+    },
+    {
+      "episode_no": 4,
+      "goal": "高潮前置危机：顾瑶在庆典前夜试图物理毁灭林婉，林婉绝地反击并锁定胜局。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "顾瑶趁林婉独处，试图将其锁入废弃仓库并制造'发病走失'假象，林婉早有防备，录音笔全程记录",
+          "assigned_to": "gu_yao"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "沈清舟及时赶到救下林婉，并出示顾家老爷子违禁药物处方底单，三人正式结成铁盟",
+          "assigned_to": "shen_qingzhou"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林婉决定不再隐藏记忆恢复的事实，要在次日直播中直接引爆真相，而非被动接受催眠",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：黑暗狭窄的仓库门被重重关上，顾瑶在外面轻笑：'这次没人会来找你了，姐姐。'林婉却在黑暗中点亮了手机录音界面。",
+      "ending_cliffhanger_requirement": "次日清晨，林婉盛装出席庆典后台，顾瑶看着她完好无损的皮肤和自信的眼神，突然感到一阵前所未有的恐惧，手中的演讲稿微微颤抖。",
+      "emotional_beat": "生死一线的压迫感"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极收网：直播听证会，顾瑶自曝其罪，老爷子丑闻曝光，林婉夺回一切并留下续作钩子。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "庆典直播开始，沈清舟对林婉进行'催眠'，林婉假装进入深层意识，引导顾瑶放松警惕",
+          "assigned_to": "shen_qingzhou"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "顾瑶急于打断并证明林婉装病，冲上台指责，却在慌乱中说出'那晚楼梯明明是你自己摔的'及投毒细节，被全场听清并录制",
+          "assigned_to": "gu_yao"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林婉当场摘下项链展示完好皮肤，沈清舟抛出药物证据，警察入场带走顾瑶，林婉拿回设计原稿，顾言崩溃瘫软",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n5_4",
+          "description": "结局：林婉重建工作室，手机亮起海外未知号码信息：'游戏才刚刚开始，林设计师。'",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：聚光灯打在林婉脸上，她闭着眼，声音颤抖：'我看见了...一双推我的手，戴着和我现在一模一样的戒指。'",
+      "ending_cliffhanger_requirement": "顾瑶被警车带走时死死盯着林婉，林婉转身离去，手机屏幕特写：一条来自海外未知号码的信息：'游戏才刚刚开始，林设计师。'",
+      "emotional_beat": "极致的爽感与新的悬念"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_necklace",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集顾瑶送的有毒项链 → 第5集林婉摘下项链展示完好皮肤，证明顾瑶的'精神病'指控是基于虚假的生理反应，同时项链成为顾瑶故意伤害的铁证"
+    },
+    {
+      "thread_id": "t2_hypnosis",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第2集沈清舟开具的'镇静剂'（实为维生素）及建立的医患信任 → 第5集利用'催眠治疗'作为公开审讯的舞台，让顾瑶在毫无防备下自爆"
+    },
+    {
+      "thread_id": "t3_design_draft",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第2集林婉寻找未果的设计原稿 → 第5集警察在顾瑶保险箱中搜出原稿及伪造日期文件，坐实抄袭罪"
+    },
+    {
+      "thread_id": "t4_poison_secret",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集林婉撞见顾瑶给老爷子投毒 → 第4集林婉利用此秘密反向施压并录音，成为扳倒顾家的关键筹码之一"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角直接使用暴力复仇（必须通过法律、舆论或心理战术借刀杀人）",
+      "反派在优势局中无故降智或圣母心泛滥（顾瑶的每一步错误都必须源于林婉的精准诱导或自身的贪婪恐惧）",
+      "关键证据凭空出现（所有证据必须有前置的获取或伪造过程描写）"
+    ]
+  }
+}

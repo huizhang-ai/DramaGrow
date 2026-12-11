@@ -1,0 +1,516 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "镜中第三人",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "initial_state": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string"
+          },
+          "emotional_beat": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer"
+        },
+        "episode_lines_max": {
+          "type": "integer"
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "series_id": "G5_xuanyi_03",
+  "genre_id": "G5",
+  "logline": "独居插画师林浅在智能监控里看到自己熟睡时，床边站着一个陌生男人，而当晚家里只有她一个人。",
+  "audience_promise": [
+    "真相递进：从'闹鬼'到'入侵'再到'记忆篡改'，每层解释都被新证据推翻",
+    "细思恐极：日常物品（镜子、药瓶、监控时间戳）回看全是伏笔",
+    "视点崩塌：最信任的记忆其实是最大的谎言"
+  ],
+  "characters": [
+    {
+      "id": "lin_qian",
+      "name": "林浅",
+      "role_type": "protagonist",
+      "persona": "26岁，自由插画师，重度失眠患者，依赖药物和智能家居记录生活。敏感多疑，逻辑性强但容易自我怀疑。",
+      "voice": "内心独白密集，句长偏短，多用疑问句和自我否定（'也许是我记错了''不可能'）。语速快，紧张时会重复尾词。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林浅患有解离性身份障碍（DID），'陌生男人'其实是她分裂出的男性人格'阿深'的身体影像投射",
+          "known_by": [
+            "lin_qian"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "她一直在服用一种实验性抗抑郁药，副作用包括短期记忆缺失和幻觉",
+          "known_by": [
+            "lin_qian",
+            "dr_zhao"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "ally",
+      "persona": "28岁，楼下邻居，前刑警，现私家侦探。冷静理性，对林浅有好感但保持距离。负责提供外部视角的逻辑支撑。",
+      "voice": "陈述句为主，极少用形容词，喜欢用数据和时间点说话（'14:03分'，'误差0.5秒'）。语调平稳，无起伏。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "陈默正在调查三年前的一起失踪案，嫌疑人特征与林浅描述的'阿深'高度重合",
+          "known_by": [
+            "chen_mo"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "dr_zhao",
+      "name": "赵医生",
+      "role_type": "supporting",
+      "persona": "45岁，林浅的主治心理医生。温和专业，但眼神深处有隐瞒。看似关怀备至，实则在观察林浅的药物反应。",
+      "voice": "语速慢，多用引导式提问（'你感觉怎么样？''试着回忆一下'）。常用医学术语包裹真实意图，语气轻柔但有压迫感。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "赵医生给林浅开的药并非正规抗抑郁药，而是用于抑制第二人格显现的实验制剂",
+          "known_by": [
+            "dr_zhao"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "a_shen",
+      "name": "阿深",
+      "role_type": "antagonist",
+      "persona": "林浅镜像中的'陌生人'，穿着黑色雨衣，面容模糊。他是林浅潜意识的具象化，也是真相的守护者/破坏者。",
+      "voice": "无声或极低频的低语，只在林浅脑海中出现。语言碎片化，充满隐喻（'镜子碎了''雨停了'）。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_qian",
+      "b": "chen_mo",
+      "type": "邻居/协助者",
+      "initial_state": "林浅求助，陈默怀疑但介入调查"
+    },
+    {
+      "a": "lin_qian",
+      "b": "dr_zhao",
+      "type": "医患",
+      "initial_state": "依赖与信任，林浅视赵医生为救命稻草"
+    },
+    {
+      "a": "lin_qian",
+      "b": "a_shen",
+      "type": "宿主与人格/受害者与加害者",
+      "initial_state": "恐惧与排斥，林浅认为阿深是入侵者"
+    },
+    {
+      "a": "chen_mo",
+      "b": "dr_zhao",
+      "type": "调查者与嫌疑人",
+      "initial_state": "互不相识，后期形成对立"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "建立恐怖情境：监控显示'入侵者'，但物理现场无痕迹，引入'闹鬼'假说。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "林浅查看昨晚监控，发现凌晨3点床边站着一个穿黑雨衣的男人，而她熟睡未醒",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "陈默检查门窗锁具，确认无撬动痕迹，且监控时间戳连续无剪辑",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林浅在浴室镜子中发现雾气上有一行字：'别吃药'",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：手机屏幕特写，监控画面中，熟睡的林浅身边缓缓浮现一个黑影，黑影的手伸向她的脖子。",
+      "ending_cliffhanger_requirement": "林浅颤抖着拿起药瓶准备倒掉，门铃突然响起，门外传来陈默的声音：'我查到了那个雨衣男的购买记录。'",
+      "emotional_beat": "惊恐与孤立无援"
+    },
+    {
+      "episode_no": 2,
+      "goal": "转移嫌疑：雨衣男指向具体真人（哥哥林深），林浅以为找到凶手，实则陷入更深的陷阱。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "陈默展示记录：雨衣购于三年前，买家是林浅失踪的双胞胎哥哥林深",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "林浅崩溃，记忆闪回哥哥失踪当晚的雨夜，她认为是哥哥回来复仇",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "赵医生来访，增加药量，暗示林浅'压力过大产生幻听'，并收走那面写字的镜子",
+          "assigned_to": "dr_zhao"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：陈默将一张购物小票拍在桌上，特写买家签名栏潦草的'林深'二字。",
+      "ending_cliffhanger_requirement": "林浅偷偷保留了一片药渣送去化验，结果显示：成分不明，含有致幻剂。",
+      "emotional_beat": "虚假的希望转为更深的恐惧"
+    },
+    {
+      "episode_no": 3,
+      "goal": "反转升级：药物真相揭露，赵医生嫌疑最大，林浅开始反抗并尝试停药。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "林浅停止服药，幻觉加剧，但清醒时发现家里多了不属于她的物品（男式剃须刀）",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "陈默潜入赵医生诊所，发现林浅的病历被篡改，真实诊断是'DID解离性身份障碍'",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "林浅与赵医生对峙，赵医生承认用药是为了'压制危险人格'，并称那个人格杀过人",
+          "assigned_to": "dr_zhao"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林浅呕吐出黑色药液，抬头看见镜子里的自己嘴角上扬，露出了一个陌生的冷笑。",
+      "ending_cliffhanger_requirement": "陈默冲进门大喊'别信他'，却被林浅（眼神已变）用碎玻璃抵住喉咙，冷冷说：'你终于来了，搭档。'",
+      "emotional_beat": "认知崩塌与身份置换"
+    },
+    {
+      "episode_no": 4,
+      "goal": "危机顶点：阿深人格主导身体，与陈默合作逼问赵医生，揭示当年绑架实验真相。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "林浅（阿深人格主导）与陈默配合，套出赵医生当年绑架双胞胎进行实验的真相",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "赵医生狗急跳墙袭击林浅，被'阿深'反制，揭示林浅身体的格斗本能",
+          "assigned_to": "dr_zhao"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "警方赶到带走赵医生。林浅恢复主人格，看着镜子里的自己，轻声说'谢谢'。",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林浅（阿深）熟练地给陈默松绑，语气冷酷：'三分钟，我要听到他的全部口供。'",
+      "ending_cliffhanger_requirement": "林浅独自回家，打开监控回放，发现昨晚'阿深'出现时，镜头角落还有一只眼睛在窥视——赵医生只是棋子，幕后还有人在监视实验体。",
+      "emotional_beat": "和解与新的悬念"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极回收：林浅直面'阿深'并非鬼魂而是共生人格的事实，彻底切断赵医生背后的控制链，完成自我接纳。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "林浅根据监控线索，找到赵医生背后的资助者（某制药集团代表），对方试图用巨额封口费换取林浅闭嘴",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林浅拒绝交易，并在陈默协助下公开了赵医生的实验录音和药物样本，引发舆论震动",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林浅回到家中，不再恐惧镜子。她与镜中的'阿深'达成和平协议：不再互相排斥，而是共同生活。",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：豪华办公室内，制药代表将一张支票推到林浅面前，微笑道：'只要你承认那是精神病发作，这笔钱就是你的。'",
+      "ending_cliffhanger_requirement": "林浅撕碎支票，转身离开。镜头拉近她身后的落地窗倒影，倒影里的'阿深'对她点了点头，随后消散在阳光中。全剧终。",
+      "emotional_beat": "解脱与新生"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_mirror_msg",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集镜子上的'别吃药' → 第3集证实是阿深人格在求救/警告，呼应药物控制真相"
+    },
+    {
+      "thread_id": "t2_raincoat",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集监控中的黑雨衣男 → 第2集指向哥哥林深 → 第4集揭示雨衣是林深留给林浅的唯一信物，也是人格切换的触发器"
+    },
+    {
+      "thread_id": "t3_chen_mo_case",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第2集陈默调查的三年前失踪案 → 第4集证实该案主谋就是赵医生 → 第5集陈默协助林浅公开证据，彻底终结案件"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "禁止在第3集前明确说出'DID'或'多重人格'字样，只能通过行为暗示",
+      "禁止赵医生直接动手杀人，必须通过心理操控和药物间接伤害",
+      "禁止陈默在无证据情况下直接指控赵医生，必须符合侦探逻辑"
+    ]
+  }
+}

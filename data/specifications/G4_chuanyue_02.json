@@ -1,0 +1,528 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "全员恶人：我在虐文里当债主",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G4_chuanyue_02",
+  "genre_id": "G4",
+  "logline": "穿成即将被男主挖肾救白月光的炮灰女配，她反手掏出男主家族的百亿对赌协议——要么还钱，要么滚蛋。",
+  "audience_promise": [
+    "降维打击：用商业逻辑解构狗血情感，让恋爱脑反派破产",
+    "命运改写：从'被献祭者'变为'规则制定者'",
+    "信息差博弈：利用原著剧情漏洞反向收割天命主角"
+  ],
+  "characters": [
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "protagonist",
+      "persona": "24岁，原书恶毒女配，现穿越者。前世是精算师，冷静理智，视感情为高风险低回报资产。目标是保全性命并榨干男主家族剩余价值后全身而退。",
+      "voice": "语速中等偏快，喜欢用金融术语隐喻生活（'止损''杠杆''坏账'）；句式短促有力，极少使用感叹词，情绪波动时反而更礼貌。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林婉知道顾廷舟的父亲将在三个月后因税务问题入狱，这是她手中最大的底牌，但必须等到顾廷舟彻底孤立无援时再抛出。",
+          "known_by": [
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "gu_tingzhou",
+      "name": "顾廷舟",
+      "role_type": "antagonist",
+      "persona": "26岁，原著霸总男主。傲慢、控制欲强，坚信金钱能解决一切，包括人的尊严。目前资金链紧张，急需联姻注资或'牺牲'林婉获取某种隐性资源（原著设定为林婉血型特殊或家族信托）。",
+      "voice": "居高临下的命令式口吻，习惯打断别人；常用反问句表达不屑（'你觉得你有资格？'）；愤怒时会压低声音而非咆哮。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "顾氏集团账面现金流已断裂，他逼迫林婉签'自愿捐赠协议'是为了骗取银行过桥贷款所需的'家庭和睦'证明及林婉名下的信托基金使用权。",
+          "known_by": [
+            "gu_tingzhou"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "su_mian",
+      "name": "苏绵",
+      "role_type": "supporting",
+      "persona": "22岁，原著白月光/天命女主。表面柔弱小白花，实则擅长利用他人同情心达成目的。察觉林婉异常后，试图通过'装惨'重新掌控顾廷舟。",
+      "voice": "语调轻柔缓慢，句尾常带犹豫的语气词（'呢''吧'）；擅长以退为进，说话常省略主语，制造无辜感（'是不是我哪里做错了...'）。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "ally",
+      "persona": "28岁，顾廷舟的特助，原著中默默守护女主的深情男二。敏锐、忠诚于契约精神而非个人。最早发现林婉的变化，并被其专业度折服，成为内部情报源。",
+      "voice": "极度精简，只陈述事实和数据；没有任何情绪修饰词；习惯性在对话结束时确认下一步行动指令。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "陈默手中有一份顾廷舟伪造林婉签名的草稿，他一直在等待一个足以扳倒顾廷舟且不伤及公司员工的时机。",
+          "known_by": [
+            "chen_mo",
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_wan",
+      "b": "gu_tingzhou",
+      "type": "未婚夫妻/债权人与债务人",
+      "initial_state": "顾廷舟视林婉为待宰羔羊，林婉视顾廷舟为不良资产，双方处于表面维持婚约、暗中互相算计的阶段。"
+    },
+    {
+      "a": "lin_wan",
+      "b": "su_mian",
+      "type": "情敌/竞争对手",
+      "initial_state": "苏绵试图挑衅，林婉完全无视并将其视为干扰项，直到苏绵触犯林婉的利益底线。"
+    },
+    {
+      "a": "lin_wan",
+      "b": "chen_mo",
+      "type": "上下级/潜在盟友",
+      "initial_state": "陈默执行顾廷舟的命令监视林婉，但因林婉展现出的反常理性而产生好奇与敬佩。"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立反转：拒绝手术/抽血要求，抛出债务危机，扭转被动局面。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "医院病房，顾廷舟拿着'自愿捐肾同意书'逼迫刚醒来的林婉签字，声称苏绵尿毒症晚期。",
+          "assigned_to": "gu_tingzhou"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "林婉没有哭闹，而是拿出计算器现场核算顾氏近期股价下跌损失，指出顾廷舟急需她的信托基金填补窟窿。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林婉提出新方案：不结婚、不捐肾，但顾廷舟需在三天内还清林家借款本息，否则曝光其财务造假。",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写手术同意书上的签名栏，顾廷舟将笔塞进林婉手里，冷冷说道：'签了它，苏绵就能活。'",
+      "ending_cliffhanger_requirement": "顾廷舟冷笑离开，林婉看着他的背影，对空气（观众视角）低声说：'还有89天，你父亲就要进去了。'",
+      "emotional_beat": "从窒息压迫到冷静反杀的爽感"
+    },
+    {
+      "episode_no": 2,
+      "goal": "冲突升级：白月光介入试探，男主资金链断裂暴露，女主引入新盟友。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "苏绵来到林家别墅'道歉'，故意晕倒试探林婉反应，林婉直接拨打120并全程录像留证。",
+          "assigned_to": "su_mian"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "顾廷舟无法筹集资金，派人骚扰林婉。特助陈默在执行任务时，被林婉点破顾廷舟的财务漏洞。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林婉向陈默展示了一份详细的顾氏破产推演表，邀请陈默'风险投资'自己。",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：苏绵捂着胸口倒在林婉脚边，眼泪汪汪：'姐姐，如果你恨我，拿我的命去换他的安心好不好？'",
+      "ending_cliffhanger_requirement": "陈默接过林婉递来的U盘，此时顾廷舟突然推门而入，看到两人近距离站立，眼神阴鸷。",
+      "emotional_beat": "智斗的张力与阵营初选"
+    },
+    {
+      "episode_no": 3,
+      "goal": "绝地反击：利用伪造证据陷阱，公开决裂，夺取控制权。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "顾廷舟拿出一份'林婉虐待苏绵'的视频（AI合成/剪辑）威胁林婉退让，试图挽回舆论和银行信任。",
+          "assigned_to": "gu_tingzhou"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "林婉当场播放原始监控，证明苏绵是自导自演，并放出陈默提供的顾廷舟伪造签名草稿。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "林婉宣布解除婚约，并向媒体发布顾氏财务预警，导致顾氏股价早盘跌停，顾廷舟失去最后一道防线。",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：发布会上闪光灯狂闪，顾廷舟举着视频证据怒吼：'这就是林婉的真面目！'",
+      "ending_cliffhanger_requirement": "顾廷舟接到银行电话，被告知所有账户冻结。他看向林婉，林婉微笑：'游戏才刚开始，顾总。'",
+      "emotional_beat": "公开处刑的极致爽感"
+    },
+    {
+      "episode_no": 4,
+      "goal": "终极施压：预言应验引发连锁崩塌，男主众叛亲离，女主完成资产锁定。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "顾父因税务问题被警方带走，顾廷舟试图联系苏绵求助，却发现苏绵已卷走家中最后现金消失。",
+          "assigned_to": "gu_tingzhou"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "顾廷舟绝望中跪求林婉看在旧情份上帮忙，林婉冷漠拒绝，并出示当初的借款协议强制执行令。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林婉正式签署收购顾氏核心资产的合同，陈默递交辞呈，顾廷舟彻底沦为孤家寡人。",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：警笛声中，顾廷舟狼狈地跪在林婉的豪车前，曾经的高傲荡然无存，嘶吼着：'救救我！'",
+      "ending_cliffhanger_requirement": "林婉坐进车里，手机收到一条陌生短信：'你改写了结局，但系统正在重置...欢迎回到第一章。'（屏幕黑掉）",
+      "emotional_beat": "胜利的冷峻与未知的恐惧"
+    },
+    {
+      "episode_no": 5,
+      "goal": "闭环与新生：处理系统异常线索，彻底切割过去，确立新的人生规则。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "林婉并未惊慌，而是利用精算师思维分析'系统重置'短信，发现这是顾廷舟残党或竞争对手的心理战/黑客攻击，而非超自然现象。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林婉反向追踪信号源，揭露是顾廷舟在被捕前设下的最后陷阱，试图扰乱林婉心神以争取翻盘机会，但被林婉轻松化解并报警。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林婉站在顾氏大楼顶层，将象征过去的婚戒扔进垃圾桶，与陈默规划新的商业版图，真正掌握了自己命运的'定价权'。",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林婉盯着那条'系统重置'短信，冷笑一声，手指在键盘上飞快敲击：'想玩心理战？你的算力不够。'",
+      "ending_cliffhanger_requirement": "林婉转身走向落地窗，阳光洒在她脸上，她对着镜头（打破第四面墙）淡淡说道：'在这个世界，只有负债和资产，没有命运。'",
+      "emotional_beat": "理性升华与绝对掌控"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_debt",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集林婉提出的'三天还款'通牒 → 第4集通过强制执行令真正收割顾氏资产，完成从口头威胁到实际夺权的闭环。"
+    },
+    {
+      "thread_id": "t2_father",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集结尾林婉内心独白'父亲89天后入狱' → 第4集顾父准时被捕，验证女主预知能力并作为压垮男主的最后一根稻草。"
+    },
+    {
+      "thread_id": "t3_chenmo",
+      "setup_episode": 2,
+      "payoff_episode": 3,
+      "description": "第2集林婉向陈默展示破产推演表建立信任 → 第3集陈默提供关键伪造签名证据，完成盟友关系的实质性兑现。"
+    },
+    {
+      "thread_id": "t4_system_glitch",
+      "setup_episode": 4,
+      "payoff_episode": 5,
+      "description": "第4集结尾出现的'系统重置'神秘短信制造悬疑 → 第5集揭示其为人为阴谋而非超自然力量，体现女主始终如一的理性主义，彻底粉碎'穿书宿命论'。"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角依靠机械降神（如突然出现的更强势力）解决问题，必须依靠信息差和逻辑博弈",
+      "反派在无明确利益驱动下强行降智（顾廷舟的每一步错误决策必须源于他的傲慢或资金压力）",
+      "情感线喧宾夺主（林婉对顾廷舟不得有任何留恋或心软，保持纯粹的利害关系）"
+    ]
+  }
+}

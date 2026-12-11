@@ -1,0 +1,509 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "墙缝里的眼",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "initial_state": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string"
+          },
+          "emotional_beat": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "series_id": "G5_xuanyi_04",
+  "genre_id": "G5",
+  "logline": "独居插画师林浅搬进廉价公寓后，发现墙壁夹层里藏着前任租客的日记，随着日记内容的更新，她惊恐地意识到——那个“已死”的租客正透过墙缝看着现在的自己。",
+  "audience_promise": [
+    "细思恐极：日常生活的安全感被彻底剥离，熟悉的空间变成囚笼",
+    "身份反转：受害者与加害者的界限模糊，记忆与现实错位",
+    "真相递进：每集推翻上一集的定论，从闹鬼到谋杀再到人格分裂的层层剥茧"
+  ],
+  "characters": [
+    {
+      "id": "lin_qian",
+      "name": "林浅",
+      "role_type": "protagonist",
+      "persona": "26岁，自由插画师，患有轻度强迫症和失眠。敏感多疑，习惯通过观察细节来构建安全感，但最近记忆力出现断片。",
+      "voice": "内心独白多，语速中等偏快，常用短句表达焦虑（'不对'、'等等'、'谁在那'）。对话时习惯性反问，语气犹豫。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林浅就是日记作者‘苏曼’本人，她因创伤解离出了第二人格，所谓的‘前任租客’是她遗忘的另一面",
+          "known_by": [
+            "lin_qian"
+          ],
+          "must_stay_hidden_until_episode": 5
+        }
+      ]
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "ally",
+      "persona": "30岁，公寓楼下便利店夜班店员，前刑警队痕检员，因违规操作被辞退。冷静理性，对林浅的遭遇持怀疑但关注的态度。",
+      "voice": "语调平稳低沉，极少用形容词，多用名词和动词。喜欢用数据或逻辑推导说话（'概率上不可能'、'痕迹显示'）。口头禅：'别急，看证据'。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "陈默正在私下调查三年前苏曼失踪案，怀疑真凶仍在附近，接近林浅是为了利用她做诱饵",
+          "known_by": [
+            "chen_mo"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "zhang_yi",
+      "name": "张姨",
+      "role_type": "supporting",
+      "persona": "55岁，公寓房东，迷信且贪财。为了尽快出租凶宅隐瞒了苏曼失踪的真相，对任何风吹草动都神经过敏。",
+      "voice": "语速快，嗓门大，夹杂方言俚语。喜欢用夸张的语气词（'哎哟喂'、'吓死人咯'）。说话喜欢绕弯子推卸责任。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "张姨在苏曼失踪当晚清理过房间，扔掉了关键的血衣，并伪造了苏曼自愿退租的签名",
+          "known_by": [
+            "zhang_yi"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "su_man",
+      "name": "苏曼",
+      "role_type": "antagonist",
+      "persona": "26岁，林浅的前任租客（实为林浅的另一人格/过去身份）。神秘、控制欲强，通过留在墙缝里的日记和物品操控林浅的精神状态。",
+      "voice": "仅出现在日记文字、录音或林浅幻觉中。文字风格优雅而阴冷，充满隐喻和控制意味。声音空灵，带有混响效果。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_qian",
+      "b": "su_man",
+      "type": "前任租客与现任租客（实为同一人）",
+      "initial_state": "林浅视苏曼为入侵者和威胁，苏曼视林浅为需要被纠正的软弱替身"
+    },
+    {
+      "a": "lin_qian",
+      "b": "chen_mo",
+      "type": "求助者与调查者",
+      "initial_state": "林浅依赖陈默的专业判断，陈默利用林浅获取线索，彼此互有保留"
+    },
+    {
+      "a": "zhang_yi",
+      "b": "lin_qian",
+      "type": "房东与租客",
+      "initial_state": "张姨心虚想赶走林浅，林浅怀疑张姨知情不报"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "建立恐怖情境：发现日记，确立“被窥视”的核心恐惧，引入关键嫌疑人张姨。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "林浅在修补墙皮裂缝时，抠出一本沾血的黑色日记本，第一页写着她的名字和今天的日期",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "日记内容详细记录了林浅昨天的行踪，甚至包括她未告诉任何人的隐私习惯",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林浅质问张姨，张姨神色慌张地否认认识苏曼，并试图收回钥匙"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写镜头，指甲抠开墙皮，露出里面塞着的黑色笔记本。林浅翻开第一页，瞳孔地震：上面是用红笔写的‘林浅，你昨晚睡姿很难看’。",
+      "ending_cliffhanger_requirement": "林浅深夜听到墙壁传来抓挠声，她颤抖着贴耳倾听，里面传出她自己的声音在哼歌。",
+      "emotional_beat": "惊惧与困惑"
+    },
+    {
+      "episode_no": 2,
+      "goal": "转移嫌疑：指向张姨谋财害命，同时暗示林浅记忆不可靠，陈默介入调查。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "陈默检查日记本，指出纸张是新的，墨水也是刚买的，推断是有人近期放入",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "林浅在张姨房间窗外发现疑似苏曼的衣物碎片，认定张姨杀人藏尸",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林浅报警，警察在张姨地下室挖出一个行李箱，打开却是空的，只有一张苏曼的退租申请书（伪造签名）"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：陈默戴着白手套捏起日记本的一角，冷笑一声：‘这纸生产日期是上周，哪来的三年前？’",
+      "ending_cliffhanger_requirement": "林浅回家发现镜子上的雾气写着一行字：‘你记错了，那天是你自己锁的门。’",
+      "emotional_beat": "猜忌与自我怀疑"
+    },
+    {
+      "episode_no": 3,
+      "goal": "反转升级：陈默暴露真实目的，林浅发现自己有梦游行为，嫌疑从外部转向内部。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "陈默摊牌，承认在利用林浅引出真凶，并展示监控视频：深夜林浅自己在墙上写字",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "林浅崩溃，查看手机相册，发现大量自己熟睡时拍摄的照片，视角来自衣柜内部",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "张姨终于吐露真相：苏曼没死，而是疯了跑掉了，临走前说‘我会回来拿回我的身体’"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：电脑屏幕播放监控录像，画面中林浅面无表情地拿起红笔，在墙上缓缓写下‘救我’。",
+      "ending_cliffhanger_requirement": "林浅在衣柜深处摸到一个暗格，里面是一张她和苏曼的合影，照片上只有她一个人，但镜子里映出两个身影。",
+      "emotional_beat": "绝望与认知崩塌"
+    },
+    {
+      "episode_no": 4,
+      "goal": "危机爆发：苏曼人格完全接管身体，林浅陷入被抹杀的边缘，陈默误判局势强行介入。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "林浅失去意识醒来，发现房间被布置成三年前的样子，墙上写满‘苏曼’的名字",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "陈默察觉异常破门而入，却被‘苏曼’人格用专业反侦察手段误导，误以为有第三方入侵者",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林浅在精神空间即将消散，现实中的‘苏曼’拿起水果刀，准备制造‘被入侵杀害’的假象来彻底掩盖真相"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林浅站在满墙血字的房间中央，嘴角勾起一抹陌生的冷笑，对着镜子里的自己说：‘该结束了，林浅。’",
+      "ending_cliffhanger_requirement": "刀尖抵住喉咙，林浅的眼神突然从阴冷变回惊恐，她死死抓住刀刃，鲜血直流，低声说：‘滚出去……’",
+      "emotional_beat": "窒息与生死博弈"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极真相与整合：揭露双重人格根源，林浅夺回控制权，解决危机但留下心理余悸。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "林浅在剧痛中回忆起三年前遭受创伤后分裂人格的真相，意识到苏曼是保护机制而非敌人",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林浅放下刀，向陈默坦白一切。陈默震惊后选择协助她完成心理层面的‘告别仪式’",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林浅搬离公寓，在新家开始新生活。结尾她看向新家的墙壁，虽然干净，但她下意识地在口袋里握紧了那本黑色日记"
+        }
+      ],
+      "opening_hook_requirement": "特写：带血的手指松开刀柄。林浅大口喘息，眼神逐渐聚焦，原本阴冷的表情破碎，露出极度疲惫后的清醒。",
+      "ending_cliffhanger_requirement": "新家阳光明媚，林浅松了一口气。镜头拉远，透过窗户反光，看到她身后的墙上隐约浮现出一双眼睛的形状，随即消失。",
+      "emotional_beat": "释然后的虚无与余悸"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_diary",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集发现的‘古老’日记 → 第3集陈默鉴定为新品并展示监控，揭示是林浅近期梦游所写，打破‘闹鬼’假象"
+    },
+    {
+      "thread_id": "t2_mirror",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第2集结尾镜子上的字迹与第3集照片中的镜影 → 第5集揭示镜子是人格切换的触发媒介，最终林浅不再回避镜中的自己"
+    },
+    {
+      "thread_id": "t3_zhangyi",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集张姨的异常慌张 → 第3集揭露其伪造退租书掩盖苏曼发疯的事实，洗清谋杀嫌疑但坐实欺诈，推动林浅转向自我怀疑"
+    },
+    {
+      "thread_id": "t4_chenmo",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "陈默从第1集起的专业审视与第3集的利用摊牌 → 第5集成为林浅回归现实的锚点，从利用者转变为见证者"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "禁止使用超自然力量解释所有谜团，必须基于心理学或人为阴谋",
+      "禁止林浅在第3集前完全知晓自己的人格分裂症状",
+      "禁止陈默在没有证据的情况下直接指认林浅是凶手，必须保持调查者的客观性直到最后一刻"
+    ]
+  }
+}

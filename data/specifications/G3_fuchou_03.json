@@ -1,0 +1,531 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "请君入瓮：替身新娘的最后一支舞",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G3_fuchou_03",
+  "genre_id": "G3",
+  "logline": "五年前被丈夫推下悬崖假死的豪门千金，整容换脸以'落魄私生女'身份归来，在继妹与现任丈夫的订婚宴上，用一支舞重启了当年的杀局。",
+  "audience_promise": [
+    "布局收网：主角利用反派的贪婪与傲慢，一步步诱导其自曝罪行",
+    "现世报：当年推人落水的反派，最终在同样的悬崖边失去一切",
+    "真相大白：直播镜头下，伪善面具被彻底撕碎"
+  ],
+  "characters": [
+    {
+      "id": "shen_wan",
+      "name": "沈晚（伪装名：林浅）",
+      "role_type": "protagonist",
+      "persona": "26岁，表面是唯唯诺诺、急需钱的陪酒女/私生女，实则是死里逃生的沈家真千金。冷静缜密，善于示弱以降低敌人戒心。",
+      "voice": "双重声纹。伪装时：语速快且略带颤抖，常用卑微敬语（'您说得对''我这就改'）；独处或反击时：语调平直冷冽，句尾下沉，无多余虚词。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林浅就是沈晚，她保留了当年坠崖时的录音笔证据，但需要反派亲口承认动机才能定罪",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "她的脸部整容并未完全恢复，剧烈情绪波动或特定角度会露出旧疤痕",
+          "known_by": [
+            "shen_wan",
+            "gu_yanzhou"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "gu_yanzhou",
+      "name": "顾延州",
+      "role_type": "antagonist",
+      "persona": "30岁，沈家赘婿转正的集团总裁。外表温文尔雅，实则控制欲极强、冷血无情。五年前为吞并沈家资产杀害发妻。",
+      "voice": "精英式压迫感，习惯用反问句掌控对话节奏（'你觉得呢？''这就是你的诚意？'）；愤怒时不提高音量，而是放慢语速，字字清晰。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "五年前沈晚坠崖是他亲手所为，但他伪造了意外现场，并一直以为沈晚已尸骨无存",
+          "known_by": [
+            "gu_yanzhou"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "shen_yao",
+      "name": "沈瑶",
+      "role_type": "supporting",
+      "persona": "24岁，沈晚同父异母的妹妹，顾延州的未婚妻。骄纵愚蠢，嫉妒心强，是被顾延州利用的棋子。",
+      "voice": "尖锐高亢，爱用感叹句和贬低性词汇（'脏东西''也不照照镜子'）；说话不过脑子，容易被激怒。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "ally",
+      "persona": "28岁，私家侦探/前刑警。受沈晚生母临终托付寻找真相。看似贪财市侩，实则正义感强，负责技术支援和外围保护。",
+      "voice": "慵懒散漫，带点痞气，喜欢用短句和黑话（'活儿干净''尾巴扫了没'）；关键时刻语气严肃简短。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "他早就认出了沈晚，但配合她演戏，并在暗中收集顾延州洗钱的新证据",
+          "known_by": [
+            "chen_mo",
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_wan",
+      "b": "gu_yanzhou",
+      "type": "猎人与猎物（表面是雇主与陪酒女/前夫与亡妻）",
+      "initial_state": "顾延州对林浅产生莫名的熟悉感和控制欲，沈晚刻意迎合并引诱其放松警惕"
+    },
+    {
+      "a": "shen_wan",
+      "b": "shen_yao",
+      "type": "姐妹（表面是情敌/实为仇敌）",
+      "initial_state": "沈瑶极度鄙视并欺凌林浅，沈晚利用这一点制造冲突以接近顾延州"
+    },
+    {
+      "a": "gu_yanzhou",
+      "b": "shen_yao",
+      "type": "未婚夫妻",
+      "initial_state": "利益共同体，顾延州利用沈瑶的身份巩固地位，沈瑶迷恋顾延州的权势"
+    },
+    {
+      "a": "shen_wan",
+      "b": "chen_mo",
+      "type": "合作伙伴",
+      "initial_state": "金钱交易关系，逐渐发展为信任同盟"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "重逢与入局：沈晚以'林浅'身份出现在顾延州面前，通过受辱引发顾的注意，成功进入顾家视线。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "订婚宴后台，沈瑶故意将红酒泼在林浅身上并羞辱她，林浅隐忍不发，眼神却死死盯着镜中的自己",
+          "assigned_to": "shen_yao"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "顾延州路过，看到林浅低头捡玻璃渣的手指动作与亡妻沈晚惊人相似，心中起疑但压下情绪",
+          "assigned_to": "gu_yanzhou"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林浅主动找到顾延州，提出愿意做任何事换取债务减免，顾延州决定将她留在身边观察"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写一只颤抖的手正在擦拭地上的红酒渍，镜头上移，是一张布满泪痕却眼神冰冷的脸，背景音是沈瑶刺耳的笑声。",
+      "ending_cliffhanger_requirement": "顾延州掐住林浅的下巴审视，林浅强忍恐惧没有躲闪，顾延州突然冷笑：'你这种眼神，我见过一个人有过。'",
+      "emotional_beat": "压抑的仇恨与危险的试探"
+    },
+    {
+      "episode_no": 2,
+      "goal": "离间与铺垫：沈晚利用沈瑶的嫉妒心制造误会，同时与陈默接头获取关键道具，并让顾延州陷入'有人模仿亡妻'的焦虑。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "沈晚故意在顾延州面前弹奏沈晚生前最爱的钢琴曲《月光》，顾延州失控打断",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "沈瑶误会林浅勾引未婚夫，大闹公司，顾延州对沈瑶的无理取闹感到厌烦，反而对'懂事'的林浅多看一眼",
+          "assigned_to": "shen_yao"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "沈晚与陈默在停车场秘密见面，陈默交付了修复好的当年行车记录仪碎片（只有画面无声）"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：钢琴键按下，熟悉的旋律流淌，顾延州手中的酒杯瞬间捏碎，鲜血滴落在琴键上。",
+      "ending_cliffhanger_requirement": "沈瑶派人殴打林浅，混乱中林浅的衣服被扯破，露出了锁骨处的一块烫伤疤痕——那是五年前沈晚救火时留下的，顾延州正好目睹。",
+      "emotional_beat": "焦虑升级与身份危机"
+    },
+    {
+      "episode_no": 3,
+      "goal": "试探与锁定：顾延州因疤痕产生强烈怀疑，启动DNA检测进行科学验证；沈晚调包样本暂时过关，但意识到必须加快行动节奏。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "顾延州以'体检'为名强行带林浅去私人诊所抽血，林浅在针头刺入瞬间通过预藏的血囊完成样本调包",
+          "assigned_to": "gu_yanzhou"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "陈默入侵诊所系统，确认调包成功，但警告顾延州已起疑心，建议立即执行'悬崖计划'",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "沈晚故意在顾延州书房留下沈晚的生前日记残页，诱导顾延州相信'有人冒充'，从而放松对林浅本人的直接监控，转而追查幕后黑手"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：诊所针头刺入皮肤的特写，林浅嘴角微不可察地勾起，镜头切换至化验单被偷换的瞬间。",
+      "ending_cliffhanger_requirement": "顾延州看着'阴性'的DNA报告松一口气，随即接到神秘电话，对方声称知道当年悬崖真相，约他午夜单独见面。",
+      "emotional_beat": "高压下的智斗与反转"
+    },
+    {
+      "episode_no": 4,
+      "goal": "诱捕与揭秘：顾延州赴约悬崖，发现是沈晚设局；心理防线崩溃下自曝罪行，被全程直播记录。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "顾延州独自前往悬崖，发现等待他的不是绑匪，而是穿着白色婚纱的林浅，站在当年他推沈晚下去的位置",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "顾延州震惊之下试图再次动手杀人灭口，林浅灵活躲避并拿出录音笔，播放当年顾延州在车内的自言自语（陈默修复音频成功）",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "顾延州疯狂辩解，承认是为了沈家财产才杀人，此时周围灯光亮起，媒体和警察包围现场（陈默安排的直播）"
+        }
+      ],
+      "opening_hook_requirement": "海风呼啸，林浅转身，脸上妆容被雨水冲刷，露出了半张毁容的脸和那双熟悉的眼睛，她轻声说：'延州，好久不见。'",
+      "ending_cliffhanger_requirement": "顾延州瘫软在地，看着周围举起的摄像机和警灯，绝望地嘶吼：'你们早就串通好了！'林浅冷漠俯视：'这是你欠我的。'",
+      "emotional_beat": "惊悚揭秘与正面对峙"
+    },
+    {
+      "episode_no": 5,
+      "goal": "审判与新生：顾延州被捕，沈瑶众叛亲离；沈晚洗清冤屈，拒绝回顾家烂摊子，开启全新人生。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "警方带走顾延州，沈瑶试图求情被顾延州嫌弃推开，沈瑶崩溃大哭，意识到自己只是一枚弃子",
+          "assigned_to": "gu_yanzhou"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "沈晚面对记者镜头，公开澄清五年前的'意外'真相，并宣布放弃沈家遗产捐赠公益，切断与原生家庭的利益纠葛",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "沈晚脱下婚纱扔在泥地里，与陈默告别后独自走向海边日出，不再回头，画面定格在她释然的微笑"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：警车红蓝光芒闪烁，顾延州被戴上手铐押上车，透过车窗死死盯着沈晚，眼神怨毒却无力。",
+      "ending_cliffhanger_requirement": "沈晚看向初升的太阳，深吸一口自由空气，手机震动，是一条来自海外陌生号码的短信：'游戏才刚开始。'（留白续作钩子）",
+      "emotional_beat": "宣泄的爽感与新生的希望"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_scar_dna",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集林浅刻意隐藏身体特征 → 第2集意外暴露锁骨疤痕引发怀疑 → 第3集顾延州启动DNA检测试图科学锁定（虽被调包但加剧紧迫感） → 第4集在悬崖边林浅彻底卸下伪装，疤痕与真容成为击溃顾延州心理防线的视觉铁证"
+    },
+    {
+      "thread_id": "t2_recording",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集陈默交付无声的视频碎片 → 第3集暗示音频修复中并作为诱饵线索 → 第4集播放完整录音成为定罪铁证"
+    },
+    {
+      "thread_id": "t3_piano",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集林浅弹奏《月光》引发顾延州PTSD → 第4集在悬崖边林浅再次哼唱此曲，配合录音证据彻底击溃顾延州心理防线"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "反派在掌握绝对优势时因莫名怜悯放过主角",
+      "主角依靠超自然力量或毫无铺垫的天降神兵解决问题",
+      "法律程序儿戏化（如警察随意抓人而无证据展示）"
+    ]
+  }
+}

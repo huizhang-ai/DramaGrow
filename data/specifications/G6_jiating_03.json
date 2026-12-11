@@ -1,0 +1,547 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "最后一碗长寿面",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G6_jiating_03",
+  "genre_id": "G6",
+  "logline": "给婆婆端了十年洗脚水的儿媳在婆婆七十大寿宴上摔碗离席，众人骂她白眼狼，直到拆迁办拿出那本写满儿媳名字的存折。",
+  "audience_promise": [
+    "极致委屈后的爽感释放：隐忍十年的付出被公开确权",
+    "偏心者的现实教育：吸血儿子被断供后的丑态百出",
+    "温情反转：看似糊涂的婆婆实则清醒护短"
+  ],
+  "characters": [
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "protagonist",
+      "persona": "32岁，全职主妇/前会计。性格外柔内刚，习惯用记账思维处理家庭关系。长期被丈夫和婆婆视为'理所应当的保姆'，实则暗中保留所有家庭支出凭证。",
+      "voice": "语速平缓，极少使用感叹句。习惯用具体数字和日期说话（'这双鞋买了三年，修了四次'）。情绪激动时反而沉默，只重复对方的荒谬逻辑。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林婉掌握着婆婆名下三套房产的实际租金流水，并以此秘密建立了独立账户，婆婆知情并默许",
+          "known_by": [
+            "lin_wan",
+            "grandma_zhang"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "林婉早已拟好离婚协议，并在抽屉夹层藏好了自己的职业资格证",
+          "known_by": [
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "zhang_dajun",
+      "name": "张大军",
+      "role_type": "antagonist",
+      "persona": "34岁，林婉丈夫，典型'妈宝男+扶弟魔'。认为妻子的一切付出都是因为'嫁进我家是福气'。毫无边界感，习惯性索取。",
+      "voice": "声音洪亮，喜欢打断别人。常用反问句和命令式短句（'你懂什么''赶紧的'）。遇到责任推卸时语速加快，夹杂大量'我妈说'。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "zhang_xiaojun",
+      "name": "张小军",
+      "role_type": "antagonist",
+      "persona": "28岁，小叔子，无业游民/网红梦患者。擅长情感绑架，利用母亲的偏心榨取资源。表面孝顺，实则觊觎家产。",
+      "voice": "语调轻浮，喜欢用网络流行语包装自私诉求（'家人们谁懂啊''这也太下头了'）。撒娇时尾音上扬，被拒绝时瞬间变脸冷笑。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "张小军在外欠下巨额网贷，急需母亲名下的老房子抵押贷款填坑",
+          "known_by": [
+            "zhang_xiaojun"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "grandma_zhang",
+      "name": "张桂兰",
+      "role_type": "supporting",
+      "persona": "70岁，婆婆。表面糊涂偏心小儿子，实则心如明镜。早年丧夫，深知人性凉薄，故意装傻测试人心，只为把财产留给真正照顾自己的人。",
+      "voice": "老年方言口音重，说话慢吞吞，常伴有咳嗽或清嗓子动作。关键台词往往含糊其辞（'哎哟...忘了...'），但在关键时刻眼神锐利，语句简短有力。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "张桂兰早就立好遗嘱，并将房产证原件交由林婉保管，假装丢失以观察两个儿子的反应",
+          "known_by": [
+            "grandma_zhang",
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_wan",
+      "b": "zhang_dajun",
+      "type": "夫妻",
+      "initial_state": "丧偶式婚姻，林婉单方面付出，张大军视而不见且理所当然"
+    },
+    {
+      "a": "lin_wan",
+      "b": "grandma_zhang",
+      "type": "婆媳",
+      "initial_state": "表面是传统的伺候与被伺候，实则是基于信任的秘密同盟"
+    },
+    {
+      "a": "zhang_dajun",
+      "b": "zhang_xiaojun",
+      "type": "兄弟",
+      "initial_state": "哥哥无底线纵容弟弟，弟弟利用哥哥的软弱共同压榨嫂子"
+    },
+    {
+      "a": "grandma_zhang",
+      "b": "zhang_xiaojun",
+      "type": "母子",
+      "initial_state": "母亲表面溺爱，实则在等待儿子露出贪婪马脚的时刻"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "建立极致压抑情境：寿宴前夕的家庭剥削，确立林婉的'透明人'地位与爆发临界点。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "寿宴当天，林婉在厨房忙碌，丈夫和小叔子在客厅打游戏，指责菜上得慢",
+          "assigned_to": "zhang_dajun"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "小叔子要求林婉把他的名牌球鞋手洗，因为机洗会坏，林婉拒绝后被道德绑架",
+          "assigned_to": "zhang_xiaojun"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "婆婆突然'犯病'喊疼，两兄弟慌忙躲闪，只有林婉熟练急救并按摩",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写林婉满是裂口的手正在切精致的寿桃，背景音是客厅里丈夫和小叔子大声嘲笑她'这辈子也就配做个厨娘'。",
+      "ending_cliffhanger_requirement": "寿宴开席，婆婆当众宣布要把老房子过户给小儿子，林婉默默解下围裙，放在桌上，转身走向大门。",
+      "emotional_beat": "窒息般的委屈"
+    },
+    {
+      "episode_no": 2,
+      "goal": "冲突升级与初步反击：林婉离家后家庭瘫痪，揭露小叔子的财务危机。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "林婉住进酒店，家里乱成一团，父子三人连袜子都找不到，外卖吃到吐",
+          "assigned_to": "zhang_dajun"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "催收电话打到家里，小叔子欠债真相暴露，他逼迫母亲立刻过户房子抵押",
+          "assigned_to": "zhang_xiaojun"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "婆婆坚持要见林婉才肯拿出证件，张大军被迫去酒店求林婉回家，态度傲慢",
+          "assigned_to": "zhang_dajun"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：张大军对着空荡荡的冰箱咆哮，镜头扫过堆积如山的脏碗筷，一只蟑螂爬过他昨天随手扔在地上的臭袜子。",
+      "ending_cliffhanger_requirement": "林婉冷冷地看着张大军：'回去告诉妈，想拿证，让她自己来。还有，那是我的婚前财产，不是你们的提款机。'",
+      "emotional_beat": "混乱中的觉醒"
+    },
+    {
+      "episode_no": 3,
+      "goal": "信息揭露与联盟确认：婆婆私下会见林婉，交付关键信物，林婉完成心理切割准备离婚。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "婆婆拄拐来到酒店，林婉以为要被责骂，结果婆婆只是想吃她煮的面",
+          "assigned_to": "grandma_zhang"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "婆婆回忆往事，暗示自己装糊涂是因为看清了两个儿子的本质，并将旧布包交给林婉",
+          "assigned_to": "grandma_zhang"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "林婉回到酒店房间打开布包，发现是房产证原件和公证遗嘱草案，同时从自己行李箱取出拟好的离婚协议",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：酒店房门打开，婆婆没有发火，而是颤巍巍地从怀里掏出一个保温桶：'外面的面没味儿，还是你做的劲道。'",
+      "ending_cliffhanger_requirement": "家中，张小军翻箱倒柜找不到房产证，发现母亲枕头下压着一份文件袋，他狞笑着撕开封条，却看到里面是一叠泛黄的欠条——全是这些年他陆陆续续写的。",
+      "emotional_beat": "温情的暗涌与决裂的前奏"
+    },
+    {
+      "episode_no": 4,
+      "goal": "终极对峙：拆迁办现场，儿子们试图强行签约，婆婆与林婉携证据登场，彻底粉碎儿子们的幻想。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "拆迁办工作人员上门签约，两兄弟争抢签字权，大打出手，声称母亲已失智",
+          "assigned_to": "zhang_dajun"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "婆婆坐着轮椅出现，林婉陪同。婆婆当场播放录音/展示证据，揭露小儿子多年啃老与大儿子的冷漠",
+          "assigned_to": "grandma_zhang"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "婆婆宣布房产及存款全部赠与林婉，因为她才是唯一的'家人'。林婉拿出那本存折，数字惊人",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：拆迁办主任拿着合同不知所措，张大军和张小军分别拽住合同的两角，撕裂声刺耳。",
+      "ending_cliffhanger_requirement": "面对警察的调解，张小军突然掏出手机直播，哭诉'恶毒嫂子和疯婆子娘霸占家产'，直播间人数瞬间飙升。",
+      "emotional_beat": "彻底的释放与新的危机"
+    },
+    {
+      "episode_no": 5,
+      "goal": "兑现承诺与收尾：舆论反转，林婉用专业手段回击直播造谣，带着婆婆开启新生活。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "林婉面对直播镜头，冷静列出十年账目明细和小叔子欠条，逻辑严密地打脸'恶毒'指控",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "网友风向逆转，谴责张家兄弟。张小军因网贷催收和诽谤被警方带走调查",
+          "assigned_to": "zhang_xiaojun"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "张大军众叛亲离，跪求林婉原谅被拒。林婉递交离婚协议书，净身出户但带走属于自己的积蓄",
+          "assigned_to": "zhang_dajun"
+        },
+        {
+          "node_id": "n5_4",
+          "description": "林婉牵着婆婆走出家门，身后是两个男人的绝望。林婉回头看了一眼旧屋，轻声说：'妈，咱们去吃顿好的，这次我请。'",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：手机屏幕特写，直播间弹幕从'心疼小哥'迅速变为'这账目太清晰了''这就是报应'。",
+      "ending_cliffhanger_requirement": "林婉将离婚证扔在张大军面前，转身挽起婆婆的手臂走向阳光。镜头拉远，旧屋门缓缓关闭，隔绝了里面的哭嚎。",
+      "emotional_beat": "胜利与新生"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_passbook",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集林婉在厨房记账时特意锁进抽屉的黑色本子 → 第4集揭晓是婆婆多年积攒并由林婉打理的巨额私房钱存折"
+    },
+    {
+      "thread_id": "t2_house_deed",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集小叔子疯狂寻找房产证未果 → 第4集揭示房产证早在第3集由婆婆交给了林婉，且已做好公证赠与"
+    },
+    {
+      "thread_id": "t3_noodle_bowl",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集林婉做了一桌子菜却被嫌弃 → 第3集婆婆只记得林婉做的长寿面，象征情感的真实归属"
+    },
+    {
+      "thread_id": "t4_live_stream",
+      "setup_episode": 4,
+      "payoff_episode": 5,
+      "description": "第4集结尾张小军利用直播卖惨造谣 → 第5集林婉用会计专业能力晒出铁证，实现舆论反杀"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "和解无过程：禁止两个儿子突然悔悟痛哭流涕求得原谅，必须保持其自私本性直到最后被惩罚",
+      "苦情堆砌无反击：林婉的每一次忍受必须有对应的内心独白或暗中行动（如记账、取证），不能纯粹受虐",
+      "长辈偏心无任何历史成因：婆婆的偏心必须是'战术性'的，要有细节支撑她是在试探而非真的糊涂"
+    ]
+  }
+}

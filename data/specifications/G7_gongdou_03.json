@@ -1,0 +1,522 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "凤印有毒",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G7_gongdou_03",
+  "genre_id": "G7",
+  "logline": "被废黜的冷宫才人借回宫侍疾之机，在太后药碗中重现当年陷害自己的“断肠草”，以此逼出真凶并夺回后位。",
+  "audience_promise": [
+    "智斗：利用药理与礼制漏洞进行高智商反杀，非暴力宫斗",
+    "位分升降：从冷宫罪奴到执掌凤印的极致权力位移",
+    "反将一军：设局者以为胜券在握，实则每一步都在主角计算中"
+  ],
+  "characters": [
+    {
+      "id": "shen_wan",
+      "name": "沈晚",
+      "role_type": "protagonist",
+      "persona": "24岁，前昭仪，现冷宫罪奴。表面恭顺卑微，实则精通本草与人心。为洗清家族冤屈和自身污名，不惜以命做饵。",
+      "voice": "极度克制，语速缓慢，多用敬语但暗藏机锋。句式短促，常在句尾留白，不直接反驳，而是用事实让对方自我怀疑。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈晚并未真的中毒失声，当年的哑药是假，她一直在装哑以麻痹敌人，等待最佳反击时机",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        },
+        {
+          "content": "太后所患并非急症，而是慢性中毒，下毒者正是现任皇后背后的家族",
+          "known_by": [
+            "shen_wan",
+            "gu_yanzhi"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "queen_xiao",
+      "name": "萧皇后",
+      "role_type": "antagonist",
+      "persona": "28岁，出身世家，傲慢且控制欲强。视沈晚为眼中钉，认为权力源于血统而非才智。",
+      "voice": "语调上扬，习惯使用反问句和命令式口吻。喜欢用‘本宫’自称，词汇华丽但空洞，常通过贬低他人来确立权威。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "萧家财政已濒临崩溃，急需通过掌控后宫来挪用国库填补亏空",
+          "known_by": [
+            "queen_xiao",
+            "xiao_cheng"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "gu_yanzhi",
+      "name": "顾言之",
+      "role_type": "supporting",
+      "persona": "30岁，太医院院判，墙头草。医术高超但贪财怕事，在皇后与沈晚之间摇摆，最终被沈晚的药理知识折服。",
+      "voice": "谨慎圆滑，说话喜欢留余地（‘依微臣看……’‘或许……’）。涉及专业术语时语速加快，面对权贵时语气虚浮。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "xiao_cheng",
+      "name": "萧诚",
+      "role_type": "ally",
+      "persona": "26岁，禁军统领，皇后的弟弟。愚忠且冲动，是皇后手中的刀，也是沈晚突破的软肋。",
+      "voice": "粗犷直接，句子简短有力，缺乏修饰。情绪激动时会爆粗口或重复关键词。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_wan",
+      "b": "queen_xiao",
+      "type": "仇敌/前主仆",
+      "initial_state": "皇后视沈晚为蝼蚁，沈晚视皇后为猎物"
+    },
+    {
+      "a": "shen_wan",
+      "b": "gu_yanzhi",
+      "type": "利用与被利用",
+      "initial_state": "顾言之奉命监视沈晚，沈晚试图策反顾言之"
+    },
+    {
+      "a": "queen_xiao",
+      "b": "xiao_cheng",
+      "type": "姐弟/上下级",
+      "initial_state": "皇后绝对掌控，萧诚盲目服从"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "重返宫廷：沈晚以唯一懂‘古法煎药’为由被召回，在御前立下军令状，并在第一碗药中埋下伏笔。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "太后病危，太医束手无策。沈晚在冷宫指出药方中的配伍禁忌，被皇帝特许回宫试药。",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "萧皇后当众羞辱沈晚，要求若治不好便赐死。沈晚平静接受，并请求由顾言之监药。",
+          "assigned_to": "queen_xiao"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "沈晚煎药时，故意加入了一味看似无关但会与后续药物产生反应的‘引子’，顾言之未察觉异常。",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：冷宫破窗透进风雪，沈晚看着手中发黑的药渣，冷笑一声：‘这方子，少了一味魂。’门外传来尖细嗓音：‘沈才人，陛下宣您回宫。’",
+      "ending_cliffhanger_requirement": "沈晚端药入殿，太后饮下后突然剧烈咳嗽，吐出一口黑血。萧皇后惊呼：‘你果然下毒！’沈晚却低头轻笑，不语。",
+      "emotional_beat": "压抑后的爆发前奏"
+    },
+    {
+      "episode_no": 2,
+      "goal": "危机化解与初步反击：证明黑血是排毒而非中毒，同时揭露顾言之曾被收买，动摇皇后阵营。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "沈晚指出黑血是体内积郁已久的毒素排出，并当场演示药理反应，顾言之被迫承认之前的诊断失误。",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "沈晚私下会见顾言之，点破他收受萧家贿赂的证据，但不揭穿，只要求他配合演一出戏。",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "萧诚带人搜查沈晚住所，企图寻找‘毒药’，却只找到一本普通的《本草纲目》，无功而返。",
+          "assigned_to": "xiao_cheng"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：太医们围着那口黑血争论不休，沈晚跪在阶下，指尖轻轻敲击地面，节奏竟与太后逐渐平稳的心跳一致。",
+      "ending_cliffhanger_requirement": "深夜，顾言之偷偷潜入沈晚寝宫，递给她一包粉末：‘这是你要的断肠草提取物，但皇后已经盯上我了。’沈晚接过，眼神冰冷：‘不够，要更烈一点。’",
+      "emotional_beat": "惊险的博弈"
+    },
+    {
+      "episode_no": 3,
+      "goal": "真相揭示与身份反转：沈晚开口说话，震惊四座，并指出真正的下毒者是萧家，将计就计引诱萧诚入局。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "太后病情反复，萧皇后指控沈晚用巫术。沈晚当众开口，声音清亮，揭露自己装哑三年的真相，震惊全场。",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "沈晚拿出证据，证明太后所中之毒源自萧家进贡的‘安神香’，而解药需要一种罕见的‘血竭’。",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "沈晚故意将‘血竭’藏在萧诚必经之路，诱导萧诚销毁证据，实则让顾言之暗中记录。",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：萧皇后举起玉如意正要砸向沈晚，一声清晰的‘住手’从角落传来。满殿死寂，所有人转头看向那个被认为哑了三年的女人。",
+      "ending_cliffhanger_requirement": "萧诚慌忙中打翻了藏有血竭的盒子，顾言之从阴影中走出，手中拿着记录簿：‘萧统领，这可是欺君之罪。’萧诚拔剑相向，镜头定格在剑尖距顾言之喉咙一寸处。",
+      "emotional_beat": "高能反转与爽感"
+    },
+    {
+      "episode_no": 4,
+      "goal": "绝境反扑：萧家抛出沈父通敌伪证试图翻盘，沈晚陷入孤立无援，必须在皇帝面前自证清白并彻底击溃萧家心理防线。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "萧皇后呈上沈父‘通敌’书信，皇帝震怒，收回沈晚协理六宫之权，将其禁足。",
+          "assigned_to": "queen_xiao"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "沈晚在禁足中通过顾言之传递消息，指出书信纸张为近年新产，而沈父三年前已逝，且墨迹遇水即化，乃伪造。",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "沈晚要求当殿验纸，并暗示萧家挪用国库导致边防军饷短缺，才是真正通敌诱因，直击萧皇后死穴。",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：禁足令下，沈晚被推入湿冷柴房。窗外传来萧皇后得意的笑声：‘沈晚，这次你连翻身的机会都没有了。’",
+      "ending_cliffhanger_requirement": "金銮殿上，沈晚将伪造书信浸入水中，墨迹消散露出底纹‘户部专用’。皇帝目光转向面色惨白的萧皇后：‘解释一下？’",
+      "emotional_beat": "至暗时刻后的绝地反击"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极清算：萧家罪行全面曝光，沈晚重获封号并执掌凤印，但发现顾言之另有图谋，留下续作隐患。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "萧诚在压力下供出萧家挪用国库填补亏空的真相，萧皇后被废，打入冷宫。",
+          "assigned_to": "xiao_cheng"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "皇帝下令彻查萧家，沈晚因救驾有功且洗清家族冤屈，被封为贵妃，代掌六宫，接过凤印。",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "沈晚独坐凤位，发现凤印底部刻着‘债未还清’，抬头望向窗外，顾言之把玩着萧家徽章消失在夜色中。",
+          "assigned_to": "gu_yanzhi"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：萧皇后披头散发被拖出大殿，死死盯着高台上的沈晚：‘你以为你赢了？这后宫就是个吃人的窟窿！’",
+      "ending_cliffhanger_requirement": "沈晚抚摸凤印底部的刻字，嘴角勾起一抹冷意。镜头拉远，顾言之在宫墙阴影中对另一神秘人低语：‘鱼儿已入网，下一步该收线了。’",
+      "emotional_beat": "胜利的代价与新的悬念"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_mute_secret",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集沈晚被称作‘哑巴才人’且全程沉默 → 第3集当众开口说话，揭示装哑是为了麻痹敌人并暗中调查"
+    },
+    {
+      "thread_id": "t2_poison_source",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集顾言之交付‘断肠草提取物’作为诱饵 → 第4集揭示该提取物实为检测萧家毒源及伪造书信的关键试剂，反向锁定罪证"
+    },
+    {
+      "thread_id": "t3_gu_betrayal",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第2集顾言之被沈晚拿捏把柄被迫合作 → 第5集结尾暗示顾言之另有主子，并未完全忠诚，为续作铺垫"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角依靠现代化学知识解决古代毒药问题（必须使用中医本草逻辑）",
+      "反派在没有明确动机的情况下主动暴露破绽（所有失误必须有前置诱导）",
+      "位分称呼混乱（如妃嫔自称‘我’而非‘臣妾’，或对皇帝称呼不当）"
+    ]
+  }
+}

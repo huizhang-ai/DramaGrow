@@ -1,0 +1,503 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "扫地僧是千亿董事",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "initial_state": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string"
+          },
+          "emotional_beat": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer"
+        },
+        "episode_lines_max": {
+          "type": "integer"
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "series_id": "G1_nixi_02",
+  "genre_id": "G1",
+  "logline": "被误认为保洁员的首席技术官在年会遭高管羞辱并逼其下跪，他拨通一个电话，集团全球董事连夜包机赶回现场只为给他点烟。",
+  "audience_promise": [
+    "身份反差：穿着工装的底层劳动者 vs 掌握公司命脉的幕后缔造者",
+    "打脸时刻：势利眼高管引以为傲的'靠山'见到主角后当场吓瘫",
+    "尊严修复：主角不动手，仅凭气场和层级压制让反派自我毁灭"
+  ],
+  "characters": [
+    {
+      "id": "lin_chen",
+      "name": "林尘",
+      "role_type": "protagonist",
+      "persona": "28岁，集团创始人兼CTO，因厌倦权斗隐姓埋名做基层运维。外表邋遢沉默，实则掌控核心代码权限。性格冷冽，不怒自威。",
+      "voice": "极简主义，惜字如金。常用短句（'嗯'、'不行'、'滚'）。语速缓慢但极具压迫感，从不提高音量，习惯用技术术语降维打击（'你的逻辑有漏洞'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林尘拥有集团最高权限'上帝密钥'，可一键冻结所有高管资产及账号",
+          "known_by": [
+            "lin_chen",
+            "zhao_si"
+          ],
+          "must_stay_hidden_until_episode": 3
+        },
+        {
+          "content": "林尘是集团真正的控股人，现任CEO只是他的代持代理人",
+          "known_by": [
+            "lin_chen"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "wang_kun",
+      "name": "王坤",
+      "role_type": "antagonist",
+      "persona": "35岁，营销副总，暴发户心态。靠拍马屁上位，极度鄙视技术人员和底层员工。嚣张跋扈，以践踏他人自尊为乐。",
+      "voice": "喧哗取宠，语速快且密集。喜欢使用反问句和命令式口吻（'你算老几？'、'给我擦干净！'）。口头禅是'在这个公司，我说的话就是规矩'，笑声刺耳。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "su_qing",
+      "name": "苏晴",
+      "role_type": "ally",
+      "persona": "26岁，前台接待，林尘的邻居兼唯一朋友。善良柔弱但原则性强，是唯一在林尘落魄时给予尊重的人。",
+      "voice": "温和谦逊，略带怯意。常用敬语（'请您'、'不好意思'）。情绪激动时会结巴，但在维护林尘时语气会变得异常坚定简短。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "zhao_si",
+      "name": "赵四",
+      "role_type": "supporting",
+      "persona": "50岁，集团资深保安队长，曾是林尘创业初期的保镖。知晓林尘真实身份，表面唯唯诺诺，实则在暗中观察并等待时机出手。",
+      "voice": "市井气重，圆滑世故。对上级谄媚（'是是是'），对下级呵斥。但在面对林尘时，会使用极低声量的尊称（'先生'、'您看...'），带有旧式江湖切口。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "赵四手里握有林尘当年的授勋章和紧急联络专线",
+          "known_by": [
+            "zhao_si",
+            "lin_chen"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_chen",
+      "b": "wang_kun",
+      "type": "下属与上司（表象）/ 创始人与篡位者（实质）",
+      "initial_state": "王坤单方面碾压羞辱，林尘冷漠无视，张力在于王坤不断试探底线"
+    },
+    {
+      "a": "lin_chen",
+      "b": "su_qing",
+      "type": "邻里/知己",
+      "initial_state": "苏晴单方面照顾林尘，林尘默默守护苏晴不受职场骚扰"
+    },
+    {
+      "a": "lin_chen",
+      "b": "zhao_si",
+      "type": "主仆（旧）/ 陌生人与保安（新）",
+      "initial_state": "赵四认出林尘但不敢相认，林尘示意赵四保持沉默，两人形成默契的观察同盟"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "建立极致压抑：林尘被诬陷偷窃并被迫在全公司面前下跪，苏晴挺身而出被连累，林尘启动反击程序。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "年会现场，王坤故意将红酒泼在林尘工装上，诬陷其偷窃贵宾手表",
+          "assigned_to": "wang_kun"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "王坤逼迫林尘下跪认错，否则开除并报警；苏晴冲出来挡在林尘身前求情，被王坤推搡",
+          "assigned_to": "wang_kun"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林尘平静地看着王坤，拿出手机拨通一个号码，只说了一句：'三分钟，我要看到结果'",
+          "assigned_to": "lin_chen"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写一只昂贵的皮鞋踩在林尘满是油污的手背上，王坤的声音画外音：'保洁就该有保洁的样子，跪下舔干净。'",
+      "ending_cliffhanger_requirement": "林尘挂断电话，抬头冷笑。此时会场大门紧闭，窗外突然传来直升机螺旋桨的巨大轰鸣声，所有人的手机同时收到一条红色预警短信。",
+      "emotional_beat": "屈辱至极后的诡异平静"
+    },
+    {
+      "episode_no": 2,
+      "goal": "危机升级与伏笔铺设：外部救援受阻，王坤变本加厉，赵四暗中传递关键信物，林尘接管系统控制权。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "直升机因空管原因未能立即降落，王坤嘲笑林尘装神弄鬼，加重惩罚要求苏晴陪酒谢罪",
+          "assigned_to": "wang_kun"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "赵四在维持秩序时，假装摔倒，将一个黑色的老旧U盘塞进林尘口袋，并低语：'钥匙在老地方'",
+          "assigned_to": "zhao_si"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林尘插入U盘，大屏幕突然黑屏，随即出现一行绿色代码：'系统接管中...上帝密钥已激活'",
+          "assigned_to": "lin_chen"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：王坤把酒杯砸在苏晴脚边，碎片飞溅。林尘的手指在手机屏幕上悬停，眼神从死寂转为锐利。",
+      "ending_cliffhanger_requirement": "大屏幕上的代码迅速滚动，王坤的手机突然发烫冒烟，他惊恐地发现银行卡余额正在归零，而林尘缓缓站起身，整理了一下衣领。",
+      "emotional_beat": "危机逼近的紧张感"
+    },
+    {
+      "episode_no": 3,
+      "goal": "第一重反转（局部打脸）：区域总裁到场欲镇压，却因识别出“上帝密钥”而对林尘毕恭毕敬，王坤世界观初裂。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "区域总裁李总匆忙赶到，王坤立刻告状要求严惩林尘，李总本想配合王坤演戏",
+          "assigned_to": "wang_kun"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "李总瞥见大屏上的密钥代码和林尘手中的U盘，脸色煞白，直接一巴掌扇在王坤脸上制止其叫嚣",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "李总颤抖着向林尘鞠躬：'老板，我来晚了'。全场哗然，王坤瘫软在地但仍不知林尘真实身份，只以为是更高层的大佬",
+          "assigned_to": "lin_chen"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：李总气喘吁吁地冲进会场，王坤满脸堆笑迎上去：'李总，这疯子冒充高层...'话音未落，李总的眼神越过他，死死盯着角落里的林尘。",
+      "ending_cliffhanger_requirement": "林尘没有理会李总，而是走向苏晴，轻声问：'刚才他说让你陪酒？' 此时，会场外传来整齐划一的脚步声，数十名黑衣保镖列队入场，封锁出口。",
+      "emotional_beat": "爽感爆发与权力倒置"
+    },
+    {
+      "episode_no": 4,
+      "goal": "终极揭秘（身份确认）：全球董事团现身，揭示林尘创始人身份，王坤彻底绝望，清算开始。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "为首的白发老者（全球董事）推开李总，径直走到林尘面前，单膝跪地呈上文件：'董事长，这是您要的全球并购案签字页'",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "林尘公开宣布撤销王坤一切职务并追究法律责任，揭露王坤多年来侵吞公款的证据（由系统自动生成）",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "王坤试图逃跑被赵四制服，林尘脱下工装外套披在苏晴身上，准备离场",
+          "assigned_to": "lin_chen"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：保镖分开人群，一位白发苍苍的老者无视周围惊愕的目光，快步走向那个穿着脏兮兮工装的年轻人。",
+      "ending_cliffhanger_requirement": "林尘坐进劳斯莱斯，车窗摇下，他对呆若木鸡的王坤最后说了一句：'对了，那表是我十岁时扔着玩的。' 车门关闭，引擎轰鸣离去。",
+      "emotional_beat": "彻底的尊严修复与尘埃落定"
+    },
+    {
+      "episode_no": 5,
+      "goal": "余波与新秩序：处理后续影响，确立苏晴的新地位，林尘回归幕后但留下新的权力悬念。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "次日，王坤被警方带走的新闻刷屏，公司内部进行大清洗，李总主动向苏晴道歉并提拔她为总裁助理",
+          "assigned_to": "su_qing"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "苏晴拒绝升职，选择辞职去寻找林尘，她在林尘的旧办公室发现了一张两人小时候的合影，暗示更深渊源",
+          "assigned_to": "su_qing"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林尘在山顶别墅看着监控中的苏晴，赵四询问是否要相认，林尘掐灭烟头：'再等等，仇家还没全露面'",
+          "assigned_to": "lin_chen"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：阳光洒在整洁的前台，苏晴看着手机上王坤被捕的新闻，周围同事投来敬畏又讨好的目光，她却感到一阵空虚。",
+      "ending_cliffhanger_requirement": "林尘转身走入阴影，身后屏幕亮起，显示着另一家竞争对手公司的标志，字幕浮现：'游戏才刚刚开始。'",
+      "emotional_beat": "温情后的悬疑铺垫"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_ukey",
+      "setup_episode": 2,
+      "payoff_episode": 3,
+      "description": "第2集赵四塞给林尘的老旧U盘（看似垃圾） → 第3集成为激活最高权限、震慑区域总裁的关键信物"
+    },
+    {
+      "thread_id": "t2_helicopter",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集结尾的直升机轰鸣声（未落地） → 第4集揭示那是全球董事团的专机队列，因空管原因延迟，最终在第4集全员落地见证"
+    },
+    {
+      "thread_id": "t3_watch",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集王坤诬陷林尘偷窃的'名贵手表' → 第4集林尘随口揭露那是自己童年的玩具，彻底解构反派的价值观"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角主动解释身份（必须通过他人反应或行动侧写展现）",
+      "反派在被实锤后依然无理取闹（必须在证据面前表现出恐惧或崩溃）",
+      "机械降神式救援（所有援助必须源于主角前期的布局或人脉积累，如赵四的伏笔）"
+    ]
+  }
+}

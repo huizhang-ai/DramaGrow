@@ -1,0 +1,527 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "第25帧的邻居",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G5_xuanyi_02",
+  "genre_id": "G5",
+  "logline": "独居剪辑师林浅在修复一段监控视频时，发现自家客厅背景里多出了一个从未见过的男人，而那个男人的脸，竟与刚搬来的完美邻居一模一样。",
+  "audience_promise": [
+    "细思恐极：日常安全空间（家）被入侵的窒息感",
+    "认知颠覆：最信任的目击证据（视频）其实是陷阱",
+    "身份反转：受害者与加害者的立场互换"
+  ],
+  "characters": [
+    {
+      "id": "lin_qian",
+      "name": "林浅",
+      "role_type": "protagonist",
+      "persona": "28岁，自由职业视频剪辑师，患有轻度强迫症和幽闭恐惧倾向。极度依赖逻辑和可视证据，对不可控的人际关系感到焦虑。",
+      "voice": "语速中等偏快，习惯用技术术语隐喻生活（'这画面噪点太高''需要降噪'）；紧张时会无意识重复动词（'不对，不对，这里不对'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林浅三年前曾因疏忽导致一起交通事故逃逸案的关键证据丢失，内心有强烈的赎罪补偿心理，这使她过度解读当下的'线索'",
+          "known_by": [
+            "lin_qian"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "gu_yan",
+      "name": "顾言",
+      "role_type": "antagonist",
+      "persona": "32岁，新搬来的邻居，社区志愿者，表面温文尔雅、热心助人。实则是高智商跟踪狂，擅长利用心理暗示操控目标。",
+      "voice": "语调平稳柔和，极少使用反问句，喜欢用肯定句给予对方'安全感'（'别怕，我在'）；句尾常带轻微上扬的安抚语气。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "顾言就是视频中出现在林浅家的男人，他通过黑客手段提前植入了那段虚假监控视频，目的是测试林浅的精神稳定性并逐步侵入她的生活",
+          "known_by": [
+            "gu_yan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "顾言知道林浅三年前的肇事逃逸秘密，并以此作为潜在控制筹码",
+          "known_by": [
+            "gu_yan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "ally",
+      "persona": "35岁，片区民警，林浅的青梅竹马。务实、粗糙，不相信玄学和过度解读，只相信物理证据和现场勘查。",
+      "voice": "短句为主，常用命令式或祈使句（'把门打开''别动'）；口头禅是'讲人话'；对林浅的焦虑表现出不耐烦但保护的矛盾态度。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    },
+    {
+      "id": "su_wan",
+      "name": "苏婉",
+      "role_type": "supporting",
+      "persona": "29岁，林浅的前室友，现住在隔壁楼栋。八卦、敏感，是社区信息的集散地，也是顾言用来制造'群体证言'的工具人。",
+      "voice": "语速极快，信息密度低，喜欢用夸张形容词（'吓死人''绝了'）；句尾常带疑问词寻求认同（'是吧？' '对吧？'）。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "苏婉收过顾言送的昂贵礼物，因此在社区群里多次无意散播'顾言是好人'的言论，误导舆论",
+          "known_by": [
+            "su_wan",
+            "gu_yan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_qian",
+      "b": "gu_yan",
+      "type": "邻居/猎手与猎物",
+      "initial_state": "林浅对顾言保持礼貌距离但潜意识警惕，顾言对林浅表现出完美的关怀与控制欲"
+    },
+    {
+      "a": "lin_qian",
+      "b": "chen_mo",
+      "type": "青梅竹马/警民",
+      "initial_state": "林浅依赖陈默的专业判断，陈默认为林浅神经过敏但出于责任保护她"
+    },
+    {
+      "a": "gu_yan",
+      "b": "su_wan",
+      "type": "利用与被利用",
+      "initial_state": "表面友好的邻里关系，实则顾言在通过苏婉监控林浅的动态"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "建立异常：林浅发现视频中的'幽灵邻居'，现实中的顾言登场，制造'既视感'恐怖。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "林浅逐帧修复一段老旧家用监控，在第25帧发现沙发后站着一个黑影，面部模糊但身形熟悉",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "门铃响，新邻居顾言送来自制饼干，林浅抬头瞬间惊觉顾言的身形与视频中黑影完全重合",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林浅试图回忆是否见过顾言，顾言温和地表示'我们上周在电梯见过，你当时在看手机'"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：电脑屏幕特写，进度条拉到99%，画面突然卡顿，放大后的像素块中，一只眼睛正透过沙发缝隙直视镜头。",
+      "ending_cliffhanger_requirement": "林浅关掉电脑去倒水，回头发现桌上的饼干盒盖子上，印着一枚清晰的指纹，形状与她刚才在视频里看到的黑影手部轮廓一致。",
+      "emotional_beat": "疑惧"
+    },
+    {
+      "episode_no": 2,
+      "goal": "孤立主角：林浅寻求盟友，但证据被瓦解，顾言的完美形象让她显得像个疯子。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "林浅找陈默查看视频，陈默指出视频元数据被修改过，可能是恶作剧或合成，不予立案",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "林浅向苏婉打听顾言，苏婉展示顾言在社区做的公益照片，证明顾言一直是个'透明好人'",
+          "assigned_to": "su_wan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林浅回家发现门锁有细微划痕，顾言站在门口微笑着问：'你的锁好像坏了，我帮你修？'"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：派出所大厅，陈默把打印出的视频截图扔在桌上：'这是AI换脸软件就能做出来的东西，林浅，你最近是不是太累了？'",
+      "ending_cliffhanger_requirement": "顾言伸手接过林浅手中的钥匙，指尖轻轻划过她的掌心，低声说：'别担心，我会看着你的。'林浅僵在原地，不敢抽回手。",
+      "emotional_beat": "无助与被围困"
+    },
+    {
+      "episode_no": 3,
+      "goal": "认知崩塌：林浅找到顾言的破绽，却被顾言反咬一口，陷入'精神失常'的社会性死亡危机。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "林浅潜入顾言丢弃的垃圾，找到一张撕碎的旧照片，背面写着林浅的名字和日期（三年前）",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "林浅当众质问顾言，顾言不再伪装，拿出手机播放一段录音：林浅在梦游时邀请他进屋的声音",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "苏婉在社区群直播此事，邻居们围观指责林浅骚扰好人，陈默赶到看到林浅拿着剪刀对峙顾言，误会加深",
+          "assigned_to": "su_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：暴雨夜，林浅戴着橡胶手套翻检楼下垃圾桶，闪电照亮了一张湿透的照片一角，那是她三年前丢失的驾照。",
+      "ending_cliffhanger_requirement": "救护车门上，林浅透过玻璃看到顾言站在雨中，对着车窗做了一个'嘘'的手势，口型是：'游戏才刚开始。'",
+      "emotional_beat": "绝望与自我怀疑"
+    },
+    {
+      "episode_no": 4,
+      "goal": "绝地反击：林浅利用专业技能破解顾言的心理操控，揭露其伪造证据链的手法，并坦白自身罪疚以换取信任。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "林浅在医院冷静下来，回忆起视频中的'第25帧'其实是顾言植入的广告代码触发点，她反向追踪到顾言的云端备份",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "林浅向陈默全盘托出三年前的肇事逃逸心结，解释自己为何对'证据'如此执念，陈默选择相信并协助她取证",
+          "assigned_to": "lin_qian"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林浅在直播中公开顾言的云端文件夹，里面全是偷拍她的视频和伪造的证据链，顾言的人设瞬间崩塌",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：病房电视新闻播报'某小区发生非法入侵案'，林浅拔掉输液针头，眼神从迷茫变得锐利如刀。",
+      "ending_cliffhanger_requirement": "顾言被捕前对林浅说：'你以为你赢了？那段车祸视频也是我删的，我们是一类人。'林浅震惊，手中紧握的手机滑落。",
+      "emotional_beat": "觉醒与惨胜"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终局清算：林浅直面过去的罪责，彻底切断顾言的控制，恢复生活秩序但留下永久创伤印记。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "警方根据林浅提供的云端数据，找回了三年前被删除的原始车祸监控，林浅主动投案自首承担法律责任",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "顾言在看守所得知林浅自首，精心设计的'共同犯罪者'心理同盟破裂，他失去了最后的控制乐趣",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林浅服刑期满或取保候审期间（视法律设定而定，此处简化为回归社区），搬离旧居，在新家安装监控时，习惯性检查第25帧",
+          "assigned_to": "lin_qian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：法庭外，阳光刺眼，林浅摘下墨镜，第一次没有回避陈默的目光，轻声说：'谢谢你还愿意做我的证人。'",
+      "ending_cliffhanger_requirement": "林浅坐在电脑前删除所有关于顾言的文件，屏幕黑掉前最后一秒，反射出她身后书架上，多出了一张她和顾言的合影（不知何时被放上去的，暗示顾言仍有同伙或后手）。",
+      "emotional_beat": "释然与余悸"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_video_frame",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集视频中异常的'第25帧' → 第4集揭示这是顾言植入的后门程序触发点，也是林浅反击的密钥"
+    },
+    {
+      "thread_id": "t2_car_accident",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集林浅对'证据丢失'的潜意识焦虑（未明说） → 第4集顾言揭露他当年删改了林浅的车祸监控 → 第5集林浅找回原始证据并自首，完成人物弧光"
+    },
+    {
+      "thread_id": "t3_cookie_box",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集饼干盒上的指纹 → 第3集林浅在顾言垃圾中找到带有同样指纹的旧照片，确认顾言早在三年前就关注她"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角在没有技术支撑的情况下凭空破解黑客加密（必须体现剪辑师的专业技能）",
+      "反派动机仅为'变态喜欢'而无深层利益或心理控制逻辑",
+      "警察角色完全降智，对明显线索视而不见（陈默必须基于现有证据做出合理判断）"
+    ]
+  }
+}

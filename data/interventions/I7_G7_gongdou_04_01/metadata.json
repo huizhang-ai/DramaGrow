@@ -1,0 +1,9 @@
+{
+  "sample_id": "I7_G7_gongdou_04_01",
+  "series_id": "G7_gongdou_04",
+  "split": "dev",
+  "intervention_type": "I7",
+  "modified_episodes": [
+    4
+  ]
+}

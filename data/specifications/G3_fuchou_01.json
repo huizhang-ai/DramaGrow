@@ -1,0 +1,529 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "替身新娘的死亡请柬",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G3_fuchou_01",
+  "genre_id": "G3",
+  "logline": "重生回到被继母卖给豪门冲喜的前夜，她不再逃跑，而是微笑着穿上那件染血的嫁衣，把原本要送给她自己的断头饭，端到了仇人儿子的面前。",
+  "audience_promise": [
+    "现世报：反派引以为傲的权势与迷信，成为绞杀他们的绳索",
+    "布局收网：主角利用反派的恐惧心理，步步诱导其自乱阵脚",
+    "真相大白：当年母亲‘意外’坠楼的监控录像在婚礼现场公放"
+  ],
+  "characters": [
+    {
+      "id": "shen_qing",
+      "name": "沈清",
+      "role_type": "protagonist",
+      "persona": "22岁，表面是温顺怯懦的私生女，实则是重生归来的复仇者。前世被继母下药送给瘫痪暴戾的陆家大少冲喜，婚后受尽折磨致死。今生冷静理智，擅长伪装柔弱以降低敌人警惕。",
+      "voice": "极度克制，语速缓慢轻柔，常用敬语和示弱句式（'我不懂''您别生气'）；内心独白时转为冷冽短句，充满逻辑性。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈清已重生，知晓陆宴臣并未真瘫痪，且陆家正在寻找当年的肇事逃逸真凶以掩盖商业丑闻",
+          "known_by": [
+            "shen_qing"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "沈清手中握有继母当年伪造母亲遗嘱的原始录音笔（藏在发卡里）",
+          "known_by": [
+            "shen_qing"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "antagonist",
+      "persona": "45岁，沈清继母，沈氏集团实际掌权人。贪婪、迷信、控制欲极强。为了挽救公司资金链，决定将沈清卖给陆家冲喜，并计划事后除掉沈清以独吞沈家遗产。",
+      "voice": "尖锐急促，习惯用命令式口吻，喜欢重复关键词强调权威（'听话''我是为你好'）；面对上位者时瞬间切换为谄媚的高音调。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林婉并未真正解决公司财务亏空，而是挪用公款填补，急需陆家的注资协议签字",
+          "known_by": [
+            "lin_wan",
+            "lu_yan"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "lu_yan",
+      "name": "陆宴臣",
+      "role_type": "ally",
+      "persona": "28岁，陆家大少爷，外界传闻因车祸瘫痪且性格暴虐。实则双腿无碍，一直在装病调查家族内部叛徒。对沈清的接近持怀疑态度，后被其智慧吸引成为合作者。",
+      "voice": "慵懒低沉，带有压迫感，常用反问句和讽刺语调（'有趣''继续编'）；只有在独处或面对沈清真心时刻，语气才会变得平稳直接。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "陆宴臣早已识破林婉的骗局，故意配合演戏是为了引出沈清背后的沈氏账本",
+          "known_by": [
+            "lu_yan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "shen_yue",
+      "name": "沈悦",
+      "role_type": "supporting",
+      "persona": "20岁，林婉亲生女儿，沈清同父异母的妹妹。天真愚蠢，嫉妒心强，被母亲当作捧在手心的公主，也是沈清复仇计划中的‘刀’。",
+      "voice": "娇纵任性，语速快，情绪化表达多，喜欢使用感叹词和网络流行语；被戳穿谎言时会结巴。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_qing",
+      "b": "lin_wan",
+      "type": "继母女/仇敌",
+      "initial_state": "表面孝顺服从，实则沈清已在心中判处林婉死刑"
+    },
+    {
+      "a": "shen_qing",
+      "b": "lu_yan",
+      "type": "未婚夫妻/盟友",
+      "initial_state": "互相试探的猎手与猎物，沈清主动入局，陆宴臣静观其变"
+    },
+    {
+      "a": "lin_wan",
+      "b": "shen_yue",
+      "type": "母女",
+      "initial_state": "林婉溺爱并利用沈悦转移视线，沈悦对沈清充满敌意但易被操控"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立复仇动机与初步布局：沈清接受婚约，反向给林婉下套，让其以为计划通顺。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "闪回前世沈清被陆家暴打致死的惨状，切回现实，林婉拿着婚前协议逼沈清签字",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "沈清不仅签字，还主动提出要在婚礼上穿母亲当年的嫁衣（实则为触发陆家禁忌），林婉大喜过望",
+          "assigned_to": "shen_qing"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "沈清暗中将沈悦的安眠药换成泻药，并伪造了一份沈悦‘怀孕’的假体检单放在林婉桌上",
+          "assigned_to": "shen_qing"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：前世记忆碎片——沈清满脸是血被拖出婚房，耳边是林婉冷笑‘赔钱货就该这么用’；镜头猛地拉回，沈清在镜子前缓缓涂上正红色口红。",
+      "ending_cliffhanger_requirement": "林婉看着桌上的‘怀孕’体检单狂喜，准备拿此要挟陆家加价；镜头下移，沈清在门缝后冷冷注视，手里捏着一张真正的诊断书：林婉患有早期胃癌，需长期服药，而药瓶已被沈清换成了维生素。",
+      "emotional_beat": "隐忍后的第一刀"
+    },
+    {
+      "episode_no": 2,
+      "goal": "深入虎穴：沈清进入陆家，与陆宴臣首次正面交锋，建立微妙同盟。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "婚礼前夜，沈清独自前往陆家老宅‘探路’，遭遇坐在轮椅上的陆宴臣",
+          "assigned_to": "shen_qing"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "陆宴臣试探沈清是否林家派来的间谍，沈清直接点破他腿疾是装的，并提出交易：她帮他对付林家，他提供庇护",
+          "assigned_to": "lu_yan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林婉带沈悦来陆家送嫁妆，沈悦当众羞辱沈清，沈清故意摔倒引发陆宴臣‘失控’咆哮，吓退林婉母女",
+          "assigned_to": "shen_qing"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：陆家阴森的大厅，轮椅滚动的声音逼近。沈清没有后退，反而上前一步，伸手按住了陆宴臣紧握扶手的手背。",
+      "ending_cliffhanger_requirement": "陆宴臣凑近沈清耳边低语：‘你比我想象的更疯。’此时，林婉在门外通过窃听器听到了一切，脸色骤变，她意识到沈清可能已经倒戈。",
+      "emotional_beat": "极限拉扯的张力"
+    },
+    {
+      "episode_no": 3,
+      "goal": "矛盾激化：林婉狗急跳墙试图毁掉婚礼，沈清将计就计引出关键证据。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "林婉派人偷走沈清的母亲遗物（发卡里的录音笔未被发现），并散布沈清精神失常的谣言",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "沈悦因‘怀孕’假消息被陆家退回，林婉愤怒之下殴打沈悦，沈清‘无意’中录下林婉承认当年推沈母下楼的全过程",
+          "assigned_to": "shen_qing"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "婚礼当天，沈清穿着染血（道具）的嫁衣登场，全场哗然。林婉冲上台要打人，被陆宴臣拦下",
+          "assigned_to": "shen_qing"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：暴雨夜，林婉疯狂翻找沈清房间，嘴里念叨‘必须找到那个东西’。镜头给到床头柜夹层，录音笔的红灯微微闪烁了一下又熄灭。",
+      "ending_cliffhanger_requirement": "婚礼台上，大屏幕突然黑屏，随后播放出一段模糊的监控视频——正是十年前沈母坠楼前，林婉在露台与人争执的画面。林婉尖叫着去拔电源，却被沈清一把抓住手腕：‘妈，这出戏才刚开始。’",
+      "emotional_beat": "高潮前的暴风雨"
+    },
+    {
+      "episode_no": 4,
+      "goal": "绝境反转：林婉抛出杀手锏指控沈清伪造证据，陆宴臣“背叛”沈清，实则完成最终收网。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "林婉拿出伪造的沈清‘精神病院就诊记录’和‘勒索信’，指控视频是AI合成，现场舆论瞬间逆转，宾客指责沈清",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "陆宴臣当众宣布解除婚约，并将沈清推向警察方向，看似抛弃；实则通过耳麦告知沈清‘鱼已入网，坚持住’",
+          "assigned_to": "lu_yan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "沈清不辩驳，只是平静地看向林婉胃部方向。林婉突然胃痛剧烈发作倒地，急救人员到场发现她服用的‘救命药’全是维生素",
+          "assigned_to": "shen_qing"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林婉举着文件的手在颤抖，但脸上挂着胜利者的狞笑。她对着麦克风大喊：‘大家看清楚了，这是个疯子！’",
+      "ending_cliffhanger_requirement": "救护车鸣笛声中，林婉被抬上担架，她惊恐地发现沈清正站在车旁，手里晃着那瓶被调包的药，轻声说：‘胃疼吗？这只是开胃菜。’",
+      "emotional_beat": "至暗时刻的绝地反击"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极收网：真相大白，林婉入狱，沈清夺回一切，与陆宴臣确立新关系。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "医院审讯室，林婉因无法忍受剧痛且药物失效，心理防线崩溃，供出挪用公款和杀人真相；警方同步展示从沈清发卡云端恢复的清晰录音",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "沈悦崩溃揭发林婉一直给她吃抑制发育的药物以防她争产，母女情彻底破裂，沈悦作为证人指证林婉",
+          "assigned_to": "shen_yue"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "尘埃落定，沈清站在沈氏集团大厦顶层。陆宴臣走来，递给她一份新的合作协议——不是联姻，是平等合伙人",
+          "assigned_to": "lu_yan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：冰冷的审讯室灯光。林婉蜷缩在椅子上，冷汗浸透衣衫。对面坐着的不是警察，而是拿着平板电脑的沈清。",
+      "ending_cliffhanger_requirement": "沈清转身离开宴会厅，路过一面镜子时停下。镜子里的她身后站着一个黑影（前世害死她的陆家旁支亲戚），黑影轻声说：‘游戏还没结束，大小姐。’沈清回头，冷笑：‘正好，我还没玩够。’",
+      "emotional_beat": "爽感释放与新的悬念"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_recorder",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集沈清将录音笔藏在发卡并故意让林婉发现‘假目标’ → 第5集林婉以为销毁了证据，实则沈清早已云端备份，并在医院审讯室放出清晰版录音作为铁证"
+    },
+    {
+      "thread_id": "t2_legs",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集沈清点破陆宴臣装瘫 → 第4集陆宴臣在‘抛弃’沈清时站立行走推开保镖，展示完全康复的身体，呼应两人的信任建立与战术配合"
+    },
+    {
+      "thread_id": "t3_medicine",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集沈清调换林婉的胃药为维生素 → 第4集林婉在婚礼现场因胃痛发作无法狡辩，身体痛苦导致心理防线松动，为第5集彻底崩溃做铺垫"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角复仇过程依赖巧合或天降神兵（所有反击必须基于主角的前期布局）",
+      "反派在掌握主动权时无逻辑地放水（林婉的每一步失误都应由沈清的诱导或自身贪婪导致）",
+      "法律程序儿戏化（警察出场必须有合理的前置报案或证据提交铺垫，不能凭空抓人）"
+    ]
+  }
+}

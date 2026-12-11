@@ -1,0 +1,244 @@
+{
+  "series_id": "G7_gongdou_04",
+  "genre_id": "G7",
+  "title": "凤印烫手",
+  "logline": "被废贵妃在冷宫靠绣活苟活，却因皇后暴毙被强行召回掌印，她发现那枚凤印里藏着先帝遗诏的拼图——谁拿到拼图，谁就是下一任摄政王。",
+  "audience_promise": [
+    "智斗：利用宫廷礼制漏洞反杀，而非单纯下毒",
+    "位分升降：从冷宫罪奴到代理皇后，再到权倾朝野",
+    "反将一军：敌人送来的'催命符'变成主角的'护身符'"
+  ],
+  "characters": [
+    {
+      "id": "shen_wan",
+      "name": "沈婉",
+      "role_type": "protagonist",
+      "persona": "26岁，前贵妃，现冷宫绣娘。表面温婉顺从、毫无野心，实则心思缜密、擅长借刀杀人。动机是查出家族被诬陷真相并复仇。",
+      "voice": "语速极慢，声线轻柔但字字清晰；极少使用感叹句，常用反问句或陈述句结尾（'娘娘觉得呢？''这规矩，怕是改不得。'）；称呼他人必带尊称，但语气中常含疏离感。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "沈婉早已通过冷宫老太监得知凤印中空，且掌握开启方法",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        },
+        {
+          "content": "沈婉的'死忠'宫女阿翠其实是皇后安插的眼线，但沈婉早已知情并利用其传递假情报",
+          "known_by": [
+            "shen_wan",
+            "empress_dowager"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "xiao_yuran",
+      "name": "萧玉然",
+      "role_type": "antagonist",
+      "persona": "22岁，新晋贵妃，权臣之女。骄纵跋扈，认为权力来自父兄而非皇帝。手段直接粗暴，缺乏耐心。",
+      "voice": "语速快，音调高，习惯用命令式短句（'拖下去''给我查'）；喜欢用夸张的形容词表达情绪（'脏死了''恶心极了'）；常在句尾加语气助词'哼'或'罢了'。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "liu_fei",
+      "name": "柳妃",
+      "role_type": "supporting",
+      "persona": "28岁，中立派代表，太医院院判之妹。典型的墙头草，谁得势便依附谁，但底线是不沾血腥。",
+      "voice": "圆滑世故，说话留三分余地；常用模棱两可的词汇（'或许''未必''听说'）；喜欢在对话中插入无关紧要的家常或养生话题以缓和气氛。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    },
+    {
+      "id": "empress_dowager",
+      "name": "太后",
+      "role_type": "antagonist",
+      "persona": "50岁，实际掌权者。深不可测，视后宫女子为棋子。表面慈爱，实则冷酷无情，目的是维持萧家与前朝平衡。",
+      "voice": "威严沉稳，语速中等偏慢；常用长辈口吻说教（'哀家是为了你好'）；关键决策时话语极少，往往用一个眼神或动作示意。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "太后并非不知凤印秘密，而是故意放出风声测试各方反应",
+          "known_by": [
+            "empress_dowager"
+          ],
+          "must_stay_hidden_until_episode": 5
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_wan",
+      "b": "xiao_yuran",
+      "type": "情敌/政敌",
+      "initial_state": "萧玉然视沈婉为已死的威胁，沈婉视萧玉然为复仇跳板"
+    },
+    {
+      "a": "shen_wan",
+      "b": "empress_dowager",
+      "type": "控制与被控制",
+      "initial_state": "太后利用沈婉制衡萧家，沈婉隐忍待机"
+    },
+    {
+      "a": "xiao_yuran",
+      "b": "liu_fei",
+      "type": "拉拢与被拉拢",
+      "initial_state": "萧玉然试图收买柳妃，柳妃两面逢迎"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "绝境重启：皇后暴毙，沈婉被从冷宫召回暂代凤印，面临萧玉然的当场发难与太后的试探。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "冷宫中，沈婉指尖血珠滴在龙袍金线上，太监宣旨召见，沈婉冷静藏起带血龙袍",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "御前对峙，萧玉然指控沈婉巫蛊咒杀皇后，要求即刻处决",
+          "assigned_to": "xiao_yuran"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "太后以'查清真相'为由，强令沈婉暂掌凤印七日，将其置于风暴中心",
+          "assigned_to": "empress_dowager"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈婉指尖被针扎破，血珠滴在龙袍金线上，门外传来尖细嗓音'沈娘子，接旨'。",
+      "ending_cliffhanger_requirement": "沈婉接过沉甸甸的凤印，抬头看向萧玉然，嘴角微扬：'娘娘这指甲油的颜色，倒是和皇后娘娘棺木上的朱漆一模一样。'",
+      "emotional_beat": "压抑后的惊雷"
+    },
+    {
+      "episode_no": 2,
+      "goal": "借力打力：萧玉然设局陷害沈婉贪污，沈婉利用双面间谍阿翠泄露假账目，诱导柳妃倒戈。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "库房账目出现亏空，证据直指沈婉，萧玉然带刑部查封坤宁宫",
+          "assigned_to": "xiao_yuran"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "沈婉故意向阿翠透露'假账本'位置，阿翠连夜报信给萧玉然",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "柳妃在查账时发现账目牵连萧父私吞军饷，为自保选择向太后揭发萧家",
+          "assigned_to": "liu_fei"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：刑部尚书带着封条闯入坤宁宫，萧玉然坐在主位冷笑：'沈姐姐，这回你还有什么话说？'",
+      "ending_cliffhanger_requirement": "太后看着呈上来的账本副本，眼神冰冷地看向萧玉然：'萧爱卿，你父亲的胆子，似乎比你的还要大。'",
+      "emotional_beat": "惊险的反转"
+    },
+    {
+      "episode_no": 3,
+      "goal": "图穷匕见：沈婉公开凤印暗格秘密，萧玉然狗急跳墙夜闯坤宁宫抢夺，却被沈婉将计就计。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "沈婉深夜撬开凤印底座，取出半张遗诏碎片，故意让阿翠看见",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "萧玉然率禁军包围坤宁宫，声称沈婉窃取国宝，要当场搜身",
+          "assigned_to": "xiao_yuran"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "沈婉当众烧毁'假碎片'，真碎片藏于袖中，萧玉然以为得手放松警惕",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：烛火摇曳，沈婉用簪子轻轻撬动凤印底座，'咔哒'一声轻响，在寂静的夜里格外刺耳。",
+      "ending_cliffhanger_requirement": "萧玉然冲进寝殿，看到火盆中燃烧的纸片，狂笑：'烧了就好！' 沈婉站在阴影中，手中紧握着真正的碎片，轻声说：'娘娘，您烧的，只是废纸。'",
+      "emotional_beat": "生死一线的博弈"
+    },
+    {
+      "episode_no": 4,
+      "goal": "困兽之斗：萧家势力反扑，皇帝病危，太后亮出底牌，沈婉陷入孤立无援的绝境。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "萧父发动兵变封锁皇城，要求交出'妖女'沈婉，否则血洗皇宫",
+          "assigned_to": "xiao_yuran"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "太后拒绝出兵平叛，暗示沈婉交出遗诏可保性命，实则想独吞权力",
+          "assigned_to": "empress_dowager"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "沈婉拒绝交权，被软禁于冷宫原址，看似全盘皆输，实则等待最后时机",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：宫外喊杀声震天，沈婉坐在冷宫破败的窗棂前，细细缝补那件带血的龙袍。",
+      "ending_cliffhanger_requirement": "太后派人送来一碗避子汤和一把匕首：'选一个吧，沈婉。' 沈婉接过匕首，却在袖中摸到了那半张遗诏。",
+      "emotional_beat": "绝望中的坚守"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极清算：沈婉携完整遗诏现身金銮殿，联合忠于皇室的将领扳倒萧家，但也意识到自己只是太后新的棋子。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "沈婉身穿修补好的龙袍现身金銮殿，将手中碎片与太后手中的另一半拼合，公布先帝真意",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "遗诏内容并非立储，而是削藩制衡，萧家失去合法性，禁军倒戈，萧玉然疯癫",
+          "assigned_to": "xiao_yuran"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "太后收回凤印，封沈婉为皇贵妃但剥夺实权，沈婉明白斗争才刚刚开始",
+          "assigned_to": "empress_dowager"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：金銮殿大门轰然打开，沈婉一步步走上台阶，手中的奏折薄如蝉翼，却重如千钧。",
+      "ending_cliffhanger_requirement": "沈婉回到宫中，看着镜中华贵的自己，太后派人送来一碗避子汤。沈婉端起碗，一饮而尽，对着镜子微笑：'这才刚开始。'",
+      "emotional_beat": "胜利的苍凉与新的危机"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_fengyin",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集沈婉接过凤印时的异样手感 → 第3集发现暗格取出一半碎片 → 第5集与太后手中的另一半拼合，揭示完整遗诏"
+    },
+    {
+      "thread_id": "t2_acui",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集阿翠对沈婉的过度关心引起观众怀疑 → 第2集沈婉利用阿翠传递假账本 → 第3集阿翠引萧玉然入局，任务完成后的命运未明（暗示被弃）"
+    },
+    {
+      "thread_id": "t3_longpao",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集沈婉修补的带血龙袍 → 第4集冷宫中再次缝补 → 第5集沈婉穿着这件象征'受难与重生'的龙袍上殿，震慑百官"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "现代词汇/制度错乱（如出现'警察''监控''DNA'等概念）",
+      "反派计谋依赖主角必然犯蠢（萧玉然的失败应源于沈婉的精心布局和信息差，而非萧玉然突然降智）",
+      "位分/礼制前后不一致（如妃嫔见面礼节、称呼必须严格符合等级设定）"
+    ]
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "离婚后，前夫跪求复合",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G2_tianchong_02",
+  "genre_id": "G2",
+  "logline": "为了白月光逼走怀孕妻子后，高冷总裁发现所谓的'绝症'是骗局，而那个被他视若草芥的妻子，正牵着别人的手准备再嫁。",
+  "audience_promise": [
+    "极致反差：从冷暴力到卑微跪舔的情感位势翻转",
+    "打脸爽感：白月光的虚伪面具被当众撕碎",
+    "追妻火葬场：男主付出惨痛代价（身体/尊严/财产）才换回一次对话机会"
+  ],
+  "characters": [
+    {
+      "id": "gu_yan",
+      "name": "顾言",
+      "role_type": "protagonist",
+      "persona": "30岁，顾氏集团CEO。前期傲慢冷漠，认为感情是交易；后期偏执深情，因愧疚产生极强的补偿心理和控制欲。",
+      "voice": "前期：命令式短句，极少使用敬语，常用'滚''别烦我'；后期：语速变慢，多用问句和试探性语气，伴随长时间的沉默和凝视。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "手机备忘录里存着沈清欢每次痛经的记录和买药提醒，但从未发送给她",
+          "known_by": [
+            "gu_yan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "shen_qinghuan",
+      "name": "沈清欢",
+      "role_type": "protagonist",
+      "persona": "26岁，中医世家传人，顾言的隐忍妻子。外表温顺如水，实则内心清醒决绝。一旦心死，绝不回头。",
+      "voice": "温和有礼，句式完整，从不歇斯底里。拒绝时喜欢用'不用了''没关系'等礼貌性疏离词汇，语气平淡得令人心慌。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "早已查出怀孕，但决定独自抚养并离开，未告知顾言",
+          "known_by": [
+            "shen_qinghuan",
+            "jiang_cheng"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "lin_wanwan",
+      "name": "林婉婉",
+      "role_type": "antagonist",
+      "persona": "25岁，顾言的'白月光'，艺术系学生。擅长利用病弱人设博取同情，实则虚荣自私，嫉妒沈清欢的正妻地位。",
+      "voice": "嗓音甜腻，习惯尾音上扬，爱用叠词（'怕怕''疼疼'）。在顾言面前装柔弱，在沈清欢面前露出轻蔑冷笑。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "所谓的'心脏病'是伪造的诊断书，实际身体健康，甚至能跑马拉松",
+          "known_by": [
+            "lin_wanwan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "jiang_cheng",
+      "name": "江澄",
+      "role_type": "ally",
+      "persona": "28岁，沈清欢的青竹马，知名外科医生。温柔坚定，一直默默守护沈清欢，是顾言最大的情敌参照物。",
+      "voice": "专业且从容，说话条理清晰，喜欢用医学术语做比喻（'这是病灶，要切除'）。对顾言带有明显的防御性和讽刺意味。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "gu_yan",
+      "b": "shen_qinghuan",
+      "type": "夫妻→前夫妻",
+      "initial_state": "名义夫妻，顾言单方面冷暴力，沈清欢维持表面和平准备离开"
+    },
+    {
+      "a": "gu_yan",
+      "b": "lin_wanwan",
+      "type": "恩人/暧昧对象",
+      "initial_state": "顾言出于责任照顾林婉婉，林婉婉刻意误导顾言以为自己有绝症"
+    },
+    {
+      "a": "shen_qinghuan",
+      "b": "jiang_cheng",
+      "type": "青梅竹马/潜在伴侣",
+      "initial_state": "江澄知晓沈清欢婚姻不幸，随时准备接收她"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立虐点：顾言为救'病危'白月光错过结婚纪念日，并逼迫沈清欢捐肾，沈清欢彻底死心签署离婚协议。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "暴雨夜，顾言抛下等待庆祝纪念日的沈清欢，送林婉婉去急诊",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "医院内，顾言要求沈清欢给林婉婉配型捐肾，言语侮辱其'冷血'",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "沈清欢拿出早已签好的离婚协议和净身出户声明，平静离开",
+          "assigned_to": "shen_qinghuan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈清欢看着桌上凉透的烛光晚餐，电视新闻播报顾氏总裁护送神秘女子紧急入院。",
+      "ending_cliffhanger_requirement": "沈清欢走出民政局，大雨中一辆黑色轿车停下，车窗摇下，却是江澄撑着伞微笑：'终于等到你恢复单身了。'",
+      "emotional_beat": "绝望后的解脱"
+    },
+    {
+      "episode_no": 2,
+      "goal": "误会加深：顾言以为沈清欢在闹脾气，却发现她真的搬空了家，同时林婉婉病情'恶化'需立即手术，顾言陷入焦虑。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "顾言回到空荡荡的家，发现沈清欢连牙刷都带走了，只留下婚戒",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "林婉婉哭诉害怕手术，顾言心疼承诺全程陪伴，并再次联系沈清欢被拉黑",
+          "assigned_to": "lin_wanwan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "顾言去沈清欢老家找人，偶遇江澄送沈清欢回家，两人举止亲密引发顾言妒意",
+          "assigned_to": "gu_yan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：顾言习惯性喊'倒杯水'，回应他的只有回声。他打开衣柜，里面空空如也。",
+      "ending_cliffhanger_requirement": "顾言愤怒地质问沈清欢是否出轨，沈清欢淡淡回答：'顾总，我们现在是陌生人，请注意边界。'此时林婉婉打来电话尖叫'救命'。",
+      "emotional_beat": "焦虑与嫉妒交织"
+    },
+    {
+      "episode_no": 3,
+      "goal": "真相揭露：林婉婉造假败露，顾言得知沈清欢曾为自己挡酒胃出血的往事，悔恨值拉满并试图挽回。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "手术室门口，江澄作为主刀医生出现，指出林婉婉体检报告数据异常",
+          "assigned_to": "jiang_cheng"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "江澄当众拆穿林婉婉伪造病历，林婉婉崩溃承认只是为了留住顾言",
+          "assigned_to": "jiang_cheng"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "顾言翻看沈清欢留下的旧日记，发现三年前她为救自己胃出血住院，而自己当时在陪林婉婉过生日",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n3_4",
+          "description": "顾言发疯般冲向沈清欢公寓，却目睹江澄为她披衣关灯，顾言因情绪激动导致旧疾复发吐血倒地",
+          "assigned_to": "gu_yan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：江澄拿着CT片冷笑：'顾总，这就是你要捐的肾？病人肾功能比你还健康。'",
+      "ending_cliffhanger_requirement": "顾言瘫坐在雨中，手里攥着那枚被退回的婚戒，看着二楼灯光熄灭，口中涌出鲜血，眼神从震惊转为绝望。",
+      "emotional_beat": "震惊与剧烈悔恨"
+    },
+    {
+      "episode_no": 4,
+      "goal": "火葬场升级：顾言不顾身体卑微求和，沈清欢亮出孕检单但拒绝复婚，将顾言推向更深的痛苦深渊。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "顾言在医院醒来，不顾医生劝阻，淋雨守在沈清欢工作的诊所外三天三夜",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "沈清欢出门，顾言下跪道歉，承诺放弃一切只求一个机会，姿态极低",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "沈清欢扶起他，递给他一张孕检单：'孩子是我的，与你无关。请自重。'",
+          "assigned_to": "shen_qinghuan"
+        },
+        {
+          "node_id": "n4_4",
+          "description": "沈清欢转身走向江澄的车，顾言试图阻拦被江澄冷冷挡开，车门关上隔绝视线",
+          "assigned_to": "jiang_cheng"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：暴雨如注，顾言浑身湿透跪在诊所门口，脸色苍白如纸，手里紧紧攥着那枚脏兮兮的婚戒。",
+      "ending_cliffhanger_requirement": "车内，沈清欢抚摸小腹流泪，江澄问：'真的不告诉他？'沈清欢看向窗外雨中那个渺小身影：'有些错，一辈子都无法弥补。'",
+      "emotional_beat": "虐中带爽的决绝"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终局与新生：顾言接受惩罚并放手，沈清欢开启新生活，顾言在远处默默守护，完成情感闭环。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "半年后，沈清欢在公园散步，顾言在远处角落默默注视，不敢上前打扰",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林婉婉因诈骗入狱的消息传来，顾言面无表情地销毁了所有关于她的物品",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "沈清欢偶然回头看到顾言，两人对视，顾言鞠躬致歉后转身离开，选择尊重她的选择",
+          "assigned_to": "shen_qinghuan"
+        },
+        {
+          "node_id": "n5_4",
+          "description": "沈清欢看着顾言落寞的背影，轻轻摸了摸肚子，江澄走来牵起她的手，三人构成新的平衡",
+          "assigned_to": "shen_qinghuan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：阳光斑驳的公园长椅，沈清欢小腹微隆，神情宁静。远处树后，一个消瘦的身影正死死盯着这边。",
+      "ending_cliffhanger_requirement": "顾言转身融入人海，背影萧索却坚定。沈清欢握紧江澄的手，轻声说：'我们回家吧。'（镜头拉远，定格在幸福的一家三口剪影与顾言孤独背影的对比上）",
+      "emotional_beat": "释然与淡淡的忧伤"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_ring",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集沈清欢留下婚戒离开 → 第4集顾言握着同一枚脏兮兮的婚戒下跪，象征关系的彻底破裂与无法挽回"
+    },
+    {
+      "thread_id": "t2_stomach",
+      "setup_episode": 2,
+      "payoff_episode": 3,
+      "description": "第2集顾言胃痛发作以为是老毛病 → 第3集揭示这是三年前为救他留下的病根，形成因果闭环的虐点"
+    },
+    {
+      "thread_id": "t3_pregnancy",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集沈清欢隐瞒身体不适（实为孕吐） → 第4集亮出孕检单，解释之前的'冷漠'是为了保护孩子，最大化顾言的悔恨"
+    },
+    {
+      "thread_id": "t4_forgiveness",
+      "setup_episode": 3,
+      "payoff_episode": 5,
+      "description": "第3集顾言得知真相后吐血倒地（身体惩罚开始） → 第5集顾言选择放手并默默守护（精神惩罚完成），实现从占有到尊重的转变"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "误会靠双方集体降智维持（如：长了嘴不说、听不完一句话就走）",
+      "强势方越界行为无后果美化（顾言前期的冷暴力必须在后期得到对等的痛苦回报）",
+      "感情升温无触发事件（顾言的转变必须基于具体真相的揭露，而非突然良心发现）"
+    ]
+  }
+}

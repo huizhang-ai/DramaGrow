@@ -1,0 +1,9 @@
+{
+  "sample_id": "I4_G4_chuanyue_01_01",
+  "series_id": "G4_chuanyue_01",
+  "split": "test",
+  "intervention_type": "I4",
+  "modified_episodes": [
+    3
+  ]
+}

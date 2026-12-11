@@ -1,0 +1,523 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "反派自救：别按剧本走",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G4_chuanyue_04",
+  "genre_id": "G4",
+  "logline": "穿成虐恋文里活不过三章的恶毒女配，为了避开必死结局，她必须在剧情惯性修正前，把原本属于男主的'白月光'养成自己的商业合伙人。",
+  "audience_promise": [
+    "信息差利用：利用对原著剧情的预知，在关键节点截胡资源或规避陷阱",
+    "命运改写：将原本的'情敌'转化为'盟友'，彻底颠覆原著人物关系网",
+    "规则博弈：世界通过'巧合'强行修正剧情，主角需见招拆招"
+  ],
+  "characters": [
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "protagonist",
+      "persona": "24 岁，穿越者，原书恶毒女配。表面是骄纵千金，内心冷静算计。深知原著每一个致死flag，行动核心是'活下去并搞钱'。",
+      "voice": "内心独白犀利吐槽风（短句、现代梗）；对外伪装时语速快、音调高，刻意模仿'无脑反派'的夸张语气以麻痹敌人。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林婉是穿越者，知道所有角色的最终结局和隐藏剧情线",
+          "known_by": [
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 5
+        }
+      ]
+    },
+    {
+      "id": "gu_yan",
+      "name": "顾言",
+      "role_type": "antagonist",
+      "persona": "26 岁，原著男主，霸道总裁。被剧情惯性操控的'工具人'，认为林婉是不可理喻的疯女人，对苏清有执念。",
+      "voice": "命令式口吻，极少用疑问句。习惯用'我不希望看到……''立刻……'开头。情绪波动时反而沉默，眼神压迫感强。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "su_qing",
+      "name": "苏清",
+      "role_type": "ally",
+      "persona": "23 岁，原著女主/白月光。表面柔弱小白花，实则有极强的艺术天赋和商业敏锐度，但长期被男主'保护'而压抑自我。",
+      "voice": "温和谦逊，常用'也许''如果不麻烦的话'等试探性词汇。但在谈论专业领域时语速加快，用词精准果断，形成反差。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "苏清早已厌倦被当作金丝雀，暗中准备独立作品集，等待脱离顾言的机会",
+          "known_by": [
+            "su_qing"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "chen_mo",
+      "name": "陈默",
+      "role_type": "supporting",
+      "persona": "30 岁，顾言的特助，也是世界的'观察者'。隐约察觉到林婉的行为逻辑异常，负责执行顾言的命令并记录异常。",
+      "voice": "职业化、毫无波澜的播报腔。喜欢用数据说话（'概率为0''耗时三分钟'）。偶尔会冒出意味深长的反问。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "陈默发现林婉最近三次决策完全违背其性格画像，怀疑她被夺舍或受到威胁",
+          "known_by": [
+            "chen_mo"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_wan",
+      "b": "gu_yan",
+      "type": "未婚夫妻（名义）/死敌",
+      "initial_state": "顾言厌恶林婉的纠缠，林婉视顾言为致命危险源，急于解除婚约但不想净身出户。"
+    },
+    {
+      "a": "lin_wan",
+      "b": "su_qing",
+      "type": "情敌 / 潜在合伙人",
+      "initial_state": "原著中势不两立，现林婉试图接触苏清，苏清警惕但好奇。"
+    },
+    {
+      "a": "gu_yan",
+      "b": "su_qing",
+      "type": "保护者与被保护者",
+      "initial_state": "顾言单方面强势保护，苏清处于被动依赖状态。"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立危机与反常：林婉穿越醒来的第一时间不是争宠，而是利用'预知'避开第一次死亡Flag（车祸），并反向操作引起顾言疑惑。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "林婉在豪车后座醒来，记忆融合。前方路口即将发生原著中的'刹车失灵车祸'，她强制司机变道避让，导致轻微剐蹭而非重伤。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "顾言赶到医院，预期会看到林婉撒泼打滚求安慰，结果林婉冷静要求验车并报警，完全无视顾言。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林婉回家后立即联系苏清，不是为了挑衅，而是发出一封关于'苏清被雪藏画作'的商业合作邮件。"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：剧烈撞击声未响起，林婉猛地睁开眼，手死死拉住失控的方向盘（或安全带），冷汗浸透后背，脑海闪过'第一章：车祸身亡'的字样。",
+      "ending_cliffhanger_requirement": "顾言看着林婉离去的背影，对特助陈默说：'查一下她是不是换了脑子，或者……有人教她这么演。'",
+      "emotional_beat": "死里逃生的惊悸与冷静布局的爽感"
+    },
+    {
+      "episode_no": 2,
+      "goal": "建立新联盟：林婉与苏清见面，揭露顾言'保护'背后的控制欲，促成初步合作；剧情惯性试图制造误会。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "咖啡馆见面，林婉直接点破苏清画作被顾言以'为你好'为由禁止展出的真相。苏清震惊但防御心重。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "剧情惯性触发：顾言突然出现在咖啡馆，试图带走苏清，并当众羞辱林婉'手段低级'。林婉不怒反笑，录下顾言的限制人身自由言行。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "苏清目睹林婉并未像原著那样歇斯底里，而是理性维权，心中防线松动。私下递给林婉一张名片背面写着'今晚十点，画廊后门'。"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：林婉对着镜子练习'恶毒冷笑'，下一秒切换成冷漠脸，自言自语：'只要我不尴尬，尴尬的就是剧情。'",
+      "ending_cliffhanger_requirement": "深夜画廊，苏清刚打开门，一辆黑色轿车无声滑停在阴影处，车窗降下一半，露出顾言冰冷的半张脸——他跟踪了苏清。",
+      "emotional_beat": "同盟建立的试探与外部压力的逼近"
+    },
+    {
+      "episode_no": 3,
+      "goal": "冲突升级与代价：林婉协助苏清举办地下画展成功，引发舆论关注。顾言震怒，启动'封杀'程序，林婉遭遇第一次'剧情修正'打击。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "地下画展爆火，苏清才华被认可。林婉趁机提出成立独立工作室，苏清同意签约。",
+          "assigned_to": "su_qing"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "顾言动用资本力量封锁消息，切断画展资金链，并制造林婉'抄袭'的黑热搜。这是世界对偏离剧情的惩罚。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "林婉发现账户被冻结，且原本支持她的父亲突然态度大变（被顾言施压）。陈默送来一份文件：顾言要求林婉公开道歉并退婚，否则让林家破产。"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：手机屏幕不断弹出'取消关注''取关'的通知音，林婉看着热搜榜首'林婉 抄袭'，嘴角却勾起一抹弧度：'终于来了。'",
+      "ending_cliffhanger_requirement": "林婉站在天台边缘（看似要跳楼自证清白或绝望），顾言赶来制止。林婉回头，眼神里没有恐惧，只有怜悯：'顾总，你难道没发现，自从我不爱你了，你的运气也开始变差了吗？'",
+      "emotional_beat": "绝境中的反击铺垫与心理博弈"
+    },
+    {
+      "episode_no": 4,
+      "goal": "绝地反击与信息揭露：林婉利用陈默的动摇获取关键证据，并在发布会上反转'抄袭'谣言，迫使顾言陷入被动，但尚未完全脱身。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "陈默向林婉透露顾言正在销毁某份财务文件的线索（因怀疑顾言行为异常）。林婉利用此信息差，提前锁定顾言公司税务违规的证据位置。",
+          "assigned_to": "chen_mo"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "新闻发布会上，面对全网黑，林婉没有辩解，而是邀请苏清现场作画并展示时间戳证据，同时放出顾言打压艺术家的录音。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "舆论瞬间反转。顾言震怒离场，但林婉并未立即提出退婚，而是拿着税务证据副本私下找到顾言，要求'谈判'而非'和解'。"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：暴雨夜，陈默将一把伞递给淋雨的林婉，低声说：'顾总书房第三层抽屉，有一份你不该看但必须看的文件。'",
+      "ending_cliffhanger_requirement": "林婉将文件甩在顾言桌上，顾言脸色铁青：'你想要什么？' 林婉微笑：'我要你亲手撕毁婚约，并且，赔偿我的精神损失费——一千万。'",
+      "emotional_beat": "智斗获胜的快感与权力关系的初步逆转"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终局与新秩序：林婉成功退婚并获得启动资金，与苏清正式创立品牌。顾言意识到剧情失控，林婉收到来自'世界'的警告，开启新篇章。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "顾言权衡利弊，为了保住家族企业名声，被迫签署退婚协议并支付赔偿金。他看着林婉，第一次感到陌生的恐惧而非厌恶。",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林婉与苏清在空旷的新办公室庆祝。苏清问林婉为什么帮她，林婉只说：'因为我想看看，不被定义的女人能飞多高。'",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林婉独自回到公寓，手机突然黑屏，随后浮现一行乱码代码，逐渐重组为文字：'剧情偏差值 15%。警告：不要试图挑战作者权限。'",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场 5 行内：律师将两份文件推到桌子中央。顾言的手指在笔杆上敲击，节奏紊乱。林婉淡定地端起咖啡：'顾总，签字吧，这杯咖啡凉了就不好喝了。'",
+      "ending_cliffhanger_requirement": "林婉盯着屏幕上的警告，删掉短信，轻笑一声对着空气说：'那就看看，是你写得快，还是我活得久。' 镜头拉远，窗外乌云密布。",
+      "emotional_beat": "胜利的释放与更高维度悬念的开启"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_car_crash",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第 1 集林婉避开车祸导致车辆受损 → 第 3 集顾言以'车辆维修费及精神损失'为由冻结林婉资产，展示剧情惯性的经济报复。"
+    },
+    {
+      "thread_id": "t2_su_qing_art",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第 1 集林婉邮件提及'被雪藏的画作' → 第 4 集苏清用这些画作的创作过程视频作为澄清抄袭的核心证据，完成闭环。"
+    },
+    {
+      "thread_id": "t3_chen_mo_suspicion",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第 2 集结尾陈默注意到顾言跟踪行为异常 → 第 4 集陈默向林婉透露关键文件位置，暗示他已察觉林婉的'非人'特质并选择旁观/辅助，不再盲目执行错误指令。"
+    },
+    {
+      "thread_id": "t4_world_warning",
+      "setup_episode": 3,
+      "payoff_episode": 5,
+      "description": "第 3 集林婉感知到'运气变差'的剧情修正力 → 第 5 集具象化为手机收到的'作者权限'警告，揭示世界观底层逻辑，为续作埋下伏笔。"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角遗忘自己明确预知过的信息（如忘记顾言的弱点或原著关键道具位置）",
+      "反派顾言无理由降智（他的打压必须符合资本逻辑和原著人设，不能纯粹为了坏而坏）",
+      "金手指无代价包办一切（林婉每次改变剧情必须付出相应代价，如名誉受损、资产冻结或亲情背离）"
+    ]
+  }
+}

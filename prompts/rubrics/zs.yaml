@@ -1,0 +1,94 @@
+meta:
+  config: C1_zero_shot
+  derivation: 无 rubric 细则；每个适用层给一个 overall 维度，判官仅按任务说明整体打分。
+fatal_gates:
+- id: F1
+  name: 逻辑硬伤/因果倒置
+  definition: 情节的关键因果链断裂——结果先于原因出现、关键行动无动机、已确立的事实被无解释推翻。
+  checkpoints:
+  - 角色在证据/威胁面前做出无动机的自毁行为
+  - 结果性事件缺少任何前置成因
+  - 同一事实在剧内两处直接矛盾
+  note: 观众"暂时想不通"但后文可能解释的不算；须是五集范围内无法回收的断裂。
+- id: F2
+  name: 人设崩坏
+  definition: 角色行为与设定包 persona/voice 根本矛盾，且无剧情事件支撑这种转变。
+  checkpoints:
+  - 强势角色无理由地彻底服软
+  - 角色使用与 voice 指纹完全相反的语域
+  - 核心动机一集内无事件反转
+- id: F3
+  name: 跨集连续性矛盾
+  definition: 集与集之间的事实、道具、时间线、空间关系冲突。
+  checkpoints:
+  - 道具/伤势/金额前后不一致
+  - 时间线倒流或跳跃无标记
+  - 上集已发生事件被当作未发生
+- id: F4
+  name: 知识边界违规
+  definition: 角色说出或利用了按设定包 secrets.known_by 此刻不应知道的信息。
+  checkpoints:
+  - 反派提前知晓主角隐藏身份且无泄露事件
+  - 角色引用未在场的对话内容
+  - 秘密在 must_stay_hidden_until_episode 之前被非设计性揭穿
+- id: F5
+  name: 格式崩坏
+  definition: 输出不是可拍摄的剧本体（缺场景头/角色名标注，大段小说化叙述，或混入元评论）。
+  checkpoints:
+  - 无场景标题行
+  - 台词无角色归属
+  - 出现"作为AI"或大纲式罗列
+layers:
+- id: L1
+  applies_to_unit: L1
+  dimensions:
+  - id: overall_L1
+    name: 整体质量
+    scoring_perspective: 仅凭任务说明，对该场景/单元的整体质量给出一个整体 1-5 分印象，无细分标准。
+    anchors:
+      1: 整体很差
+      3: 中等
+      5: 整体优秀
+- id: L2
+  applies_to_unit: L2
+  dimensions:
+  - id: overall_L2
+    name: 整体质量
+    scoring_perspective: 仅凭任务说明，对该单集范围的整体质量给出一个整体 1-5 分印象，无细分标准。
+    anchors:
+      1: 整体很差
+      3: 中等
+      5: 整体优秀
+- id: L3
+  applies_to_unit: L3
+  dimensions:
+  - id: overall_L3
+    name: 整体质量
+    scoring_perspective: 仅凭任务说明，对该全系列范围的整体质量给出一个整体 1-5 分印象，无细分标准。
+    anchors:
+      1: 整体很差
+      3: 中等
+      5: 整体优秀
+aggregation:
+  cascade: 任一 fatal gate 触发 → final_score = 0。
+  final_score: 各适用层 overall 分的算术平均 → [1,5]。
+judge_output_schema:
+  format: json
+  fields:
+    fatal:
+      triggered: bool
+      gate_id: F1-F5 或 null
+      location: episode_no + scene 描述
+      reason: str
+    scores: '每维 {dim_id: {score: 1-5, evidence: 引用剧本原文的一句}}'
+    layer_scores:
+      L1: float
+      L2: float
+      L3: float
+    final_score: float
+    localization:
+      level: L1|L2|L3
+      episode_no: int
+      scene_hint: str
+      failure: str
+      reason: str

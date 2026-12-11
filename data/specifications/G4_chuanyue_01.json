@@ -1,0 +1,519 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "恶毒女配的第3次死亡读档",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G4_chuanyue_01",
+  "genre_id": "G4",
+  "logline": "穿成古言权谋文中活不过三章的炮灰王妃，她利用前两次轮回的记忆，在赐死圣旨到达前一小时，策反了原本要亲手处决她的冷面摄政王。",
+  "audience_promise": [
+    "信息差利用：预知剧情/未来带来的降维打击",
+    "命运改写：注定的悲剧被一步步扭转",
+    "规则博弈：世界规则（剧情惯性/系统）与主角意志的对抗"
+  ],
+  "characters": [
+    {
+      "id": "shen_wan",
+      "name": "沈婉",
+      "role_type": "protagonist",
+      "persona": "20岁，原书恶毒女配，已轮回两次。表面娇纵跋扈，实则冷静疯批。深知所有角色的死穴，为求生不择手段。",
+      "voice": "语速极快，指令性强；习惯用反问句施压（'你确定？''你想过后果吗？'）；内心独白时带有现代人的吐槽感与疲惫感。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "她是第三次重生，知道萧凛左肩有一道旧箭伤，且只有此刻能治愈",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 2
+        },
+        {
+          "content": "每一次试图直接逃跑都会触发‘意外’死亡机制，必须留在权力中心才能存活",
+          "known_by": [
+            "shen_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "xiao_lin",
+      "name": "萧凛",
+      "role_type": "antagonist",
+      "persona": "26岁，摄政王，原书男主。冷血多疑，厌恶原主的纠缠。因身中奇毒而寿命不长，对任何接近他的人都抱有杀意。",
+      "voice": "极简主义，惜字如金；常用单音节词（'滚''杀''留'）；语调平直无起伏，但在被戳中痛点时会有危险的停顿。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "他早已察觉沈婉这两日的异常，并在暗中观察她是否被夺舍或下蛊",
+          "known_by": [
+            "xiao_lin"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "liu_qing",
+      "name": "柳青",
+      "role_type": "ally",
+      "persona": "18岁，沈婉的贴身侍女，原书中因替沈婉顶罪被杖毙。胆小但忠诚，是沈婉在这个时代唯一的情感锚点。",
+      "voice": "怯懦，结巴，大量使用敬语和语气助词（'娘子…奴婢…呀'）；紧张时会重复对方的尾词。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "gu_yan",
+      "name": "顾言",
+      "role_type": "supporting",
+      "persona": "22岁，太医院年轻院判，原书男二。温润如玉，实则是皇权的监视者。敏锐地发现了沈婉行为逻辑的断裂。",
+      "voice": "温和疏离，喜欢引用医典或典故；说话绕弯子，常用隐喻（'脉象虚浮，似是心有所惧'）。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "shen_wan",
+      "b": "xiao_lin",
+      "type": "夫妻/仇敌",
+      "initial_state": "萧凛视沈婉为恶心累赘，沈婉视萧凛为死亡执行者，双方处于极度敌对状态"
+    },
+    {
+      "a": "shen_wan",
+      "b": "liu_qing",
+      "type": "主仆/盟友",
+      "initial_state": "沈婉极力保护柳青避免其重蹈覆辙，柳青对主子的突然转变感到困惑但顺从"
+    },
+    {
+      "a": "xiao_lin",
+      "b": "gu_yan",
+      "type": "君臣/互相利用",
+      "initial_state": "表面恭敬，实则互相提防，顾言负责监控萧凛的身体状况以控制其兵权"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "打破必死开局：利用信息差阻止萧凛毒发，从“待宰羔羊”变为“唯一解药”，争取到谈判资格。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "沈婉惊醒，制止柳青送毒茶，并迅速分析出距离前世被赐死仅剩两个时辰",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "沈婉闯入书房，精准按压萧凛即将毒发的穴位，逼退侍卫，展示不可替代性",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "萧凛震惊于她的医术和冷静，暂时收起杀意，但并未完全信任，将其软禁",
+          "assigned_to": "xiao_lin"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈婉猛地从喜床上惊醒，看着窗外熟悉的梧桐树影，脱口而出：'别碰那盏茶！'",
+      "ending_cliffhanger_requirement": "萧凛掐住沈婉的脖子抵在墙上，眼神冰冷：'你怎么知道本王今日会毒发？说，谁派来的？'",
+      "emotional_beat": "生死一线的压迫感"
+    },
+    {
+      "episode_no": 2,
+      "goal": "建立脆弱同盟：通过揭露皇帝阴谋和展示“预言”能力，将单纯的医患关系转化为政治利益共同体。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "沈婉展示左肩箭伤秘密（首次揭露），证明自己对萧凛身体的了解超越常人，破除“刺客”嫌疑",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "顾言前来请脉，沈婉故意露出破绽试探，确认顾言是皇帝眼线，并暗示萧凛",
+          "assigned_to": "gu_yan"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "沈婉向萧凛揭示赐死真相并非妒忌而是削藩，提出合作：她保他不死，他护她周全",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈婉平静地整理被掐红的脖颈，对着镜子里的自己冷笑：'这次，换我坐庄。'",
+      "ending_cliffhanger_requirement": "萧凛听完分析，扔出一把匕首在沈婉脚边：'证明给我看。今晚宫宴，你若能全身而退，本王信你一半。'",
+      "emotional_beat": "智力博弈与信任试探"
+    },
+    {
+      "episode_no": 3,
+      "goal": "宫宴反杀：利用预知能力化解栽赃，并当众揭露顾言下毒证据，彻底扭转舆论风向。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "宫宴上贵妃故技重施栽赃玉佩，沈婉提前布局将玉佩放回贵妃袖中，反咬一口",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "沈婉当众指出顾言药方中的慢性毒药成分，引发皇帝对太医院的猜忌",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "萧凛配合演戏当场吐血（假），迫使皇帝为稳住局势暂停赐死计划，沈婉赢得初步胜利",
+          "assigned_to": "xiao_lin"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：金碧辉煌的宫殿，沈婉低头行礼，嘴角勾起一抹原主从未有过的残忍弧度。",
+      "ending_cliffhanger_requirement": "回府马车上，萧凛擦掉嘴角的血迹，低声问：'你刚才看顾言的眼神，像在看一个死人。你还知道什么？'",
+      "emotional_beat": "爽感爆发与危机暗涌"
+    },
+    {
+      "episode_no": 4,
+      "goal": "对抗剧情惯性：发现世界修正力试图通过抹杀配角来平衡因果，沈婉陷入“救一人还是保大局”的两难。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "柳青莫名失踪，沈婉意识到这是“剧情修正力”在寻找新的宣泄口，试图抹除变数",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "沈婉不顾暴露风险，利用现代急救知识救回差点被“意外”坠马摔死的柳青，身体遭受反噬痛苦",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "萧凛目睹沈婉的痛苦与执着，终于相信她的非人身份，两人关系从利用升华为共生",
+          "assigned_to": "xiao_lin"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：沈婉冲进空荡荡的侍女房，看到桌上留着一封绝笔信，手开始不受控制地颤抖——这是前两世没出现过的变数。",
+      "ending_cliffhanger_requirement": "萧凛握住沈婉颤抖的手，眼中不再是杀意而是野心：'既然天道要你死，那我们就把这天捅个窟窿。'",
+      "emotional_beat": "情感升华与宏大悬念"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终局破局：联手粉碎皇帝的最终杀招，正式确立“双强”格局，将生存权牢牢握在手中。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "皇帝发动禁军包围王府，企图强行赐死，沈婉拿出之前搜集的顾言通敌证据作为筹码",
+          "assigned_to": "shen_wan"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "萧凛亮出底牌（早已掌控的京郊大营兵符），形成武力对峙，逼迫皇帝退让",
+          "assigned_to": "xiao_lin"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "皇帝被迫收回成命并惩治顾言，沈婉与萧凛站在高处俯瞰皇宫，宣告新秩序的开始",
+          "assigned_to": "shen_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：王府大门被撞开，禁军铁蹄声震天，沈婉却从容地斟满两杯酒，递给萧凛一杯。",
+      "ending_cliffhanger_requirement": "沈婉看着远方初升的太阳，轻声说：'这一次，剧本在我们手里。'萧凛侧头看她，眼底有了温度。",
+      "emotional_beat": "胜利喜悦与全新起点"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_poison",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集沈婉按压穴位缓解萧凛毒发 → 第3集揭露毒药来源是顾言长期投放，完成闭环"
+    },
+    {
+      "thread_id": "t2_liuqing",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集沈婉阻止柳青送毒茶救其一命 → 第4集柳青因剧情惯性遭遇新危机，沈婉再次逆天改命，证明改变命运需付出更大代价"
+    },
+    {
+      "thread_id": "t3_trust",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第2集萧凛扔匕首要求证明 → 第5集萧凛亮出兵符与沈婉并肩作战，完成从'怀疑'到'生死交付'的关系弧光"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角遗忘自己明确预知过的信息（记忆一致性硬伤）",
+      "反派降智（萧凛必须始终保持高智商警惕，不因美色或简单话语轻信）",
+      "金手指无代价包办一切（每次改变剧情必须伴随身体痛苦或新的危机）"
+    ]
+  }
+}

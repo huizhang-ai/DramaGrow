@@ -1,0 +1,520 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "前夫请自重：顾总，夫人又跑了",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G2_tianchong_03",
+  "genre_id": "G2",
+  "logline": "隐婚三年被当作替身受尽冷落的温软设计师，在递上离婚协议当天突然觉醒搞事业，而一直冷漠的霸总丈夫发现，她才是自己寻找多年的救命恩人兼白月光本人。",
+  "audience_promise": [
+    "身份反转：从'替身'到'正主'的极致打脸爽感",
+    "追妻火葬场：高位者低头，卑微求原谅的性张力",
+    "极限拉扯：想离离不掉，想爱不敢爱的误会循环"
+  ],
+  "characters": [
+    {
+      "id": "gu_yanchen",
+      "name": "顾延臣",
+      "role_type": "protagonist",
+      "persona": "29岁，顾氏集团总裁。外表禁欲冷酷，实则深情且偏执。误以为妻子是为了钱嫁给他，实则一直在暗中保护她，直到发现认错人。",
+      "voice": "短句为主，命令式语气（'过来''闭嘴'）；动情时语速变慢，带有压抑的喘息感；常用反问句表达不满。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "顾延臣手机里存着一张模糊的童年照片，他以为照片里的女孩是林婉（反派），其实是温念（女主）",
+          "known_by": [
+            "gu_yanchen"
+          ],
+          "must_stay_hidden_until_episode": 5
+        },
+        {
+          "content": "三年前救他的人身上有特殊的薰衣草香水味，他一直在找这个味道",
+          "known_by": [
+            "gu_yanchen"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "wen_nian",
+      "name": "温念",
+      "role_type": "protagonist",
+      "persona": "26岁，天才珠宝设计师，性格外柔内刚。因家族债务被迫联姻，三年隐忍换来心死，决定离婚后重启人生。",
+      "voice": "前期温和疏离，多用敬语（'顾总''没关系'）；后期清醒独立，语气坚定简短；愤怒时不吵不闹，只陈述事实。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "温念就是顾延臣寻找的救命恩人，但她以为顾延臣讨厌她，从未透露",
+          "known_by": [
+            "wen_nian"
+          ],
+          "must_stay_hidden_until_episode": 4
+        }
+      ]
+    },
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "antagonist",
+      "persona": "27岁，当红小花，顾延臣的'青梅竹马'（自封）。擅长装柔弱博同情，冒领了温念的救命之恩。",
+      "voice": "语调上扬，喜欢用叠词和撒娇语气（'哥哥~''好疼呀'）；对温念说话时瞬间切换为冷淡嘲讽。",
+      "must_enter_by_episode": 2,
+      "secrets": []
+    },
+    {
+      "id": "su_zhe",
+      "name": "苏哲",
+      "role_type": "ally",
+      "persona": "29岁，顾延臣的发小兼律师。毒舌助攻，唯一知道顾延臣内心纠结的人，负责捅破窗户纸。",
+      "voice": "语速快，充满戏谑和调侃；喜欢用法律术语开玩笑；关键时刻一针见血。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "gu_yanchen",
+      "b": "wen_nian",
+      "type": "夫妻/冤家",
+      "initial_state": "名义夫妻，实质陌路。顾延臣冷暴力，温念单方面付出后心死准备离开。"
+    },
+    {
+      "a": "gu_yanchen",
+      "b": "lin_wan",
+      "type": "伪兄妹/利用关系",
+      "initial_state": "顾延臣出于责任照顾林婉，林婉单方面迷恋并试图上位。"
+    },
+    {
+      "a": "wen_nian",
+      "b": "lin_wan",
+      "type": "情敌/冒名顶替",
+      "initial_state": "温念不知情，林婉刻意针对温念，维持'正室'假象。"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "确立决裂基调：温念递交离婚协议，顾延臣误以为是欲擒故纵，双方爆发第一次正面冲突，温念搬离主卧开启分居状态。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "结婚纪念日当晚，温念做好晚餐等待，顾延臣却带林婉回家过生日，林婉戴着温念设计的项链，温念冷静端出离婚协议书。",
+          "assigned_to": "wen_nian"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "顾延臣撕毁协议，将温念抵在墙角质问'玩够了吗'，温念首次反抗，甩开他的手并指出林婉戴的是假货。",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "温念搬出主卧住进客房，顾延臣看着空荡的房间，瞥见温念遗落的设计稿一角，觉得眼熟但未深究。",
+          "assigned_to": "gu_yanchen"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：烛光晚餐对面坐着顾延臣和林婉，林婉炫耀着项链，温念微笑着将离婚协议书推到两人中间。",
+      "ending_cliffhanger_requirement": "温念转身进客房锁门，顾延臣在门外听到一声闷响（温晕倒或撞伤），但他犹豫片刻没有推门，镜头给到他紧握的拳头和门缝透出的光。",
+      "emotional_beat": "心死的冷与压抑的怒"
+    },
+    {
+      "episode_no": 2,
+      "goal": "危机升级与资源争夺：林婉陷害温念抄袭引发全网黑，顾延臣以资方身份强行介入保护，但造成温念更大误解。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "林婉召开记者会指控温念抄袭其'原创'作品，温念工作室陷入瘫痪，同事孤立温念。",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "顾延臣召开发布会，未直接澄清真相，而是宣布收购温念所在工作室，以'资方'身份强行压下舆论，实则为保护证据链。",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "温念误解顾延臣是用金钱羞辱她并控制她的人生，拒绝接受帮助，在雨中淋雨导致胃出血晕倒，被苏哲送医。",
+          "assigned_to": "wen_nian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：热搜头条#温念 抄袭#，温念在工作室被同事指指点点，手机不断震动，全是辱骂短信，林婉在远处冷笑。",
+      "ending_cliffhanger_requirement": "医院里，苏哲拿着温念的血检单冲进顾延臣办公室：'顾延臣，你老婆怀孕了，而且她胃出血是因为长期酗酒止痛！'顾延臣瞳孔地震。",
+      "emotional_beat": "委屈爆发与迟来的震惊"
+    },
+    {
+      "episode_no": 3,
+      "goal": "线索闭环与认知转折：顾延臣通过气味和手稿确认温念身份，林婉露出破绽，顾延臣从'维护者'转变为'调查者'。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "顾延臣守在病房，温念醒来第一句话是'离婚手续办好了吗'，顾延臣崩溃强吻，被温念咬破嘴唇，顾延臣尝到血腥味却感到安心。",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "苏哲查出林婉当年不在车祸现场，且林婉的'原创'设计稿日期晚于温念的手稿，顾延臣回家翻找旧物。",
+          "assigned_to": "su_zhe"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "顾延臣找到温念的一件旧大衣，闻到了熟悉的薰衣草味，记忆碎片重组，确认温念才是救命恩人，同时发现温念手中紧攥的半枚戒指。",
+          "assigned_to": "gu_yanchen"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：顾延臣满脸血痕坐在病床边，眼神晦暗不明，温念冷冷地擦掉嘴角的血迹：'顾总，这是家暴，可以判离。'",
+      "ending_cliffhanger_requirement": "林婉闯入病房哭闹试图解释，顾延臣毫不留情地让人拖走林婉，并当众放出证据视频预告：'明天，我会让所有人看看，谁是小丑。'",
+      "emotional_beat": "觉醒的痛与复仇的快感"
+    },
+    {
+      "episode_no": 4,
+      "goal": "公开处刑与情感摊牌：顾延臣揭穿林婉谎言，向温念坦白心意并出示信物，但温念因长期伤害选择理性考察而非立刻原谅。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "顾延臣在全网直播中展示监控和笔迹鉴定，彻底揭穿林婉冒名顶替和抄袭，林婉社会性死亡。",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "顾延臣拿出当年的信物（半枚戒指），与温念手中的另一半拼合，承认自己早就动心但认错了人，请求重新开始。",
+          "assigned_to": "gu_yanchen"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "温念没有立刻答应复婚，而是收下戒指说'考察期一年'，顾延臣甘之如饴，温念搬回顾家但分房睡，掌握关系主动权。",
+          "assigned_to": "wen_nian"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：直播镜头前，林婉脸色惨白，顾延臣将一份亲子鉴定和监控录像甩在桌上：'林小姐，演戏演够了吗？'",
+      "ending_cliffhanger_requirement": "温念转身离开直播间，顾延臣亦步亦趋跟在身后当助理，温念回头挑眉：'顾助理，把车开好。'顾延臣宠溺一笑：'遵命，顾太太。'",
+      "emotional_beat": "爽感的释放与甜蜜的余韵"
+    },
+    {
+      "episode_no": 5,
+      "goal": "终极验证与关系重塑：温念遭遇职业生涯最大挑战，顾延臣克制干预冲动尊重其独立成长，两人合力破局，确立平等伴侣关系。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "国际珠宝大赛决赛，评委质疑温念的新作'重生'缺乏灵魂，疑似再次抄袭（林婉残余势力抹黑），温念面临退赛压力。",
+          "assigned_to": "wen_nian"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "顾延臣想动用权力施压评委，被温念严厉制止，温念选择在舞台上即兴演示设计理念，用专业实力征服全场。",
+          "assigned_to": "wen_nian"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "温念夺冠，顾延臣在台下热泪盈眶。赛后顾延臣交出所有财产公证和童年照片原件，温念终于放下防备，主动亲吻顾延臣，结束考察期。",
+          "assigned_to": "gu_yanchen"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：大赛后台，匿名邮件威胁温念若不退赛就曝光'黑料'，温念冷笑删除邮件，走上聚光灯下的舞台。",
+      "ending_cliffhanger_requirement": "温念将奖杯放在顾延臣手中，踮脚吻上他的唇：'顾延臣，这次换我追你。'镜头拉远，两人十指紧扣，字幕：【全剧终】。",
+      "emotional_beat": "成长的荣耀与双向奔赴的甜"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_lavender",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集顾延臣对温念身上若有若无的味道感到熟悉但未深究 → 第3集通过旧大衣确认是救命恩人的薰衣草香，完成身份认知反转。"
+    },
+    {
+      "thread_id": "t2_design",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集温念留下的设计稿一角被顾延臣瞥见 → 第4集证明该设计是温念原创，彻底击碎林婉的抄袭谎言，完成事业线打脸。"
+    },
+    {
+      "thread_id": "t3_ring",
+      "setup_episode": 2,
+      "payoff_episode": 5,
+      "description": "第2集温念住院时手中紧攥着半枚旧戒指（观众未知用途） → 第4集与顾延臣手中的另一半拼合揭示羁绊 → 第5集作为信任完全交付的信物，升华情感逻辑。"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "误会靠主角不长嘴维持（必须有外部阻力或信息差导致无法沟通）",
+      "强势方越界行为无后果美化（顾延臣前期的冷暴力必须在后期有实质性的痛苦偿还）",
+      "反派降智（林婉的阴谋要有逻辑闭环，不能被轻易识破，需靠关键证据翻盘）"
+    ]
+  }
+}

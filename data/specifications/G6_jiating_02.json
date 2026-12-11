@@ -1,0 +1,535 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "偏心账本",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G6_jiating_02",
+  "genre_id": "G6",
+  "logline": "为了给弟弟凑首付，母亲逼长女卖房，长女交出房产证时附带一本记录了二十年“亲情借贷”的账本，母亲才惊觉自己养大的是个吸血鬼。",
+  "audience_promise": [
+    "委屈释放：长期被忽视的付出者通过数据化证据完成反击",
+    "现实教育：偏心父母被宠坏子女的贪婪反噬",
+    "清醒和解：不强行原谅，建立基于尊重的边界感"
+  ],
+  "characters": [
+    {
+      "id": "lin_wan",
+      "name": "林婉",
+      "role_type": "protagonist",
+      "persona": "32岁，外企财务主管，理性克制。从小被要求‘让着弟弟’，习惯用数字量化情感以自我保护。表面顺从，实则早已心冷。",
+      "voice": "短句为主，极少使用形容词，习惯用精确数据回应情绪（'这笔钱是2018年借的，利息按银行同期算'）；语气平稳得近乎冷漠。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "那套要被卖掉还债的房子，早在半年前已过户到林婉名下，母亲手里的只是复印件",
+          "known_by": [
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "弟弟欠下的巨额赌债，林婉三年前就帮还过一次，并保留了所有转账记录作为‘断亲’备用金",
+          "known_by": [
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "mother_zhang",
+      "name": "张桂兰",
+      "role_type": "supporting",
+      "persona": "58岁，退休工人，典型的重男轻女母亲。并非大恶人，但被‘传宗接代’观念洗脑，对儿子的索取无条件满足，对女儿的付出视而不见。",
+      "voice": "语速快，高音域，爱用反问句和道德绑架句式（'我白养你了？''你弟是你亲弟啊'）；逻辑混乱时重复‘不容易’三字。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "lin_kai",
+      "name": "林凯",
+      "role_type": "antagonist",
+      "persona": "26岁，无业游民，啃老族。被母亲溺爱长大，认为姐姐的钱就是家里的钱。外表装可怜，内心极度自私贪婪。",
+      "voice": "拖长音，爱用网络烂梗掩饰尴尬，被戳穿时瞬间切换为撒泼打滚的童稚化语言（'妈！她欺负我！'）；对姐姐说话带刺且轻蔑。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "所谓的‘创业失败’其实是网络赌博输光了，且已经借了高利贷",
+          "known_by": [
+            "lin_kai",
+            "lin_wan"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "dad_lin",
+      "name": "林建国",
+      "role_type": "ally",
+      "persona": "60岁，沉默寡言的老父亲。在家没有话语权，长期逃避家庭矛盾。内心清楚亏欠女儿，但不敢反抗妻子，直到最后时刻爆发。",
+      "voice": "极少开口，开口必是叹词（'唉……'）或简短的命令/请求；句子破碎，常伴有咳嗽声或点烟动作描写。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "偷偷存了一笔给林婉的嫁妆钱，藏在老宅地板下，一直没敢拿出来",
+          "known_by": [
+            "dad_lin"
+          ],
+          "must_stay_hidden_until_episode": 5
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_wan",
+      "b": "mother_zhang",
+      "type": "母女",
+      "initial_state": "压迫与隐忍。母亲理直气壮索取，女儿机械式服从但内心疏离。"
+    },
+    {
+      "a": "lin_wan",
+      "b": "lin_kai",
+      "type": "姐弟",
+      "initial_state": "寄生与被寄生。弟弟理所当然吸血，姐姐冷眼旁观并暗中记账。"
+    },
+    {
+      "a": "mother_zhang",
+      "b": "lin_kai",
+      "type": "母子",
+      "initial_state": "溺爱与依赖。母亲是儿子的保护伞，儿子是母亲的精神支柱（虚幻的）。"
+    },
+    {
+      "a": "dad_lin",
+      "b": "lin_wan",
+      "type": "父女",
+      "initial_state": "愧疚与回避。父亲想弥补但不敢行动，女儿对父亲失望透顶。"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "冲突爆发：母亲逼迫林婉卖房替弟还债，林婉不再争辩，而是拿出一个黑色笔记本。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "张桂兰带着林凯闯入林婉公寓，哭诉林凯被人逼债要跳楼，要求林婉立刻签字卖房",
+          "assigned_to": "mother_zhang"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "林凯在一旁玩手机，漫不经心地补刀‘姐，反正你也不结婚，房子留着干嘛’",
+          "assigned_to": "lin_kai"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "林婉没有哭闹，平静地泡了三杯茶，从抽屉取出厚厚的黑色账本放在桌上",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：防盗门被砸得震天响，张桂兰的哭嚎穿透门板：‘你不救你弟，我就死在你门口！’林婉正在吃泡面，连头都没抬。",
+      "ending_cliffhanger_requirement": "林婉翻开账本第一页，指着日期念道：‘2005年9月1日，小学学费，350元，你说这是最后一次。’张桂兰愣住，林凯脸色微变。",
+      "emotional_beat": "压抑后的冷静对峙"
+    },
+    {
+      "episode_no": 2,
+      "goal": "层层剥茧：账本揭露过往经济剥削，弟弟谎言被初步拆穿，矛盾升级。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "林婉逐页朗读：大学生活费、弟弟买摩托的钱、甚至母亲买保健品的钱都是从她工资扣的",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "张桂兰恼羞成怒，指责女儿计较钱财，林凯试图抢夺账本撕毁未果",
+          "assigned_to": "lin_kai"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "林婉亮出手机里的催债短信截图，暗示林凯不是创业失败而是涉及非法借贷，金额远超卖房款",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写账本上密密麻麻的数字，林婉的声音像报菜名一样冰冷：‘2015年，林凯打架赔款，两万。2016年，林凯买车，首付八万。’",
+      "ending_cliffhanger_requirement": "林凯尖叫：‘那又怎样！爸妈说了家产都是我的！’张桂兰下意识点头，林婉突然笑了，笑得让人发毛：‘好，那我们算算这“家产”里有多少是我的血汗。’",
+      "emotional_beat": "愤怒与荒谬"
+    },
+    {
+      "episode_no": 3,
+      "goal": "危机具象化：高利贷上门暴力催收，林婉展示“已还清旧债”证据，确立法律隔离墙。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "几个纹身男上门泼油漆催债，张桂兰吓得瘫软，打电话求林婉救命",
+          "assigned_to": "lin_kai"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "林婉出现，冷静报警，并向警察及混混出示三年前的转账记录，证明林凯当时的赌债已由她一次性结清，此次为新债",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "林婉明确告知众人：此债务与林家其他人无关，若再骚扰将追究法律责任。混混暂退，但放话三天后见",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：鲜红的油漆泼在林婉洁白的玄关墙上，像一道血痕。门外混混的叫骂声和张桂兰的尖叫声混成一片。",
+      "ending_cliffhanger_requirement": "张桂兰看着回执单，手抖得拿不住纸：‘你什么时候……你算计我们？’林婉转身关门：‘妈，这不是算计，是止损。现在，轮到你选保谁了。’",
+      "emotional_beat": "绝望与觉醒"
+    },
+    {
+      "episode_no": 4,
+      "goal": "终极反转：母亲仍执迷不悟逼卖房，林婉抛出“房产已过户”底牌，彻底击碎母亲幻想。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "张桂兰仍未醒悟，认为林婉有钱帮弟弟还旧债就能还新债，继续道德绑架要求卖房",
+          "assigned_to": "mother_zhang"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "林婉拿出不动产中心回执，揭示房子半年前已过户到自己名下，且属于婚前个人财产，母亲手中只有复印件，无法操作",
+          "assigned_to": "lin_wan"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "张桂兰崩溃瘫坐，林凯因恐惧开始责怪母亲没用，母子间首次出现裂痕",
+          "assigned_to": "lin_kai"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：医院走廊（或家中客厅），张桂兰眼神空洞却仍死死抓着林婉的手腕：‘婉儿，妈求你，就这一次，你把房本拿出来……’",
+      "ending_cliffhanger_requirement": "林婉抽回手，冷冷道：‘房本在我保险柜里，但钥匙我扔了。另外，通知你们，高利贷明天会来找实际借款人——林凯。’",
+      "emotional_beat": "幻灭与决裂"
+    },
+    {
+      "episode_no": 5,
+      "goal": "结局与新生：父亲给出隐藏积蓄作为告别礼，林婉切断经济供给但保留底线赡养，母子自食恶果。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "林凯被警方带走调查（或被迫跑路），张桂兰中风边缘/病倒，家里一片狼藉",
+          "assigned_to": "lin_kai"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林建国颤巍巍地从地板下挖出一个铁盒，里面是攒了十年的五万块钱，塞给林婉道歉，承认自己的懦弱",
+          "assigned_to": "dad_lin"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林婉收下钱，表示会请护工照顾母亲履行法定义务，但不会再给林凯一分钱。她走出老宅，阳光刺眼，彻底解脱",
+          "assigned_to": "lin_wan"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：警车红蓝灯光闪烁在老旧楼道口。林凯被押上车时还在喊‘妈救我’，张桂兰想冲上去却被林建国死死拉住。",
+      "ending_cliffhanger_requirement": "林婉开车离开，后视镜里，老宅越来越远。她打开车载音响，放了一首年轻时喜欢的歌，摇下车窗，风吹乱了头发，她第一次露出了真心的微笑。",
+      "emotional_beat": "释然与苦涩的希望"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_account_book",
+      "setup_episode": 1,
+      "payoff_episode": 3,
+      "description": "第1集出现的黑色账本作为悬念道具 → 第3集揭示账本中的转账记录不仅是记忆，更是林婉法律维权的证据链核心，直接切割了新旧债务责任"
+    },
+    {
+      "thread_id": "t2_father_money",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集父亲在角落默默抽烟、欲言又止的神态铺垫 → 第5集挖出地板下的私房钱，完成父亲角色从‘缺席’到‘微弱支持’的弧光，并为林婉的最终离开提供情感闭环"
+    },
+    {
+      "thread_id": "t3_gambling_debt",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集林婉展示催债短信揭露赌博真相 → 第4集通过房产过户真相，彻底切断母亲利用房产填补赌博窟窿的可能，将危机完全回抛给始作俑者"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "和解无过程：禁止母亲在第5集突然痛哭流涕悔悟并拥抱女儿，必须保持隔阂但达成契约式和平",
+      "反派降智：禁止弟弟突然良心发现自首，他必须是被动被捕，保持其巨婴本性",
+      "苦情堆砌：禁止林婉在过程中多次哭诉童年阴影，她的力量来源是‘计算’而非‘眼泪’"
+    ]
+  }
+}

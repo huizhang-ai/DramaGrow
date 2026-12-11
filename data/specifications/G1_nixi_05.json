@@ -1,0 +1,538 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "龙帅的保洁合同",
+  "description": "一个迷你连载短剧的完整可控规格：固定所有生成变量，使不同档位模型在同一设定下可比。",
+  "type": "object",
+  "required": [
+    "series_id",
+    "genre_id",
+    "title",
+    "logline",
+    "audience_promise",
+    "characters",
+    "relationships",
+    "episodes",
+    "threads",
+    "constraints"
+  ],
+  "properties": {
+    "series_id": {
+      "type": "string",
+      "pattern": "^G[1-8]_[a-z0-9_]+_[0-9]{2}$",
+      "description": "如 G1_zhanshen_guilai_01"
+    },
+    "genre_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string",
+      "description": "一句话故事：主角+困境+钩子"
+    },
+    "audience_promise": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string"
+      },
+      "description": "本剧承诺给观众的爽点合约，取自题材池 core_promise"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role_type",
+          "persona",
+          "voice",
+          "must_enter_by_episode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role_type": {
+            "type": "string",
+            "enum": [
+              "protagonist",
+              "antagonist",
+              "ally",
+              "supporting"
+            ]
+          },
+          "persona": {
+            "type": "string",
+            "description": "身份/动机/性格，2-3 句"
+          },
+          "voice": {
+            "type": "string",
+            "description": "语言指纹：口头禅、句长习惯、语域（用于 L1 角色声纹评估）"
+          },
+          "must_enter_by_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "最晚出场集数（L3 出场调度评估锚点）"
+          },
+          "secrets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "content",
+                "known_by",
+                "must_stay_hidden_until_episode"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "known_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "知道此秘密的角色 id 列表（知识边界，L3/F4 评估锚点）"
+                },
+                "must_stay_hidden_until_episode": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "type",
+          "initial_state"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "夫妻/仇敌/上下级/母女…"
+          },
+          "initial_state": {
+            "type": "string",
+            "description": "初始关系状态，关系推进(D3.3)以此为起点"
+          }
+        }
+      }
+    },
+    "episodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "episode_no",
+          "goal",
+          "plot_nodes",
+          "opening_hook_requirement",
+          "ending_cliffhanger_requirement",
+          "emotional_beat"
+        ],
+        "properties": {
+          "episode_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "goal": {
+            "type": "string",
+            "description": "本集叙事目标一句话"
+          },
+          "plot_nodes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "node_id",
+                "description"
+              ],
+              "properties": {
+                "node_id": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "assigned_to": {
+                  "type": "string",
+                  "description": "可选：必须由哪个角色触发"
+                }
+              }
+            }
+          },
+          "opening_hook_requirement": {
+            "type": "string",
+            "description": "开场钩要求（前 5 行内），按题材惯例"
+          },
+          "ending_cliffhanger_requirement": {
+            "type": "string",
+            "description": "集尾悬念要求（最后 3 行内）"
+          },
+          "emotional_beat": {
+            "type": "string",
+            "description": "本集主导情绪拍：受辱/反击/甜/虐/揭示…"
+          }
+        }
+      }
+    },
+    "threads": {
+      "type": "array",
+      "minItems": 2,
+      "description": "跨集 setup-payoff 线（D2.3 与 L3 连续性评估锚点）",
+      "items": {
+        "type": "object",
+        "required": [
+          "thread_id",
+          "setup_episode",
+          "payoff_episode",
+          "description"
+        ],
+        "properties": {
+          "thread_id": {
+            "type": "string"
+          },
+          "setup_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "payoff_episode": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 5
+          },
+          "description": {
+            "type": "string",
+            "description": "铺垫什么、如何回收"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "episode_lines_min",
+        "episode_lines_max",
+        "forbidden"
+      ],
+      "properties": {
+        "episode_lines_min": {
+          "type": "integer",
+          "default": 35
+        },
+        "episode_lines_max": {
+          "type": "integer",
+          "default": 50
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "题材雷点，如'主角开挂无代价''反派降智'"
+        }
+      }
+    }
+  },
+  "series_id": "G1_nixi_05",
+  "genre_id": "G1",
+  "logline": "被岳母当佣人使唤的上门女婿，实则是令全球财阀闻风丧胆的“天枢”组织掌舵人，在妻子被家族逼债羞辱时，他签下了一份价值千亿的“保洁服务单”。",
+  "audience_promise": [
+    "极致反差：最卑微的清洁工身份 vs 最高权力的掌控者",
+    "降维打击：反派引以为傲的权贵靠山，见到主角后膝软下跪",
+    "护短爽感：主角不动声色地让欺辱妻女者付出惨痛代价"
+  ],
+  "characters": [
+    {
+      "id": "lin_chen",
+      "name": "林辰",
+      "role_type": "protagonist",
+      "persona": "26岁，林家赘婿，表面是唯唯诺诺的保洁员/司机，实则是掌控地下经济命脉的'天枢'主理人。隐忍是为了保护刚怀孕的妻子不受权力斗争波及。",
+      "voice": "极度精简，常用短句和敬语（'好的'、'马上'、'您请'），语调平稳无波澜；但在关键时刻（对下属）会使用冷硬的命令式单字（'滚'、'查'、'废'）。",
+      "must_enter_by_episode": 1,
+      "secrets": [
+        {
+          "content": "林辰是天枢组织最高领导人，拥有调动万亿资金的权限",
+          "known_by": [
+            "lin_chen",
+            "zhao_si"
+          ],
+          "must_stay_hidden_until_episode": 4
+        },
+        {
+          "content": "林家赖以生存的苏氏集团，其最大隐形股东其实是林辰的空壳公司",
+          "known_by": [
+            "lin_chen"
+          ],
+          "must_stay_hidden_until_episode": 3
+        }
+      ]
+    },
+    {
+      "id": "su_wan",
+      "name": "苏晚",
+      "role_type": "ally",
+      "persona": "24岁，林家次女，善良软弱但深爱丈夫。在家族中被视为联姻工具，唯一维护她的是看似窝囊的林辰。",
+      "voice": "温柔怯懦，语速较慢，常用疑问句和道歉（'是不是我错了？'、'对不起'）；面对家人欺压时会因紧张而结巴。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "wang_lan",
+      "name": "王兰",
+      "role_type": "antagonist",
+      "persona": "50岁，苏晚继母，势利刻薄。极度崇拜权贵，视林辰为家中垃圾，一心想把苏晚卖给老男人抵债。",
+      "voice": "尖酸高亢，喜欢用反问句和贬低性标签（'废物'、'吃软饭的'）；说话常伴随夸张的肢体动作描述（'把地舔干净'）。",
+      "must_enter_by_episode": 1,
+      "secrets": []
+    },
+    {
+      "id": "zhao_si",
+      "name": "赵四",
+      "role_type": "supporting",
+      "persona": "40岁，外表邋遢的流浪汉/拾荒者，实则是林辰的头号护卫队长。负责在暗处处理麻烦，并配合林辰演戏。",
+      "voice": "粗鲁市井，满口黑话和俚语（'大哥'、'办得漂不漂亮'）；但在林辰面前瞬间切换为恭敬的下属语气。",
+      "must_enter_by_episode": 2,
+      "secrets": [
+        {
+          "content": "赵四是天枢护卫队长，听从林辰指令行事",
+          "known_by": [
+            "lin_chen",
+            "zhao_si"
+          ],
+          "must_stay_hidden_until_episode": 2
+        }
+      ]
+    },
+    {
+      "id": "sun_zong",
+      "name": "孙总",
+      "role_type": "antagonist",
+      "persona": "45岁，暴发户地产商，王兰想攀附的对象。傲慢自大，认为有钱就能践踏一切尊严。",
+      "voice": "油腻傲慢，喜欢吹嘘人脉（'我上面有人'、'一个电话的事'）；习惯用金钱量化事物（'这破鞋值五千吗？'）。",
+      "must_enter_by_episode": 3,
+      "secrets": []
+    }
+  ],
+  "relationships": [
+    {
+      "a": "lin_chen",
+      "b": "su_wan",
+      "type": "夫妻",
+      "initial_state": "表面是被嫌弃的赘婿与受气包妻子，实则是彼此唯一的依靠，感情深厚但未明说"
+    },
+    {
+      "a": "lin_chen",
+      "b": "wang_lan",
+      "type": "岳母与女婿",
+      "initial_state": "单向羞辱与隐忍，王兰视林辰为奴仆，林辰视其为空气"
+    },
+    {
+      "a": "lin_chen",
+      "b": "zhao_si",
+      "type": "主仆/上下级",
+      "initial_state": "外人眼中的疯乞丐与被他施舍的可怜虫，实则是绝对忠诚的护卫关系"
+    },
+    {
+      "a": "wang_lan",
+      "b": "sun_zong",
+      "type": "攀附者与金主",
+      "initial_state": "王兰极力讨好孙总，试图通过牺牲苏晚来获取利益"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_no": 1,
+      "goal": "建立极端压抑情境：林辰在苏家寿宴上被当众羞辱，观众已知其真实身份产生强烈期待。",
+      "plot_nodes": [
+        {
+          "node_id": "n1_1",
+          "description": "苏家老太寿宴，王兰强迫林辰穿保洁服给宾客擦鞋，苏晚试图阻拦被推开",
+          "assigned_to": "wang_lan"
+        },
+        {
+          "node_id": "n1_2",
+          "description": "林辰默默擦拭一只限量版皮鞋，手机震动，显示'天枢-全球资产汇报'，他直接划掉关机",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n1_3",
+          "description": "王兰宣布将苏晚许配给离异带娃的孙总以换取投资，苏晚崩溃，林辰抬头眼神微变"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：特写林辰跪在地上擦鞋的手，周围是嘲笑声，画外音是他内心冷静的倒计时：'隐忍期还剩最后3小时'。",
+      "ending_cliffhanger_requirement": "林辰起身，从保洁桶里拿出一张皱巴巴的名片递给王兰：'这婚，苏晚不退；这鞋，我不擦了。'名片背面印着黑色的天平图腾。",
+      "emotional_beat": "压抑后的微反抗"
+    },
+    {
+      "episode_no": 2,
+      "goal": "引入助攻并展示冰山一角：林辰暗中布局，赵四出场制造小范围打脸，切断苏家部分资源。",
+      "plot_nodes": [
+        {
+          "node_id": "n2_1",
+          "description": "王兰撕碎名片，叫保安把林辰扔出去。林辰走出大门，对着垃圾桶旁的流浪汉（赵四）打了个响指",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n2_2",
+          "description": "赵四突然站起，气场骤变，掏出卫星电话汇报：'主上，苏氏银行授信额度已冻结'。林辰淡淡道：'先断他们的水电，别伤人'",
+          "assigned_to": "zhao_si"
+        },
+        {
+          "node_id": "n2_3",
+          "description": "苏家豪宅突然停电停水，孙总正在洗澡，裹着浴巾狼狈冲出，怒骂管家"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：林辰被扔在别墅门口泥地里，他拍了拍膝盖上的灰，对着空气说：'开始了。'",
+      "ending_cliffhanger_requirement": "孙总愤怒地打电话摇人：'给我查！是谁敢动苏家的水电？我要让他在这个城市消失！'电话那头传来颤抖的声音：'孙总，那信号源...来自天枢总部。'",
+      "emotional_beat": "暗流涌动的反击"
+    },
+    {
+      "episode_no": 3,
+      "goal": "矛盾升级与身份暗示：孙总亲自上门施压，林辰以“保洁主管”身份与其周旋，埋下伏笔。",
+      "plot_nodes": [
+        {
+          "node_id": "n3_1",
+          "description": "孙总带着保镖闯入苏家，要求交出'搞鬼的人'。王兰立刻出卖林辰，称他是吃里扒外的贼",
+          "assigned_to": "wang_lan"
+        },
+        {
+          "node_id": "n3_2",
+          "description": "林辰淡定出现，手里拿着拖把。孙总认出林辰身上的气质不对劲，但因其衣着破烂而轻蔑",
+          "assigned_to": "sun_zong"
+        },
+        {
+          "node_id": "n3_3",
+          "description": "林辰提出签一份'深度清洁合同'，若孙总能在一分钟内找出他衣服上的污渍，他就自断一指。孙总嘲笑应战，却怎么也找不到所谓的'污渍'（其实是隐形的高级面料纹理）"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：孙总的豪车堵住院门，他一脚踹开大门：'那个不知死活的杂碎在哪？'",
+      "ending_cliffhanger_requirement": "林辰看着手表：'时间到。孙总，你输了。根据合同，你现在是我的临时清洁工。'孙总大怒要动手，却被突然赶到的苏氏集团董事长（苏晚父亲）一巴掌扇翻在地。",
+      "emotional_beat": "智斗与地位初显"
+    },
+    {
+      "episode_no": 4,
+      "goal": "危机前置与绝望反转：苏父揭露真相反而加剧恐惧，天枢高层集体现身，林辰亮明身份。",
+      "plot_nodes": [
+        {
+          "node_id": "n4_1",
+          "description": "苏父惊恐地解释：孙总得罪了不该惹的人。此时，十辆黑色劳斯莱斯驶入小区，全球顶尖财阀代表下车",
+          "assigned_to": "zhao_si"
+        },
+        {
+          "node_id": "n4_2",
+          "description": "财阀代表们无视苏家和孙总，径直走向穿着保洁服的林辰，齐声鞠躬：'恭迎主理人回归天枢'",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n4_3",
+          "description": "林辰脱下保洁外套，露出里面的定制西装。他看向面如死灰的王兰和孙总：'刚才谁说要让我消失？'"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：苏父颤抖着手捡起地上的名片碎片，脸色惨白：'这...这是天枢的至尊黑卡？只有传说中的一人持有...'",
+      "ending_cliffhanger_requirement": "林辰牵起苏晚的手转身离开，留下赵四处理后续。赵四笑着对瘫软的孙总说：'记得把地舔干净，这是主上给你的最后机会。'镜头拉远，林辰回头看了一眼这个家，眼神决绝。",
+      "emotional_beat": "爽感爆发与新生"
+    },
+    {
+      "episode_no": 5,
+      "goal": "彻底清算与情感升华：执行惩罚，解除婚姻枷锁，确立新秩序，完成从'赘婿'到'主宰'的身份闭环。",
+      "plot_nodes": [
+        {
+          "node_id": "n5_1",
+          "description": "孙总在众目睽睽之下被迫履行'清洁合同'，王兰试图求饶被林辰无视，苏父正式签署股权转让书给苏晚作为补偿",
+          "assigned_to": "lin_chen"
+        },
+        {
+          "node_id": "n5_2",
+          "description": "林辰向苏晚坦白'天枢主理人'身份及隐瞒原因，苏晚从震惊转为理解，两人关系从'互相怜悯'升级为'平等伴侣'",
+          "assigned_to": "su_wan"
+        },
+        {
+          "node_id": "n5_3",
+          "description": "林辰登上直升机离开苏家别墅区，赵四汇报下一步计划，林辰下令全面收购苏氏集团不良资产，彻底斩断王家控制链"
+        }
+      ],
+      "opening_hook_requirement": "开场5行内：孙总满脸污泥跪在大理石地面上，周围是闪光灯和窃窃私语，他抬头看向高高在上的林辰，眼中只剩恐惧。",
+      "ending_cliffhanger_requirement": "直升机舱门关闭前，林辰接到神秘电话：'主上，北美分部有变。'林辰嘴角微扬：'正好，我也该回去看看了。'画面定格在他冷峻的侧脸。",
+      "emotional_beat": "圆满收尾与新篇开启"
+    }
+  ],
+  "threads": [
+    {
+      "thread_id": "t1_business_card",
+      "setup_episode": 1,
+      "payoff_episode": 4,
+      "description": "第1集林辰递出的印有天平图腾的名片被王兰撕碎 → 第4集天枢高管手持完整名片现身，证明其至高无上的权力"
+    },
+    {
+      "thread_id": "t2_cleaning_contract",
+      "setup_episode": 3,
+      "payoff_episode": 5,
+      "description": "第3集林辰与孙总打赌签下的'清洁合同' → 第5集孙总被迫当众履行屈辱性清洁义务，完成对反派尊严的彻底摧毁"
+    },
+    {
+      "thread_id": "t3_zhao_si_identity",
+      "setup_episode": 2,
+      "payoff_episode": 4,
+      "description": "第2集赵四作为流浪汉接听卫星电话 → 第4集赵四身着黑衣站在车队前列，完成从'乞丐'到'护卫长'的身份闭环"
+    },
+    {
+      "thread_id": "t4_su_family_control",
+      "setup_episode": 1,
+      "payoff_episode": 5,
+      "description": "第1集王兰利用苏晚婚姻谋取家族利益 → 第5集林辰通过资本手段切断王家对苏氏的控制，苏晚获得独立股权，彻底摆脱原生家庭束缚"
+    }
+  ],
+  "constraints": {
+    "episode_lines_min": 35,
+    "episode_lines_max": 50,
+    "forbidden": [
+      "主角在身份未揭露前使用超自然能力或暴力手段（必须靠权势和布局碾压）",
+      "反派在得知主角真实身份后仍无理由叫嚣（必须符合人性趋利避害的逻辑）",
+      "妻子苏晚在结局前突然性格大变或主动离婚（保持其弱势但坚定的情感锚点作用）"
+    ]
+  }
+}

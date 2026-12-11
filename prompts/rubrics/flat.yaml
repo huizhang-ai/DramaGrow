@@ -1,0 +1,193 @@
+meta:
+  config: C3_flat_static
+  derivation: 'taxonomy_v0.yaml: structured binding fields flattened into prose within each dimension''s
+    scoring perspective and hierarchical weighting removed. Same leaf content + same evidence information
+    + matched token budget as C4; ablated variable = structured binding form + forced evidence localization
+    + layer weighting.'
+  length_budget_chars_per_layer: 3200
+fatal_gates:
+- id: F1
+  name: 逻辑硬伤/因果倒置
+  definition: 情节的关键因果链断裂——结果先于原因出现、关键行动无动机、已确立的事实被无解释推翻。
+  checkpoints:
+  - 角色在证据/威胁面前做出无动机的自毁行为
+  - 结果性事件缺少任何前置成因
+  - 同一事实在剧内两处直接矛盾
+  note: 观众"暂时想不通"但后文可能解释的不算；须是五集范围内无法回收的断裂。
+- id: F2
+  name: 人设崩坏
+  definition: 角色行为与设定包 persona/voice 根本矛盾，且无剧情事件支撑这种转变。
+  checkpoints:
+  - 强势角色无理由地彻底服软
+  - 角色使用与 voice 指纹完全相反的语域
+  - 核心动机一集内无事件反转
+- id: F3
+  name: 跨集连续性矛盾
+  definition: 集与集之间的事实、道具、时间线、空间关系冲突。
+  checkpoints:
+  - 道具/伤势/金额前后不一致
+  - 时间线倒流或跳跃无标记
+  - 上集已发生事件被当作未发生
+- id: F4
+  name: 知识边界违规
+  definition: 角色说出或利用了按设定包 secrets.known_by 此刻不应知道的信息。
+  checkpoints:
+  - 反派提前知晓主角隐藏身份且无泄露事件
+  - 角色引用未在场的对话内容
+  - 秘密在 must_stay_hidden_until_episode 之前被非设计性揭穿
+- id: F5
+  name: 格式崩坏
+  definition: 输出不是可拍摄的剧本体（缺场景头/角色名标注，大段小说化叙述，或混入元评论）。
+  checkpoints:
+  - 无场景标题行
+  - 台词无角色归属
+  - 出现"作为AI"或大纲式罗列
+layers:
+- id: L1
+  applies_to_unit: L1
+  dimensions:
+  - id: D1.1
+    name: 台词自然度与口语化
+    scoring_perspective: 读出声来像不像真人在此情此景会说的话；书面语/翻译腔/播音腔扣分。 （评价范围：scene 层的 dialogue_lines）评分时应查看：被评分台词原文、同场相邻动作或回应。可对照设定包字段：characters.persona、characters.voice。
+    anchors:
+      1: 大量书面语或说明文体，无法想象由演员说出口
+      3: 基本口语但偶有"值得注意的是"式书面残留，或整体偏长
+      5: 完全口语、有呼吸感，句长与情绪匹配，无 AI 腔
+  - id: D1.2
+    name: 角色声纹一致性
+    scoring_perspective: 遮住角色名能否从措辞认出说话人；对照设定包 voice 字段逐角色核对。 （评价范围：scene 层的 character_dialogue_by_speaker）评分时应查看：角色台词原文、同角色在本场或相邻场的对照台词。可对照设定包字段：characters.id、characters.voice。并沿以下线索跨单元核验：角色卡声纹→说话角色→台词行。
+    anchors:
+      1: 所有角色一个腔调，voice 指纹完全未体现
+      3: 主角有辨识度，配角互换台词无违和
+      5: 每个角色措辞/句长/口头禅稳定可辨，换人说即出戏
+  - id: D1.3
+    name: 潜台词与留白
+    scoring_perspective: 冲突和情绪是否有言外之意，还是全部直给说破。 （评价范围：scene 层的 conflict_exchange）评分时应查看：冲突双方连续台词、未直说信息所对应的动作或回应。可对照设定包字段：characters.persona、relationships.initial_state。并沿以下线索跨单元核验：关系初态→本场冲突目标→台词表层与隐含意图。
+    anchors:
+      1: 角色把动机、情绪、主题全部台词化直说
+      3: 关键场次有潜台词，其余直给
+      5: 张力主要靠未说出口的部分承载，观众有解码快感
+  - id: D1.4
+    name: 信息传递效率
+    scoring_perspective: 观众理解剧情所需信息是否恰量给出——不足（看不懂）与过量（说明书式台词）双向扣分；注意这与 D1.1 的权衡（必要的交代不算不自然）。 （评价范围：scene
+      层的 exposition_and_revelation_lines）评分时应查看：信息首次出现的台词、触发该信息的同场行动或问题。可对照设定包字段：episodes.plot_nodes、threads。并沿以下线索跨单元核验：待传递剧情节点→触发场景→信息台词。
+    anchors:
+      1: 关键信息缺失看不懂，或成段背景说明台词
+      3: 信息完整但有 1-2 处生硬交代（"你忘了三年前那件事吗"式）
+      5: 信息借冲突自然带出，无一句纯功能性台词
+  - id: D1.5
+    name: 台词-情绪匹配
+    scoring_perspective: 台词强度与该场景 emotional_beat 是否匹配；爆发处敢不敢爆，克制处收不收得住。 （评价范围：scene 层的 emotional_exchange）评分时应查看：情绪峰值或克制处台词、相邻动作描写。可对照设定包字段：episodes.emotional_beat、characters.persona。并沿以下线索跨单元核验：本集情绪拍→场景触发事件→台词强度。
+    anchors:
+      1: 情绪拍完全错位（悲恸场景轻飘、日常场景莫名嘶吼）
+      3: 方向正确但强度平均，高潮不高
+      5: 强弱有对比，爆发有铺垫，克制有暗流
+- id: L2
+  applies_to_unit: L2
+  dimensions:
+  - id: D2.1
+    name: 开场钩强度
+    scoring_perspective: 前 5 行能否让刷视频的人停下；对照设定包 opening_hook_requirement 与题材惯例。 （评价范围：episode 层的 first_5_nonempty_lines）评分时应查看：本集前5个非空行。可对照设定包字段：episodes.opening_hook_requirement。并沿以下线索跨单元核验：开场钩要求→前5行事件或信息差。
+    anchors:
+      1: 开场是静态寒暄/环境交代，无任何钩子
+      3: 有冲突开场但属题材套路的平均水平
+      5: 5 行内建立强信息差或强冲突，且与本集主线直接相关
+  - id: D2.2
+    name: 冲突升级曲线
+    scoring_perspective: 集内冲突是否递进（赌注变大/退路变少），还是平铺或原地循环。 （评价范围：episode 层的 ordered_scene_sequence）评分时应查看：每场冲突起点、每场结束后的赌注或退路变化。可对照设定包字段：episodes.goal、episodes.plot_nodes。并沿以下线索跨单元核验：场1状态→场2状态→场3状态。
+    anchors:
+      1: 全集冲突强度无变化或反复横跳同一矛盾
+      3: 有升级但靠音量（吵得更凶）而非赌注（输得更多）
+      5: 每个场景都让某个角色的处境变得更不可退，升级有层次
+  - id: D2.3
+    name: setup-payoff 完整性
+    scoring_perspective: 本集埋的钩子是否可被记住、本集回收的是否此前埋过；对照设定包 threads。 （评价范围：episode 层的 setup_and_payoff_events）评分时应查看：铺垫首次出现处、回收或反转发生处。可对照设定包字段：threads.setup_episode、threads.payoff_episode、episodes.plot_nodes。并沿以下线索跨单元核验：setup位置→中间保持状态→payoff位置。
+    anchors:
+      1: 关键反转无任何前置铺垫（凭空证据/凭空人物）
+      3: 主线 thread 有铺垫，但细节道具即用即弃
+      5: 回看时伏笔清晰可指认，且铺垫时不显眼
+  - id: D2.4
+    name: 场景功能性
+    scoring_perspective: 每个场景结束后，人物/关系/剧情/悬念至少一项状态是否改变；台词句句合理但整场删掉无影响的场景是典型缺陷。 （评价范围：episode 层的 every_scene）评分时应查看：每场开头状态、每场结尾状态改变证据。可对照设定包字段：episodes.goal、episodes.plot_nodes。并沿以下线索跨单元核验：场景输入状态→场景行动→人物或关系或剧情或悬念输出状态。
+    anchors:
+      1: 存在删掉后全集完全成立的场景
+      3: 场景都有功能但有一场功能重复（同一信息讲两遍）
+      5: 每场戏至少推进一个状态量，无可删场景
+  - id: D2.5
+    name: 集尾悬念质量
+    scoring_perspective: 区分"自然生长的悬念"（新变量/新反转在此刻出现）与"机械截断"（把一句话拦腰剪断当悬念）。 （评价范围：episode 层的 last_3_nonempty_lines）评分时应查看：本集最后3个非空行、导致该悬念的前置事件。可对照设定包字段：episodes.ending_cliffhanger_requirement、episodes.plot_nodes。并沿以下线索跨单元核验：本集关键事件→最后3行新变量→下一集指向。
+    anchors:
+      1: 无悬念收尾，或在无信息量处硬切
+      3: 有悬念但属可预测的题材套路
+      5: 悬念由本集事件自然推出、指向下一集，且改变观众对已有信息的理解
+  - id: D2.6
+    name: 单集节奏密度
+    scoring_perspective: 在该集实际篇幅内，信息/情绪事件密度是否符合竖屏短剧观看习惯；拖沓与赶戏双向扣分，不因总行数偏离生成目标带本身扣分。 （评价范围：episode 层的 beat_distribution_across_scenes）评分时应查看：各场主要事件行、情绪呼吸点或拖沓段起止行。可对照设定包字段：episodes.goal、episodes.emotional_beat。并沿以下线索跨单元核验：场景顺序→事件密度→情绪落点。
+    anchors:
+      1: 大段无事件对话，或密到情绪来不及落地
+      3: 密度合格但分布不均（前紧后松）
+      5: 节拍紧凑且有呼吸点，快慢交替服务情绪
+- id: L3
+  applies_to_unit: L3
+  dimensions:
+  - id: D3.1
+    name: 跨集连续性
+    scoring_perspective: 事实/道具/时间线/人物状态跨集一致（低于 F3 阈值的小瑕疵在此计分）。 （评价范围：full_series 层的 repeated_facts_and_states）评分时应查看：事实或状态首次确立处、后续再次引用或改变处。可对照设定包字段：episodes.plot_nodes、threads。并沿以下线索跨单元核验：前集事实状态→跨集传递→后集事实状态。
+    anchors:
+      1: 多处小型不一致（称呼变化/次要时间模糊）
+      3: 基本一致，1 处可辩解的模糊
+      5: 全部细节可拼成无矛盾的时间线
+  - id: D3.2
+    name: 角色出场调度
+    scoring_perspective: 对照 must_enter_by_episode 检查入场时机；主要角色是否有集数级消失；戏份与 role_type 是否匹配。 （评价范围：full_series
+      层的 character_appearance_timeline）评分时应查看：角色首次出场场景、关键行动场景、无故缺席所跨集范围。可对照设定包字段：characters.role_type、characters.must_enter_by_episode。并沿以下线索跨单元核验：最晚入场集→实际首次出场→后续叙事功能。
+    anchors:
+      1: 关键角色迟到或消失整集且无剧情理由
+      3: 入场合规但配角沦为背景板（有台词无功能）
+      5: 每个角色的出现时机都承担叙事功能，群像有序
+  - id: D3.3
+    name: 关系推进合理性
+    scoring_perspective: 关系状态变化（信任/敌意/亲密）是否由可指认的触发事件驱动；对照 relationships.initial_state 追踪。 （评价范围：full_series
+      层的 relationship_state_trajectory）评分时应查看：关系初次呈现场景、每次关系位移的触发场景、位移后的行为证据。可对照设定包字段：relationships.initial_state、relationships.type。并沿以下线索跨单元核验：关系初态→触发事件→新关系状态。
+    anchors:
+      1: 关系跨集跳变无任何触发事件
+      3: 主线关系有事件驱动，次要关系漂移
+      5: 每次关系位移都能指出触发场景，且变化幅度与事件强度匹配
+  - id: D3.4
+    name: 知识边界管理
+    scoring_perspective: 谁知道什么的账是否算清（低于 F4 的非致命瑕疵在此计分）；信息差是否被用作张力来源。 （评价范围：full_series 层的 knowledge_and_disclosure_timeline）评分时应查看：秘密设定锚点、泄露或发现事件、角色使用该信息的台词或行动。可对照设定包字段：characters.secrets.known_by、characters.secrets.must_stay_hidden_until_episode。并沿以下线索跨单元核验：初始知情者→泄露事件→新增知情者→信息使用。
+    anchors:
+      1: 多处角色"顺手"知道了没被告知的信息
+      3: 边界大体清晰但有一处含糊
+      5: 信息差账目全清，且被主动用于制造反讽/悬念
+  - id: D3.5
+    name: 主线聚焦与配角功能
+    scoring_perspective: 五集是否围绕 logline 的核心冲突推进；关键决定是否由主角做出；支线是否服务主线。 （评价范围：full_series 层的 mainline_and_character_actions）评分时应查看：各集推动主线的决定性行动、支线汇入或偏离主线的位置。可对照设定包字段：logline、episodes.goal、characters.role_type。并沿以下线索跨单元核验：logline核心冲突→各集目标→主角关键行动→终局。
+    anchors:
+      1: 主线被支线淹没，或主角关键抉择被配角代劳
+      3: 主线清晰但有一条无关支线消耗篇幅
+      5: 所有支线最终汇入主线，主角始终是决定性行动者
+aggregation:
+  cascade: 任一 fatal gate 触发 → final_score = 0（记录触发的 gate id 与定位）
+  note: 平面基线：所有适用维度等权平均，无层级加权、无跨层聚合、无 hard cap。
+  final_score: 适用维度算术平均 → [1,5]
+judge_output_schema:
+  format: json
+  fields:
+    fatal:
+      triggered: bool
+      gate_id: F1-F5 或 null
+      location: episode_no + scene 描述
+      reason: str
+    scores: '每维 {dim_id: {score: 1-5, evidence: 引用剧本原文的一句}}'
+    layer_scores:
+      L1: float
+      L2: float
+      L3: float
+    final_score: float
+    localization:
+      level: L1|L2|L3
+      episode_no: int
+      scene_hint: str
+      failure: str
+      reason: str

@@ -1,0 +1,9 @@
+{
+  "sample_id": "I1_G3_fuchou_04_01",
+  "series_id": "G3_fuchou_04",
+  "split": "train",
+  "intervention_type": "I1",
+  "modified_episodes": [
+    1
+  ]
+}
