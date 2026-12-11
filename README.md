@@ -1,5 +1,9 @@
 # DramaGrow
 
+Official benchmark and evaluation code for **DramaGrow: A Regime-Aware Benchmark for Auditing LLM Judges of Multi-Episode Drama** by Hui Zhang and Yibo Su (AAAI-27).
+
+[Paper and appendix (arXiv)](https://arxiv.org/abs/2611.09938) · [Hugging Face dataset](https://huggingface.co/datasets/huihui1234/DramaGrow)
+
 DramaGrow evaluates LLM judges of Chinese five-episode short dramas. The benchmark covers specification-verifiable defects, strong preferences from a five-person panel, and pairs where that panel disagrees.
 
 ## Release contents
@@ -63,6 +67,18 @@ Historical judge outputs, result files, and the private annotation evidence used
 
 ## Citation and license
 
-Please cite **DramaGrow: A Regime-Aware Benchmark for Auditing LLM Judges of Multi-Episode Drama** by Hui Zhang and Yibo Su when using the benchmark.
+Please cite the arXiv paper when using the benchmark.
+
+```bibtex
+@misc{zhang2026dramagrow,
+  title         = {{DramaGrow}: A Regime-Aware Benchmark for Auditing {LLM} Judges of Multi-Episode Drama},
+  author        = {Zhang, Hui and Su, Yibo},
+  year          = {2026},
+  eprint        = {2611.09938},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2611.09938}
+}
+```
 
 The code is available under the MIT License. The benchmark data and prompt templates are available under CC BY 4.0. See [LICENSE](LICENSE).
